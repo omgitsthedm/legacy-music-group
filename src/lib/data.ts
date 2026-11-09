@@ -1370,7 +1370,7 @@ export const faqs: FaqItem[] = [
     category: 'Booking',
     question: 'How far in advance should I book?',
     answer:
-      'Most artists book 1–2 weeks out for prime time slots. Same-day and next-day bookings are sometimes available — call us at (214) 555-0199 if you need something fast.',
+      'Booking lead times vary by season and room. Use the current booking page, call the studio at (214) 377-9729, or email the team to ask about current availability.',
   },
   {
     category: 'Booking',

@@ -156,7 +156,7 @@ export default function Footer() {
         {/* Neighborhoods strip */}
         <div className="mt-12 pt-8 border-t border-[rgba(245,240,232,0.08)]">
           <p className="font-body text-[0.7rem] uppercase tracking-[2px] text-[#F5F0E8] font-medium mb-3">
-            Serving North Dallas
+            Serving Dallas–Fort Worth
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {neighborhoods.map((n) => (

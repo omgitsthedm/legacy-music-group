@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'
 import { Mic, Sliders, Star, ChevronRight } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 import Quickbook from '../components/Quickbook'
+import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
+import { localBusinessSchema, organizationSchema, websiteSchema } from '../lib/schemas'
 import { reviews } from '../lib/data'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -70,6 +72,9 @@ export default function Home() {
 
   return (
     <div>
+      <JsonLd id="home-organization" data={organizationSchema} />
+      <JsonLd id="home-localbusiness" data={localBusinessSchema} />
+      <JsonLd id="home-website" data={websiteSchema} />
       {/* Hero Section */}
       <section
         ref={heroRef}

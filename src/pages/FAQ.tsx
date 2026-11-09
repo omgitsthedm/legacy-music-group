@@ -1,7 +1,7 @@
 import ScrollReveal from '../components/ScrollReveal'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
-import { buildBreadcrumbSchema } from '../lib/schemas'
+import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schemas'
 import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 import { contact } from '../lib/data'
 
@@ -17,6 +17,7 @@ export default function FAQ() {
   return (
     <div className="pt-20">
       <JsonLd id="faq-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }])} />
+      <JsonLd id="faq-page" data={buildFaqSchema(faqs)} />
       <section className="pt-[clamp(4rem,8vw,6rem)] pb-12 px-[clamp(1.5rem,5vw,4rem)]">
         <div className="mx-auto max-w-[800px]">
           <ScrollReveal>

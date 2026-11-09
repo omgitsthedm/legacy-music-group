@@ -1,4 +1,5 @@
 export const CONSENT_KEY = 'legacy:analytics-consent:v1'
+export const ADS_CONSENT_KEY = 'legacy:ads-consent:v1'
 export const QA_SESSION_KEY = 'legacy:analytics-qa-session:v1'
 
 export type AnalyticsConsent = 'granted' | 'denied' | null
@@ -28,6 +29,30 @@ export function writeStoredConsent(storage: Storage | null, value: Exclude<Analy
   } catch {
     return false
   }
+}
+
+export function readStoredAdsConsent(storage: Storage | null): StorageRead {
+  if (!storage) return { available: false, value: null }
+  try {
+    const value = storage.getItem(ADS_CONSENT_KEY)
+    return { available: true, value: value === 'granted' || value === 'denied' ? value : null }
+  } catch {
+    return { available: false, value: null }
+  }
+}
+
+export function writeStoredAdsConsent(storage: Storage | null, value: Exclude<AnalyticsConsent, null>) {
+  if (!storage) return false
+  try {
+    storage.setItem(ADS_CONSENT_KEY, value)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function isValidAdsPixelId(value: string | undefined): value is string {
+  return typeof value === 'string' && /^[0-9]{5,20}$/.test(value.trim())
 }
 
 export function hasQaQuery(href: string) {
@@ -84,6 +109,25 @@ export function isAnalyticsEligible(input: {
 }
 
 export function shouldAppendGtm(input: { eligible: boolean; scriptAlreadyPresent: boolean }) {
+  return input.eligible && !input.scriptAlreadyPresent
+}
+
+/** Ads measurement reuses the analytics eligibility boundary plus a configured pixel ID and no GPC opt-out. */
+export function isAdsEligible(input: {
+  href: string
+  robots: string | null
+  webdriver: boolean
+  storageAvailable: boolean
+  sessionQa: boolean
+  consent: AnalyticsConsent
+  pixelId: string | undefined
+  gpc: boolean
+}) {
+  if (!isValidAdsPixelId(input.pixelId) || input.gpc) return false
+  return isAnalyticsEligible(input)
+}
+
+export function shouldAppendPixel(input: { eligible: boolean; scriptAlreadyPresent: boolean }) {
   return input.eligible && !input.scriptAlreadyPresent
 }
 

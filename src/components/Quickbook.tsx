@@ -25,6 +25,7 @@ export default function Quickbook() {
             </div>
             <a
               href={BOOKING_HANDOFF_URL}
+              data-legacy-event="booking_handoff"
               className="group flex items-center gap-4 rounded-xl bg-[#0A0A0A] border border-[rgba(245,240,232,0.08)] p-4 sm:p-5 hover:border-[rgba(232,163,61,0.4)] hover:bg-[#111111] transition-colors duration-300"
             >
               <div className="w-10 h-10 rounded-full bg-[rgba(232,163,61,0.15)] flex items-center justify-center shrink-0">
