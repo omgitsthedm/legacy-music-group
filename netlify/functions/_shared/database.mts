@@ -61,6 +61,14 @@ export async function bookingSettings(client: Pick<DatabaseClient, 'query'>): Pr
 
 export async function expireHolds(client: Pick<DatabaseClient, 'query'>) {
   await client.query(
-    "UPDATE booking_reservations SET status = 'expired', updated_at = NOW() WHERE status = 'hold' AND hold_expires_at <= NOW()",
+    `UPDATE booking_reservations reservation
+     SET status = 'expired', updated_at = NOW()
+     WHERE reservation.status = 'hold'
+       AND reservation.hold_expires_at <= NOW()
+       AND NOT EXISTS (
+         SELECT 1 FROM stripe_checkout_sessions session
+         WHERE session.booking_id = reservation.id
+           AND session.payment_status IN ('open', 'paid')
+       )`,
   )
 }

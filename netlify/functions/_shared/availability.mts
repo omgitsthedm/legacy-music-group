@@ -33,12 +33,32 @@ export async function getAvailability(input: { serviceId: string; staffId: strin
          SELECT hours.staff_id, slot.starts_at
          FROM staff_weekly_hours hours
          JOIN eligible_staff eligible ON eligible.staff_id = hours.staff_id
+         CROSS JOIN LATERAL (
+           SELECT
+             CASE WHEN hours.weekday = EXTRACT(DOW FROM $4::date) THEN $4::date ELSE $4::date - 1 END AS source_date,
+             CASE WHEN hours.weekday = EXTRACT(DOW FROM $4::date)
+               THEN (($4::date + hours.starts_at) AT TIME ZONE $5)
+               ELSE ($4::date::timestamp AT TIME ZONE $5)
+             END AS window_starts_at,
+             CASE WHEN hours.weekday = EXTRACT(DOW FROM $4::date)
+               THEN ((($4::date + CASE WHEN hours.ends_next_day THEN 1 ELSE 0 END) + hours.ends_at) AT TIME ZONE $5)
+               ELSE (($4::date + hours.ends_at) AT TIME ZONE $5)
+             END AS window_ends_at
+         ) window
          CROSS JOIN LATERAL generate_series(
-           (($4::date + hours.starts_at) AT TIME ZONE $5),
-           (($4::date + hours.ends_at) AT TIME ZONE $5) - make_interval(mins => $2),
+           window.window_starts_at,
+           window.window_ends_at - make_interval(mins => $2),
            make_interval(mins => $6)
          ) AS slot(starts_at)
-         WHERE hours.weekday = EXTRACT(DOW FROM $4::date)
+         WHERE hours.active = TRUE
+           AND (hours.weekday = EXTRACT(DOW FROM $4::date)
+             OR (hours.ends_next_day = TRUE AND hours.weekday = EXTRACT(DOW FROM ($4::date - 1))))
+           AND NOT EXISTS (
+             SELECT 1 FROM staff_schedule_breaks break_time
+             WHERE break_time.staff_weekly_hours_id = hours.id
+               AND tstzrange(((window.source_date + break_time.starts_at) AT TIME ZONE $5), ((window.source_date + break_time.ends_at) AT TIME ZONE $5), '[)')
+                 && tstzrange(slot.starts_at, slot.starts_at + make_interval(mins => $2), '[)')
+           )
        )
        SELECT slot.starts_at, slot.staff_id
        FROM working_slots slot
@@ -48,7 +68,12 @@ export async function getAvailability(input: { serviceId: string; staffId: strin
            SELECT 1 FROM booking_reservations reservation
            WHERE reservation.staff_id = slot.staff_id
              AND reservation.slot && tstzrange(slot.starts_at, slot.starts_at + make_interval(mins => $2), '[)')
-             AND (reservation.status IN ('confirmed', 'imported') OR (reservation.status = 'hold' AND reservation.hold_expires_at > NOW()))
+             AND (reservation.status IN ('confirmed', 'imported') OR (reservation.status = 'hold' AND (
+               reservation.hold_expires_at > NOW() OR EXISTS (
+                 SELECT 1 FROM stripe_checkout_sessions session
+                 WHERE session.booking_id = reservation.id AND session.payment_status IN ('open', 'paid')
+               )
+             )))
          )
          AND NOT EXISTS (
            SELECT 1 FROM staff_time_off time_off

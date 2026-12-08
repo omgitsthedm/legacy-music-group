@@ -1,6 +1,6 @@
 import Stripe from 'stripe'
 import { ApiError } from './api.mts'
-import { bookingSettings, withTransaction } from './database.mts'
+import { bookingSettings, expireHolds, withTransaction } from './database.mts'
 import { requiredEnv, requiredHttpsUrl } from './runtime.mts'
 import type { CheckoutInput } from './contracts.mts'
 import { newRecordId } from './validation.mts'
@@ -12,6 +12,10 @@ export function checkoutHoldMinutes(minutes: number) { return Math.max(minutes, 
 
 export function expectedStripeAccountMatches(actualAccountId: string, expectedAccountId: string) {
   return Boolean(actualAccountId) && actualAccountId === expectedAccountId
+}
+
+export function bookingHoldRemainsReserved(input: { holdExpiresAt: Date; stripePaymentStatus?: string | null }, now = new Date()) {
+  return input.holdExpiresAt > now || input.stripePaymentStatus === 'open' || input.stripePaymentStatus === 'paid'
 }
 
 let verifiedStripeAccountUntil = 0
@@ -46,11 +50,11 @@ function stripeClient() {
 export async function createBookingCheckout(input: CheckoutInput, idempotencyKey: string, requestHash: string) {
   const stripe = await verifiedStripeClient()
   const held = await withTransaction(async (client): Promise<HeldBooking> => {
-    await client.query("UPDATE booking_reservations SET status = 'expired', updated_at = NOW() WHERE status = 'hold' AND hold_expires_at <= NOW()")
+    await expireHolds(client)
     await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [idempotencyKey])
-    const existing = await client.query<{ id: string; request_hash: string; price_cents: number; currency: string; service_name: string; hold_expires_at: Date; checkout_url: string | null; session_id: string | null }>(
+    const existing = await client.query<{ id: string; request_hash: string; price_cents: number; currency: string; service_name: string; hold_expires_at: Date; checkout_url: string | null; session_id: string | null; payment_status: string | null }>(
       `SELECT reservation.id, reservation.request_hash, reservation.amount_cents AS price_cents, reservation.currency,
-              service.name AS service_name, reservation.hold_expires_at, session.checkout_url, session.id AS session_id
+              service.name AS service_name, reservation.hold_expires_at, session.checkout_url, session.id AS session_id, session.payment_status
        FROM booking_reservations reservation
        JOIN studio_services service ON service.id = reservation.service_id
        LEFT JOIN stripe_checkout_sessions session ON session.booking_id = reservation.id
@@ -59,7 +63,7 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
     if (existing.rows[0]) {
       const row = existing.rows[0]
       if (row.request_hash !== requestHash) throw new ApiError(409, 'idempotency_conflict', 'This request key was already used for different booking details.')
-      if (!row.hold_expires_at || row.hold_expires_at <= new Date()) throw new ApiError(409, 'checkout_expired', 'This payment hold has expired. Choose availability again.')
+      if (!row.hold_expires_at || !bookingHoldRemainsReserved({ holdExpiresAt: row.hold_expires_at, stripePaymentStatus: row.payment_status })) throw new ApiError(409, 'checkout_expired', 'This payment hold has expired. Choose availability again.')
       return { id: row.id, priceCents: row.price_cents, currency: row.currency, serviceName: row.service_name, holdExpiresAt: row.hold_expires_at, ...(row.checkout_url && row.session_id ? { existingCheckoutUrl: row.checkout_url, existingSessionId: row.session_id } : {}) }
     }
 
@@ -83,11 +87,34 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
     const end = new Date(start.valueOf() + input.durationMinutes * 60_000)
     for (const candidate of candidates.rows) {
       const withinHours = await client.query(
-        `SELECT 1 FROM staff_weekly_hours hours
-         WHERE hours.staff_id = $1
-           AND hours.weekday = EXTRACT(DOW FROM ($2::timestamptz AT TIME ZONE $3))
-           AND ($2::timestamptz AT TIME ZONE $3)::time >= hours.starts_at
-           AND ($4::timestamptz AT TIME ZONE $3)::time <= hours.ends_at`,
+        `WITH requested AS (
+           SELECT ($2::timestamptz AT TIME ZONE $3) AS local_starts_at,
+                  ($4::timestamptz AT TIME ZONE $3) AS local_ends_at
+         ), windows AS (
+           SELECT hours.id, hours.staff_id,
+             CASE WHEN hours.weekday = EXTRACT(DOW FROM requested.local_starts_at)
+               THEN requested.local_starts_at::date ELSE requested.local_starts_at::date - 1 END AS source_date,
+             CASE WHEN hours.weekday = EXTRACT(DOW FROM requested.local_starts_at)
+               THEN requested.local_starts_at::date + hours.starts_at
+               ELSE requested.local_starts_at::date
+             END AS starts_at,
+             CASE WHEN hours.weekday = EXTRACT(DOW FROM requested.local_starts_at)
+               THEN requested.local_starts_at::date + CASE WHEN hours.ends_next_day THEN 1 ELSE 0 END + hours.ends_at
+               ELSE requested.local_starts_at::date + hours.ends_at
+             END AS ends_at
+           FROM staff_weekly_hours hours CROSS JOIN requested
+           WHERE hours.staff_id = $1 AND hours.active = TRUE
+             AND (hours.weekday = EXTRACT(DOW FROM requested.local_starts_at)
+               OR (hours.ends_next_day = TRUE AND hours.weekday = EXTRACT(DOW FROM (requested.local_starts_at::date - 1))))
+         )
+         SELECT 1 FROM windows CROSS JOIN requested
+         WHERE requested.local_starts_at >= windows.starts_at AND requested.local_ends_at <= windows.ends_at
+           AND NOT EXISTS (
+             SELECT 1 FROM staff_schedule_breaks break_time
+             WHERE break_time.staff_weekly_hours_id = windows.id
+               AND tsrange((windows.source_date + break_time.starts_at), (windows.source_date + break_time.ends_at), '[)')
+                 && tsrange(requested.local_starts_at, requested.local_ends_at, '[)')
+           )`,
         [candidate.staff_id, start.toISOString(), settings.timezone, end.toISOString()],
       )
       if (!withinHours.rows.length) continue

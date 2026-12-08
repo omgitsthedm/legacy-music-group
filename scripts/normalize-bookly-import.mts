@@ -74,7 +74,8 @@ const staff = rawStaff.map((row) => ({
   sourceBooklyId: row.id,
   displayName: row.full_name,
   email: row.email || null,
-  active: row.visibility !== 'private',
+  // Bookly archive is historical staff, not a public booking resource.
+  active: row.visibility === 'public',
   metadata: { timeZone: string(row.time_zone) || 'America/Chicago', source: row },
 }))
 const serviceOptions = rawStaffServices.map((row) => {

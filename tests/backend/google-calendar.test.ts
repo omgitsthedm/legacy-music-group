@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { calendarEventId, excludeBusySlots, parseGoogleCalendarConfig, putCalendarEvent } from '../../netlify/functions/_shared/google-calendar.mts'
-import { bookingCheckoutSessionParams, checkoutHoldMinutes, expectedStripeAccountMatches } from '../../netlify/functions/_shared/bookings.mts'
+import { bookingCheckoutSessionParams, bookingHoldRemainsReserved, checkoutHoldMinutes, expectedStripeAccountMatches } from '../../netlify/functions/_shared/bookings.mts'
 
 test('calendar fixture parses only a two-way configuration with unique staff', () => {
-  const config = parseGoogleCalendarConfig(JSON.stringify({ version: 1, syncMode: '2-way', clientId: 'fixture-client', clientSecret: 'fixture-secret', eventTitleTemplate: '{service_name}', eventDescriptionTemplate: '{staff_name}', staff: [{ staffId: 'bookly-staff-10', calendarId: 'fixture-calendar', refreshToken: 'fixture-refresh' }], unresolvedStaffIds: ['bookly-staff-17'] }))
+  const config = parseGoogleCalendarConfig(JSON.stringify({ version: 1, syncMode: '2-way', clientId: 'fixture-client', clientSecret: 'fixture-secret', eventTitleTemplate: '{service_name}', eventDescriptionTemplate: '{staff_name}', staff: [{ staffId: 'bookly-staff-10', calendarId: 'fixture-calendar', refreshToken: 'fixture-refresh' }] }))
   assert.equal(config.staff.length, 1)
-  assert.deepEqual(config.unresolvedStaffIds, ['bookly-staff-17'])
   assert.throws(() => parseGoogleCalendarConfig(JSON.stringify({ ...config, syncMode: '1-way' })))
 })
 
@@ -32,6 +31,14 @@ test('checkout fixture captures card-only payment and a valid hold expiry', () =
   assert.deepEqual(params.allowed_payment_method_types, ['card'])
   assert.equal(params.cancel_url, 'https://example.test/book')
   assert.ok((params.expires_at ?? 0) >= Math.floor(Date.now() / 1000) + 30 * 60)
+})
+
+test('Stripe-backed holds remain reserved until Stripe reports an unpaid expiry', () => {
+  const expired = new Date('2031-01-01T10:00:00Z')
+  const afterExpiry = new Date('2031-01-01T10:01:00Z')
+  assert.equal(bookingHoldRemainsReserved({ holdExpiresAt: expired, stripePaymentStatus: 'open' }, afterExpiry), true)
+  assert.equal(bookingHoldRemainsReserved({ holdExpiresAt: expired, stripePaymentStatus: 'paid' }, afterExpiry), true)
+  assert.equal(bookingHoldRemainsReserved({ holdExpiresAt: expired, stripePaymentStatus: 'expired' }, afterExpiry), false)
 })
 
 test('calendar fixture writes the deterministic event identity with no attendee notification', async () => {

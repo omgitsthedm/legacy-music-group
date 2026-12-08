@@ -27,7 +27,7 @@ const parseGoogleData = (value: unknown) => {
   } catch { return null }
 }
 
-const normalizedStaff = migration.staff.map((staff) => ({ staffId: (typeof staff.id === 'string' || typeof staff.id === 'number') ? `bookly-staff-${staff.id}` : null, google: parseGoogleData(staff.google_data), hadGoogleData: Boolean(staff.google_data) }))
+const normalizedStaff = migration.staff.map((staff) => ({ staffId: (typeof staff.id === 'string' || typeof staff.id === 'number') ? `bookly-staff-${staff.id}` : null, google: parseGoogleData(staff.google_data) }))
 const config = {
   version: 1,
   syncMode: option('bookly_gc_sync_mode'),
@@ -36,7 +36,6 @@ const config = {
   eventTitleTemplate: option('bookly_gc_event_title'),
   eventDescriptionTemplate: option('bookly_gc_event_description'),
   staff: normalizedStaff.flatMap((staff) => staff.google && staff.staffId ? [{ staffId: staff.staffId, ...staff.google }] : []),
-  unresolvedStaffIds: normalizedStaff.flatMap((staff) => staff.hadGoogleData && !staff.google && staff.staffId ? [staff.staffId] : []),
 }
 if (config.syncMode !== '2-way' || !config.clientId || !config.clientSecret || config.staff.length === 0) throw new Error('Private export does not contain a usable two-way Google Calendar configuration.')
 await writeFile(resolve(output), `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 })

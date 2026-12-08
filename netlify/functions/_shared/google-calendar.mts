@@ -11,7 +11,6 @@ export type GoogleCalendarConfig = {
   eventTitleTemplate: string
   eventDescriptionTemplate: string
   staff: CalendarStaffConfig[]
-  unresolvedStaffIds: string[]
 }
 
 export type BusyInterval = { startIso: string; endIso: string }
@@ -37,8 +36,6 @@ export function parseGoogleCalendarConfig(raw: string): GoogleCalendarConfig {
     return { staffId: requiredString(item, 'staffId'), calendarId: requiredString(item, 'calendarId'), refreshToken: requiredString(item, 'refreshToken') }
   })
   if (new Set(parsedStaff.map((item) => item.staffId)).size !== parsedStaff.length) throw new Error('Duplicate calendar parity staff configuration.')
-  const unresolved = value.unresolvedStaffIds ?? []
-  if (!Array.isArray(unresolved) || unresolved.some((item) => typeof item !== 'string' || !item) || new Set(unresolved).size !== unresolved.length || unresolved.some((item) => parsedStaff.some((configured) => configured.staffId === item))) throw new Error('Invalid unresolved calendar parity staff configuration.')
   return {
     version: 1,
     syncMode: '2-way',
@@ -47,7 +44,6 @@ export function parseGoogleCalendarConfig(raw: string): GoogleCalendarConfig {
     eventTitleTemplate: requiredString(value, 'eventTitleTemplate'),
     eventDescriptionTemplate: requiredString(value, 'eventDescriptionTemplate'),
     staff: parsedStaff,
-    unresolvedStaffIds: unresolved,
   }
 }
 
@@ -104,8 +100,8 @@ export async function calendarBusyIntervals(input: { staffIds: string[]; startIs
   const blockedStaffIds = new Set<string>()
   for (const staffId of [...new Set(input.staffIds)]) {
     const staff = staffConfig(config, staffId)
-    if (config.unresolvedStaffIds.includes(staffId)) { blockedStaffIds.add(staffId); continue }
-    // Bookly had no Google configuration for this staff member, so there is no external calendar to query.
+    // Bookly can retain an OAuth record without a selected calendar. That state has no two-way integration,
+    // so it must preserve Bookly's no-calendar behavior rather than blocking this staff member.
     if (!staff) continue
     try {
       const response = await googleFetch(config, staff, '/freeBusy', {
@@ -164,7 +160,6 @@ export async function syncConfirmedBookingCalendar(bookingId: string, config = c
   } finally { client.release() }
   if (!booking) return
   const staff = staffConfig(config, booking.staff_id)
-  if (config.unresolvedStaffIds.includes(booking.staff_id)) throw unavailable()
   if (!staff) return
   const event = await putCalendarEvent(config, staff, booking, fetchImpl)
   await withTransaction(async (transaction) => {
