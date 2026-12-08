@@ -72,7 +72,7 @@ try {
   assert.match(component, /VITE_META_PIXEL_ID/, 'pixel ID must come from the environment, never hard-coded')
   assert.match(component, /connect\.facebook\.net\/en_US\/fbevents\.js/, 'controller loads the Meta transport')
   assert.match(component, /booking_handoff.*InitiateCheckout/s, 'booking handoff translates to InitiateCheckout')
-  assert.match(component, /Allow ads measurement/, 'ads choice renders when a pixel ID is configured')
+  assert.match(component, /writeStoredAdsConsent\(storage, 'denied'\)/, 'declining analytics also withdraws stored ads measurement')
   const quickbook = await readFile('src/components/Quickbook.tsx', 'utf8')
   assert.match(quickbook, /data-legacy-event="booking_handoff"/, 'booking handoff carries the ads hook')
   console.log('analytics consent gates: passed')

@@ -174,8 +174,6 @@ function currentAdsChoice() {
 export default function AnalyticsConsent() {
   const [initial] = useState(() => currentChoice())
   const [open, setOpen] = useState(() => !initial.available || initial.value === null)
-  const [notice, setNotice] = useState('')
-  const [adsNotice, setAdsNotice] = useState('')
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || []
@@ -207,7 +205,6 @@ export default function AnalyticsConsent() {
     if (!writeStoredConsent(storage, next)) {
       denyAnalytics()
       setOpen(true)
-      setNotice('Optional usage measurement remains off because this browser cannot save your choice.')
       return
     }
 
@@ -222,7 +219,6 @@ export default function AnalyticsConsent() {
         denyAnalytics()
       }
       setOpen(false)
-      setNotice(eligible ? '' : 'Optional usage measurement is unavailable on this preview.')
       return
     }
 
@@ -230,8 +226,11 @@ export default function AnalyticsConsent() {
     const loadedTag = document.querySelector(tagSelector())
     loadedTag?.remove()
     window.dataLayer = []
+    if (adsOffered) {
+      void writeStoredAdsConsent(storage, 'denied')
+      document.querySelector(pixelSelector())?.remove()
+    }
     setOpen(false)
-    setNotice('Optional usage measurement is off.')
 
     if (transition === 'disable' && MEASUREMENT_ID) {
       window[`ga-disable-${MEASUREMENT_ID}`] = true
@@ -240,47 +239,18 @@ export default function AnalyticsConsent() {
     if (transition === 'reload' && loadedTag) window.location.reload()
   }
 
-  function chooseAds(next: Exclude<Consent, null>) {
-    if (!adsOffered) return
-    const storage = browserStorage()
-    if (!writeStoredAdsConsent(storage, next)) {
-      setAdsNotice('Ads measurement remains off because this browser cannot save your choice.')
-      return
-    }
-    if (next === 'granted') {
-      const eligible = adsEligibility(next, true)
-      loadPixel(eligible)
-      setAdsNotice(eligible ? '' : 'Ads measurement is unavailable on this preview.')
-    } else {
-      document.querySelector(pixelSelector())?.remove()
-      setAdsNotice('Ads measurement is off.')
-    }
-  }
-
   return (
     <>
       {open && (
-        <section role="dialog" aria-label="Analytics preferences" className="fixed bottom-4 right-4 z-[100] max-w-[min(420px,calc(100vw-2rem))] rounded-xl border border-[rgba(232,163,61,0.38)] bg-[#111111] p-5 shadow-2xl">
-          <p className="font-body text-xs uppercase tracking-[2px] text-[#E8A33D]">Analytics preferences</p>
-          <p className="mt-2 font-body text-sm leading-relaxed text-[#F5F0E8]">Optional usage measurement stays off unless you choose Allow. Contact and booking details are not sent by this site.</p>
-          {notice && <p role="status" className="mt-2 font-body text-xs leading-relaxed text-[#A38F7B]">{notice}</p>}
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={() => choose('granted')} className="rounded-full bg-[#E8A33D] px-4 py-2 font-body text-sm font-medium text-[#0A0A0A] hover:bg-[#D4873C] transition-colors duration-300">Allow analytics</button>
-            <button type="button" onClick={() => choose('denied')} className="rounded-full border border-[rgba(245,240,232,0.25)] px-4 py-2 font-body text-sm text-[#F5F0E8] hover:border-[#E8A33D] transition-colors duration-300">Keep off</button>
+        <section role="region" aria-label="Analytics preferences" className="fixed bottom-4 right-4 z-[100] max-w-[calc(100vw-2rem)] rounded-xl bg-[#111111] px-3 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.36)]">
+          <p id="analytics-consent-label" className="font-body text-[1rem] leading-5 text-[#F5F0E8]">Allow analytics &amp; cookies?</p>
+          <div className="mt-3 flex gap-2" role="group" aria-labelledby="analytics-consent-label">
+            <button type="button" onClick={() => choose('granted')} className="min-h-[40px] min-w-[48px] rounded-full bg-[#E8A33D] px-3 font-body text-[1rem] font-medium text-[#0A0A0A] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#D4873C]">Yes</button>
+            <button type="button" onClick={() => choose('denied')} className="min-h-[40px] min-w-[48px] rounded-full bg-[#1A1A1A] px-3 font-body text-[1rem] text-[#F5F0E8] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#252525]">No</button>
           </div>
-          {adsOffered && (
-            <>
-              <p className="mt-4 font-body text-xs uppercase tracking-[2px] text-[#E8A33D]">Ads measurement</p>
-              {adsNotice && <p role="status" className="mt-2 font-body text-xs leading-relaxed text-[#A38F7B]">{adsNotice}</p>}
-              <div className="mt-2 flex flex-wrap gap-3">
-                <button type="button" onClick={() => chooseAds('granted')} className="rounded-full border border-[rgba(232,163,61,0.6)] px-4 py-2 font-body text-sm text-[#F5F0E8] hover:border-[#E8A33D] transition-colors duration-300">Allow ads measurement</button>
-                <button type="button" onClick={() => chooseAds('denied')} className="rounded-full border border-[rgba(245,240,232,0.25)] px-4 py-2 font-body text-sm text-[#F5F0E8] hover:border-[#E8A33D] transition-colors duration-300">Ads off</button>
-              </div>
-            </>
-          )}
         </section>
       )}
-      <button type="button" onClick={() => setOpen(true)} className="fixed bottom-3 left-3 z-[99] rounded border border-[rgba(245,240,232,0.2)] bg-[#111111] px-2 py-1 font-body text-[10px] uppercase tracking-[1px] text-[#A38F7B] hover:text-[#E8A33D] transition-colors duration-300">Analytics settings</button>
+      {!open && <button type="button" onClick={() => setOpen(true)} className="fixed bottom-4 right-4 z-[99] min-h-[40px] rounded-full bg-[#111111] px-3 font-body text-[1rem] text-[#A38F7B] shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-colors duration-200 motion-reduce:transition-none hover:text-[#F5F0E8]">Analytics</button>}
     </>
   )
 }

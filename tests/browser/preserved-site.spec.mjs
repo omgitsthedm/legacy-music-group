@@ -64,7 +64,7 @@ test('FAQ and keyboard skip link work',async({page})=>{
 });
 test('analytics remains off on this host after consent and navigation',async({page})=>{
  const tracking=[];page.on('request',r=>{if(/googletagmanager|google-analytics|connect\.facebook|facebook\.com\/tr/.test(r.url()))tracking.push(r.url());});
- await page.goto('/');await page.getByRole('button',{name:'Allow analytics',exact:true}).click();await page.goto('/services');
+ await page.goto('/');await expect(page.getByRole('region',{name:'Analytics preferences'})).toContainText('Allow analytics & cookies?');await expect(page.getByRole('button',{name:'No',exact:true})).toBeVisible();await page.getByRole('button',{name:'Yes',exact:true}).click();await page.goto('/services');
  await expect(page.locator('h1')).toBeVisible();expect(tracking).toEqual([]);
 });
 test('original entrance and pinned gallery motion remain enabled',async({page})=>{
