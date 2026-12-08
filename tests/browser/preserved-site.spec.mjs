@@ -78,12 +78,14 @@ test('false search metadata is removed without changing visible content',async({
  const schema=JSON.parse(await page.locator('#jsonld-home-website').textContent());
  expect(schema.name).toBe('Legacy Music Group');expect(schema.potentialAction).toBeUndefined();
 });
-test('deep links, historical aliases, old WordPress routes, and crawl headers survive',async({request})=>{
+test('deep links, historical aliases, held commerce, and crawl headers survive',async({request})=>{
  const missing=await request.get('/not-a-real-legacy-page');expect(missing.status()).toBe(404);
  const old=await request.get('/engineers/1',{maxRedirects:0});expect(old.status()).toBe(301);expect(old.headers().location).toContain('/engineers/matthew');
  const formerService=await request.get('/services/recording/',{maxRedirects:0});expect(formerService.status()).toBe(301);expect(formerService.headers().location).toBe('/services');
  const formerBooking=await request.get('/service-plus/',{maxRedirects:0});expect(formerBooking.status()).toBe(301);expect(formerBooking.headers().location).toBe(`${backendOrigin}/service-plus/`);
- const formerProduct=await request.get('/product/legacy-logo-t-shirt/',{maxRedirects:0});expect(formerProduct.status()).toBe(301);expect(formerProduct.headers().location).toBe(`${backendOrigin}/product/legacy-logo-t-shirt/`);
+ for(const path of ['/shop/','/buy-beats/','/cart/','/checkout/','/product/legacy-logo-t-shirt/']){
+  const heldCommerce=await request.get(path,{maxRedirects:0});expect(heldCommerce.status(),path).toBe(301);expect(heldCommerce.headers().location,path).toBe(`${backendOrigin}/contacts/`);
+ }
  const deep=await request.get('/blog/inside-legacy-studio/');expect(deep.status()).toBe(200);expect(await deep.text()).toMatch(/src="\/assets\/index-/);
  expect(deep.headers()['x-robots-tag']).toContain(productionRelease?'index':'noindex');expect(deep.headers()['x-content-type-options']).toBe('nosniff');
 });
