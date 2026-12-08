@@ -74,7 +74,7 @@ try {
   assert.match(component, /booking_start.*InitiateCheckout/s, 'native booking start translates to InitiateCheckout')
   assert.match(component, /writeStoredAdsConsent\(storage, 'denied'\)/, 'declining analytics also withdraws stored ads measurement')
   const quickbook = await readFile('src/components/Quickbook.tsx', 'utf8')
-  assert.match(quickbook, /data-legacy-event="booking_handoff"/, 'booking handoff carries the ads hook')
+  assert.match(quickbook, /data-legacy-event="booking_start"/, 'native booking entry carries the consent-gated measurement hook')
   console.log('analytics consent gates: passed')
 } finally {
   await rm(output, { recursive: true, force: true })
