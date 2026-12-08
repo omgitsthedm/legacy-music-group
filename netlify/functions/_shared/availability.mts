@@ -53,6 +53,9 @@ export async function getAvailability(input: { serviceId: string; staffId: strin
          WHERE hours.active = TRUE
            AND (hours.weekday = EXTRACT(DOW FROM $4::date)
              OR (hours.ends_next_day = TRUE AND hours.weekday = EXTRACT(DOW FROM ($4::date - 1))))
+           -- A requested date includes slots that begin on that calendar date only. Overnight
+           -- carryover is generated from the previous schedule row when the following date is requested.
+           AND (slot.starts_at AT TIME ZONE $5)::date = $4::date
            AND NOT EXISTS (
              SELECT 1 FROM staff_schedule_breaks break_time
              WHERE break_time.staff_weekly_hours_id = hours.id
