@@ -44,10 +44,10 @@ export async function getAvailability(input: { serviceId: string; staffId: strin
                THEN ((($4::date + CASE WHEN hours.ends_next_day THEN 1 ELSE 0 END) + hours.ends_at) AT TIME ZONE $5)
                ELSE (($4::date + hours.ends_at) AT TIME ZONE $5)
              END AS window_ends_at
-         ) window
+         ) booking_window
          CROSS JOIN LATERAL generate_series(
-           window.window_starts_at,
-           window.window_ends_at - make_interval(mins => $2),
+           booking_window.window_starts_at,
+           booking_window.window_ends_at - make_interval(mins => $2),
            make_interval(mins => $6)
          ) AS slot(starts_at)
          WHERE hours.active = TRUE
@@ -56,7 +56,7 @@ export async function getAvailability(input: { serviceId: string; staffId: strin
            AND NOT EXISTS (
              SELECT 1 FROM staff_schedule_breaks break_time
              WHERE break_time.staff_weekly_hours_id = hours.id
-               AND tstzrange(((window.source_date + break_time.starts_at) AT TIME ZONE $5), ((window.source_date + break_time.ends_at) AT TIME ZONE $5), '[)')
+               AND tstzrange(((booking_window.source_date + break_time.starts_at) AT TIME ZONE $5), ((booking_window.source_date + break_time.ends_at) AT TIME ZONE $5), '[)')
                  && tstzrange(slot.starts_at, slot.starts_at + make_interval(mins => $2), '[)')
            )
        )

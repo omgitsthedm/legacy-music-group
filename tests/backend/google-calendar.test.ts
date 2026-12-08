@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { calendarEventId, excludeBusySlots, parseGoogleCalendarConfig, putCalendarEvent } from '../../netlify/functions/_shared/google-calendar.mts'
-import { bookingCheckoutSessionParams, bookingHoldRemainsReserved, checkoutHoldMinutes, expectedStripeAccountMatches } from '../../netlify/functions/_shared/bookings.mts'
+import { calendarBusyIntervals, calendarEventId, excludeBusySlots, parseGoogleCalendarConfig, putCalendarEvent } from '../../netlify/functions/_shared/google-calendar.mts'
+import { bookingCheckoutSessionParams, bookingHoldRemainsReserved, canBookCalendar, checkoutHoldMinutes, expectedStripeAccountMatches } from '../../netlify/functions/_shared/bookings.mts'
 
 test('calendar fixture parses only a two-way configuration with unique staff', () => {
   const config = parseGoogleCalendarConfig(JSON.stringify({ version: 1, syncMode: '2-way', clientId: 'fixture-client', clientSecret: 'fixture-secret', eventTitleTemplate: '{service_name}', eventDescriptionTemplate: '{staff_name}', staff: [{ staffId: 'bookly-staff-10', calendarId: 'fixture-calendar', refreshToken: 'fixture-refresh' }] }))
@@ -39,6 +39,30 @@ test('Stripe-backed holds remain reserved until Stripe reports an unpaid expiry'
   assert.equal(bookingHoldRemainsReserved({ holdExpiresAt: expired, stripePaymentStatus: 'open' }, afterExpiry), true)
   assert.equal(bookingHoldRemainsReserved({ holdExpiresAt: expired, stripePaymentStatus: 'paid' }, afterExpiry), true)
   assert.equal(bookingHoldRemainsReserved({ holdExpiresAt: expired, stripePaymentStatus: 'expired' }, afterExpiry), false)
+})
+
+test('checkout runtime rechecks the selected staff calendar and fails closed only for that provider', async () => {
+  const calls: Array<{ staffIds: string[]; startIso: string; endIso: string }> = []
+  const busyReader = async (input: { staffIds: string[]; startIso: string; endIso: string }) => {
+    calls.push(input)
+    return { busyByStaff: new Map(), blockedStaffIds: new Set(['bookly-staff-provider-failed']) }
+  }
+  assert.equal(await canBookCalendar({ staffId: 'bookly-staff-no-calendar', startIso: '2031-01-01T10:00:00.000Z', durationMinutes: 60 }, busyReader), 'available')
+  assert.equal(await canBookCalendar({ staffId: 'bookly-staff-provider-failed', startIso: '2031-01-01T10:00:00.000Z', durationMinutes: 60 }, busyReader), 'provider_unavailable')
+  assert.equal(calls.length, 2)
+  assert.equal(calls[0].endIso, '2031-01-01T11:00:00.000Z')
+})
+
+test('calendar free-busy fixture gives checkout a current conflict window', async () => {
+  const config = parseGoogleCalendarConfig(JSON.stringify({ version: 1, syncMode: '2-way', clientId: 'fixture-client', clientSecret: 'fixture-secret', eventTitleTemplate: '{service_name}', eventDescriptionTemplate: '{staff_name}', staff: [{ staffId: 'bookly-staff-10', calendarId: 'fixture-calendar', refreshToken: 'fixture-refresh' }] }))
+  let calls = 0
+  const fetchFixture = async () => {
+    calls += 1
+    return calls === 1 ? Response.json({ access_token: 'fixture-access' }) : Response.json({ calendars: { 'fixture-calendar': { busy: [{ start: '2031-01-01T10:00:00.000Z', end: '2031-01-01T11:00:00.000Z' }] } } })
+  }
+  const result = await calendarBusyIntervals({ staffIds: ['bookly-staff-10'], startIso: '2031-01-01T09:00:00.000Z', endIso: '2031-01-01T12:00:00.000Z' }, config, fetchFixture as typeof fetch)
+  assert.equal(excludeBusySlots([{ staffId: 'bookly-staff-10', startIso: '2031-01-01T10:00:00.000Z' }], result.busyByStaff, 60).length, 0)
+  assert.equal(result.blockedStaffIds.size, 0)
 })
 
 test('calendar fixture writes the deterministic event identity with no attendee notification', async () => {

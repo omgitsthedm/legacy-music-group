@@ -4,6 +4,7 @@ import { bookingSettings, expireHolds, withTransaction } from './database.mts'
 import { requiredEnv, requiredHttpsUrl } from './runtime.mts'
 import type { CheckoutInput } from './contracts.mts'
 import { newRecordId } from './validation.mts'
+import { calendarBusyIntervals, excludeBusySlots, type BusyInterval } from './google-calendar.mts'
 export { syncConfirmedBookingCalendar } from './google-calendar.mts'
 
 type HeldBooking = { id: string; priceCents: number; currency: string; serviceName: string; holdExpiresAt: Date; existingCheckoutUrl?: string; existingSessionId?: string }
@@ -16,6 +17,16 @@ export function expectedStripeAccountMatches(actualAccountId: string, expectedAc
 
 export function bookingHoldRemainsReserved(input: { holdExpiresAt: Date; stripePaymentStatus?: string | null }, now = new Date()) {
   return input.holdExpiresAt > now || input.stripePaymentStatus === 'open' || input.stripePaymentStatus === 'paid'
+}
+
+type CalendarBusyReader = (input: { staffIds: string[]; startIso: string; endIso: string }) => Promise<{ busyByStaff: Map<string, BusyInterval[]>; blockedStaffIds: Set<string> }>
+export type CalendarBookingCheck = 'available' | 'busy' | 'provider_unavailable'
+
+export async function canBookCalendar(input: { staffId: string; startIso: string; durationMinutes: number }, readBusy: CalendarBusyReader = calendarBusyIntervals): Promise<CalendarBookingCheck> {
+  const endIso = new Date(new Date(input.startIso).valueOf() + input.durationMinutes * 60_000).toISOString()
+  const calendar = await readBusy({ staffIds: [input.staffId], startIso: input.startIso, endIso })
+  if (calendar.blockedStaffIds.has(input.staffId)) return 'provider_unavailable'
+  return excludeBusySlots([{ staffId: input.staffId, startIso: input.startIso }], calendar.busyByStaff, input.durationMinutes).length ? 'available' : 'busy'
 }
 
 let verifiedStripeAccountUntil = 0
@@ -85,6 +96,7 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
     if (!candidates.rows.length) throw new ApiError(409, 'unavailable', 'That service option is no longer available.')
     const start = new Date(input.startIso)
     const end = new Date(start.valueOf() + input.durationMinutes * 60_000)
+    let calendarProviderUnavailable = false
     for (const candidate of candidates.rows) {
       const withinHours = await client.query(
         `WITH requested AS (
@@ -130,6 +142,9 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
         [candidate.staff_id, start.toISOString(), end.toISOString()],
       )
       if (operatorBlock.rows.length) continue
+      const calendarCheck = await canBookCalendar({ staffId: candidate.staff_id, startIso: start.toISOString(), durationMinutes: input.durationMinutes })
+      if (calendarCheck === 'provider_unavailable') { calendarProviderUnavailable = true; continue }
+      if (calendarCheck === 'busy') continue
       const id = newRecordId()
       await client.query('SAVEPOINT booking_slot')
       try {
@@ -148,6 +163,7 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
         throw error
       }
     }
+    if (calendarProviderUnavailable) throw new ApiError(503, 'booking_configuration_unavailable', 'Live calendar availability is being configured. Please contact the studio.')
     throw new ApiError(409, 'unavailable', 'That session time is no longer available.')
   })
 
