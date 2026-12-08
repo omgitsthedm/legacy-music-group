@@ -25,8 +25,15 @@ export default async (request: Request, _context: Context) => {
     // truthful pending states. The durable outbox and hourly recovery own
     // delivery; the inquiry itself has already been safely recorded.
     const delivery = await dispatchOutbox({ limit: 1, entity: { type: 'contact', id: submission.id } })
-    const notificationState = delivery.accepted ? 'accepted' : 'pending'
-    return json({ id: submission.id, notificationState }, submission.existing ? 200 : 201)
+    const notificationState = delivery.accepted || submission.notification_state === 'accepted' ? 'accepted' : 'pending'
+    return json({
+      id: submission.id,
+      accepted: true,
+      notificationState,
+      message: notificationState === 'accepted'
+        ? 'Thanks — your message is saved with the studio.'
+        : 'Your message is saved. Email notification is pending; please call the studio if you need a quick answer.',
+    }, submission.existing ? 200 : 201)
   } catch (error) {
     return apiError(error)
   }

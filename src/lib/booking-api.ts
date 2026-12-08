@@ -148,7 +148,7 @@ export function getBookingStatus(sessionId: string) {
 }
 
 export function submitContactRequest(payload: ContactRequest) {
-  return idempotentRequest<{ accepted: boolean, message?: string }>('contact', '/contact', payload)
+  return idempotentRequest<{ accepted: boolean, notificationState?: 'accepted' | 'pending', message?: string }>('contact', '/contact', payload)
 }
 
 export type StudioSession = { authenticated: true, csrfToken: string, expiresAt: string }
