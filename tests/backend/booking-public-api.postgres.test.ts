@@ -32,7 +32,7 @@ async function postgres() {
   for (const name of (await readdir(migrations)).filter((file) => file.endsWith('.sql')).sort()) await pool.query(await readFile(join(migrations, name), 'utf8'))
   return {
     connectionString,
-    query: <T>(sql: string, values?: unknown[]) => pool.query<T>(sql, values),
+    query: <T extends Record<string, unknown> = Record<string, unknown>>(sql: string, values?: unknown[]) => pool.query<T>(sql, values),
     stop: async () => { await pool.end(); server.kill('SIGTERM'); await new Promise<void>((resolve) => server.once('exit', resolve)); await rm(directory, { recursive: true, force: true }) },
   }
 }

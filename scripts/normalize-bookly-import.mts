@@ -94,6 +94,7 @@ const serviceOptions = rawStaffServices.flatMap((row) => {
   if (priceCents === null && fallbackPriceCents === null) throw new Error(`Bookly staff service ${String(row.id)} has no numeric price.`)
   if (unitsMin === null || unitsMax === null || !Number.isInteger(unitsMin) || !Number.isInteger(unitsMax) || unitsMin < 1 || unitsMax < unitsMin) throw new Error(`Bookly service ${String(row.service_id)} has invalid unit limits.`)
   const basePriceCents = priceCents ?? fallbackPriceCents
+  if (basePriceCents === null) throw new Error(`Bookly staff service ${String(row.id)} has no numeric price.`)
   const isExplicitZeroPriceTestOption = String(row.service_id) === String(zeroPriceTestServiceId) && staffById.get(String(row.staff_id))?.visibility === 'public' && basePriceCents === 0
   return Array.from({ length: unitsMax - unitsMin + 1 }, (_, offset) => {
     const units = unitsMin + offset
