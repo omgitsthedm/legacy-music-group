@@ -4,15 +4,49 @@ import { bookingSettings, withTransaction } from './database.mts'
 import { requiredEnv, requiredHttpsUrl } from './runtime.mts'
 import type { CheckoutInput } from './contracts.mts'
 import { newRecordId } from './validation.mts'
+export { syncConfirmedBookingCalendar } from './google-calendar.mts'
 
 type HeldBooking = { id: string; priceCents: number; currency: string; serviceName: string; holdExpiresAt: Date; existingCheckoutUrl?: string; existingSessionId?: string }
+
+export function checkoutHoldMinutes(minutes: number) { return Math.max(minutes, 35) }
+
+export function expectedStripeAccountMatches(actualAccountId: string, expectedAccountId: string) {
+  return Boolean(actualAccountId) && actualAccountId === expectedAccountId
+}
+
+let verifiedStripeAccountUntil = 0
+
+async function verifiedStripeClient() {
+  const stripe = stripeClient()
+  if (Date.now() < verifiedStripeAccountUntil) return stripe
+  const account = await stripe.accounts.retrieveCurrent()
+  if (!expectedStripeAccountMatches(account.id, requiredEnv('STRIPE_EXPECTED_ACCOUNT_ID'))) throw new ApiError(503, 'payment_configuration_unavailable', 'Online payment is being configured. Please contact the studio.')
+  verifiedStripeAccountUntil = Date.now() + 5 * 60_000
+  return stripe
+}
+
+export function bookingCheckoutSessionParams(input: { customerEmail: string; bookingId: string; holdExpiresAt: Date; priceCents: number; currency: string; serviceName: string; siteUrl: URL }): Stripe.Checkout.SessionCreateParams {
+  return {
+    mode: 'payment',
+    allowed_payment_method_types: ['card'],
+    customer_email: input.customerEmail,
+    client_reference_id: input.bookingId,
+    success_url: new URL('/booking/confirmation?session_id={CHECKOUT_SESSION_ID}', input.siteUrl).toString(),
+    cancel_url: new URL('/book', input.siteUrl).toString(),
+    expires_at: Math.floor(input.holdExpiresAt.valueOf() / 1000),
+    line_items: [{ price_data: { currency: input.currency.toLowerCase(), unit_amount: input.priceCents, product_data: { name: input.serviceName } }, quantity: 1 }],
+    metadata: { booking_id: input.bookingId },
+  }
+}
 
 function stripeClient() {
   return new Stripe(requiredEnv('STRIPE_SECRET_KEY'))
 }
 
 export async function createBookingCheckout(input: CheckoutInput, idempotencyKey: string, requestHash: string) {
+  const stripe = await verifiedStripeClient()
   const held = await withTransaction(async (client): Promise<HeldBooking> => {
+    await client.query("UPDATE booking_reservations SET status = 'expired', updated_at = NOW() WHERE status = 'hold' AND hold_expires_at <= NOW()")
     await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [idempotencyKey])
     const existing = await client.query<{ id: string; request_hash: string; price_cents: number; currency: string; service_name: string; hold_expires_at: Date; checkout_url: string | null; session_id: string | null }>(
       `SELECT reservation.id, reservation.request_hash, reservation.amount_cents AS price_cents, reservation.currency,
@@ -63,17 +97,26 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
         [candidate.staff_id, start.toISOString(), end.toISOString()],
       )
       if (timeOff.rows.length) continue
+      const operatorBlock = await client.query(
+        `SELECT 1 FROM operator_blocks WHERE (staff_id IS NULL OR staff_id = $1)
+         AND tstzrange(starts_at, ends_at, '[)') && tstzrange($2::timestamptz, $3::timestamptz, '[)') LIMIT 1`,
+        [candidate.staff_id, start.toISOString(), end.toISOString()],
+      )
+      if (operatorBlock.rows.length) continue
       const id = newRecordId()
+      await client.query('SAVEPOINT booking_slot')
       try {
         const inserted = await client.query<{ hold_expires_at: Date }>(
           `INSERT INTO booking_reservations
             (id, staff_id, service_id, service_option_id, customer_name, customer_email, customer_phone, customer_notes, starts_at, ends_at, status, hold_expires_at, idempotency_key, request_hash, amount_cents, currency)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'hold',NOW() + make_interval(mins => $11),$12,$13,$14,$15)
            RETURNING hold_expires_at`,
-          [id, candidate.staff_id, input.serviceId, candidate.option_id, input.customer.name, input.customer.email, input.customer.phone ?? null, input.customer.notes ?? null, start.toISOString(), end.toISOString(), settings.checkoutHoldMinutes, idempotencyKey, requestHash, candidate.price_cents, candidate.currency],
+          [id, candidate.staff_id, input.serviceId, candidate.option_id, input.customer.name, input.customer.email, input.customer.phone ?? null, input.customer.notes ?? null, start.toISOString(), end.toISOString(), checkoutHoldMinutes(settings.checkoutHoldMinutes), idempotencyKey, requestHash, candidate.price_cents, candidate.currency],
         )
+        await client.query('RELEASE SAVEPOINT booking_slot')
         return { id, priceCents: candidate.price_cents, currency: candidate.currency, serviceName: candidate.service_name, holdExpiresAt: inserted.rows[0].hold_expires_at }
       } catch (error: unknown) {
+        await client.query('ROLLBACK TO SAVEPOINT booking_slot')
         if (typeof error === 'object' && error && 'code' in error && error.code === '23P01') continue
         throw error
       }
@@ -83,17 +126,7 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
 
   if (held.existingCheckoutUrl && held.existingSessionId) return { bookingId: held.id, sessionId: held.existingSessionId, checkoutUrl: held.existingCheckoutUrl }
   const siteUrl = requiredHttpsUrl('PUBLIC_SITE_URL')
-  const stripe = stripeClient()
-  const session = await stripe.checkout.sessions.create({
-    mode: 'payment',
-    customer_email: input.customer.email,
-    client_reference_id: held.id,
-    success_url: new URL('/booking/confirmation?session_id={CHECKOUT_SESSION_ID}', siteUrl).toString(),
-    cancel_url: new URL('/booking', siteUrl).toString(),
-    expires_at: Math.floor(held.holdExpiresAt.valueOf() / 1000),
-    line_items: [{ price_data: { currency: held.currency.toLowerCase(), unit_amount: held.priceCents, product_data: { name: held.serviceName } }, quantity: 1 }],
-    metadata: { booking_id: held.id },
-  }, { idempotencyKey })
+  const session = await stripe.checkout.sessions.create(bookingCheckoutSessionParams({ customerEmail: input.customer.email, bookingId: held.id, holdExpiresAt: held.holdExpiresAt, priceCents: held.priceCents, currency: held.currency, serviceName: held.serviceName, siteUrl }), { idempotencyKey })
   if (!session.url) throw new ApiError(502, 'checkout_unavailable', 'The payment service did not return a checkout URL.')
   await withTransaction(async (client) => {
     await client.query(
@@ -101,6 +134,10 @@ export async function createBookingCheckout(input: CheckoutInput, idempotencyKey
        VALUES ($1,$2,$3,to_timestamp($4))
        ON CONFLICT (booking_id) DO NOTHING`,
       [session.id, held.id, session.url, session.expires_at],
+    )
+    await client.query(
+      "UPDATE booking_reservations SET hold_expires_at=to_timestamp($2), updated_at=NOW() WHERE id=$1 AND status='hold'",
+      [held.id, session.expires_at],
     )
   })
   return { bookingId: held.id, sessionId: session.id, checkoutUrl: session.url }

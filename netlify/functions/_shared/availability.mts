@@ -1,5 +1,7 @@
 import { databaseClient, expireHolds } from './database.mts'
+import { ApiError } from './api.mts'
 import type { AvailabilitySlot } from './contracts.mts'
+import { calendarBusyIntervals, excludeBusySlots } from './google-calendar.mts'
 
 type SlotRow = { starts_at: Date; staff_id: string }
 
@@ -62,7 +64,15 @@ export async function getAvailability(input: { serviceId: string; staffId: strin
       [input.serviceId, input.durationMinutes, input.staffId, input.date, timezone, interval, lead, horizon],
     )
     await client.query('COMMIT')
-    const slots: AvailabilitySlot[] = result.rows.map((row) => ({ startIso: row.starts_at.toISOString(), staffId: row.staff_id }))
+    const candidateSlots: AvailabilitySlot[] = result.rows.map((row) => ({ startIso: row.starts_at.toISOString(), staffId: row.staff_id }))
+    const earliestSlot = candidateSlots.at(0)
+    const latestSlot = candidateSlots.at(-1)
+    const calendar = earliestSlot && latestSlot
+      ? await calendarBusyIntervals({ staffIds: candidateSlots.map((slot) => slot.staffId), startIso: earliestSlot.startIso, endIso: new Date(new Date(latestSlot.startIso).valueOf() + input.durationMinutes * 60_000).toISOString() })
+      : { busyByStaff: new Map(), blockedStaffIds: new Set<string>() }
+    const calendarEligibleSlots = candidateSlots.filter((slot) => !calendar.blockedStaffIds.has(slot.staffId))
+    if (candidateSlots.length && calendarEligibleSlots.length === 0) throw new ApiError(503, 'booking_configuration_unavailable', 'Live calendar availability is being configured. Please contact the studio.')
+    const slots = excludeBusySlots(calendarEligibleSlots, calendar.busyByStaff, input.durationMinutes)
     return { timezone, date: input.date, serviceId: input.serviceId, durationMinutes: input.durationMinutes, slots }
   } catch (error) {
     await client.query('ROLLBACK')
