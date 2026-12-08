@@ -106,13 +106,20 @@ export async function enqueueContactMail(client: QueryClient, contact: ContactNo
 
 async function claimOutbox(limit: number, entity?: { type: 'booking' | 'contact'; id: string }) {
   return withTransaction(async (client) => {
-    // A network result can be unknown. Reusing the stored provider idempotency
-    // key after an hour is safe and avoids eager duplicate sends.
+    // Resend idempotency expires after 24 hours. Retry an unknown result only
+    // with its original key and only inside a conservative 20-hour window;
+    // beyond that, preserve the record for manual resolution rather than risk
+    // delivering a duplicate message.
     await client.query(
       `UPDATE notification_outbox
-       SET state='queued', locked_at=NULL, next_attempt_at=NOW(), updated_at=NOW(),
-           last_error='Provider result was unknown; retrying with the same idempotency key.'
-       WHERE state='dispatching' AND locked_at < NOW() - INTERVAL '1 hour'`,
+       SET state=CASE WHEN first_attempt_at <= NOW() - INTERVAL '20 hours' THEN 'manual_review' ELSE 'queued' END,
+           locked_at=NULL,
+           next_attempt_at=CASE WHEN first_attempt_at <= NOW() - INTERVAL '20 hours' THEN next_attempt_at ELSE NOW() END,
+           updated_at=NOW(),
+           last_error=CASE WHEN first_attempt_at <= NOW() - INTERVAL '20 hours'
+             THEN 'Provider result remained unknown beyond the safe idempotency window; manual review required.'
+             ELSE 'Provider result was unknown; retrying with the same idempotency key.' END
+       WHERE state='dispatching' AND locked_at < NOW() - INTERVAL '6 hours'`,
     )
     const values: unknown[] = []
     const filter = entity
@@ -122,7 +129,8 @@ async function claimOutbox(limit: number, entity?: { type: 'booking' | 'contact'
     const pending = await client.query<OutboxRow>(
       `SELECT id, idempotency_key, entity_type, entity_id, recipient_kind, recipient_email, subject, html_body
        FROM notification_outbox
-       WHERE state IN ('queued','failed') AND next_attempt_at <= NOW() ${filter}
+       WHERE state='queued' AND next_attempt_at <= NOW()
+         AND (first_attempt_at IS NULL OR first_attempt_at > NOW() - INTERVAL '20 hours') ${filter}
        ORDER BY next_attempt_at, created_at
        FOR UPDATE SKIP LOCKED LIMIT $${values.length}`,
       values,
@@ -130,7 +138,8 @@ async function claimOutbox(limit: number, entity?: { type: 'booking' | 'contact'
     for (const message of pending.rows) {
       await client.query(
         `UPDATE notification_outbox
-         SET state='dispatching', attempt_count=attempt_count+1, last_attempt_at=NOW(), locked_at=NOW(), updated_at=NOW(), last_error=NULL
+         SET state='dispatching', attempt_count=attempt_count+1, first_attempt_at=COALESCE(first_attempt_at,NOW()),
+             last_attempt_at=NOW(), locked_at=NOW(), updated_at=NOW(), last_error=NULL
          WHERE id=$1`,
         [message.id],
       )
@@ -157,12 +166,12 @@ async function acceptOutbox(row: OutboxRow, providerMessageId: string) {
   })
 }
 
-async function failOutbox(row: OutboxRow) {
+async function manualReviewOutbox(row: OutboxRow) {
   await withTransaction(async (client) => {
     await client.query(
       `UPDATE notification_outbox
-       SET state='failed', locked_at=NULL, next_attempt_at=NOW() + INTERVAL '6 hours', updated_at=NOW(),
-           last_error='Provider rejected the request; retry is delayed.'
+       SET state='manual_review', locked_at=NULL, updated_at=NOW(),
+           last_error='Provider rejected the request; manual review is required before any new delivery attempt.'
        WHERE id=$1 AND state='dispatching'`,
       [row.id],
     )
@@ -184,10 +193,12 @@ export async function dispatchOutbox(options: { limit?: number; entity?: { type:
       accepted += 1
       await acceptOutbox(row, result.providerMessageId)
     } else if (result.state === 'rejected') {
-      await failOutbox(row)
+      // A known provider rejection has not been accepted for delivery. Do not
+      // auto-retry it: any corrective resend needs an operator and a new key.
+      await manualReviewOutbox(row)
     }
-    // Unknown attempts deliberately remain dispatching until the hourly job
-    // retries the exact same provider idempotency key.
+    // Unknown attempts remain dispatching until the six-hour recovery job
+    // reuses the same provider key, but only before the 20-hour cutoff.
   }
   return { attempted: rows.length, accepted, pending: rows.length !== accepted }
 }

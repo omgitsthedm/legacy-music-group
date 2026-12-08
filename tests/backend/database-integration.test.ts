@@ -107,6 +107,7 @@ test('native schema enforces booking, mail, and authorization invariants', async
   } as const
   for (const key of Object.values(environment)) previous.set(key, process.env[key])
   const originalFetch = globalThis.fetch
+  let mailAttemptCount = 0
   try {
     process.env.NETLIFY_DB_URL = database.connectionString
     // @netlify/database reads the connection setting from the runtime helper.
@@ -122,7 +123,10 @@ test('native schema enforces booking, mail, and authorization invariants', async
     process.env.LEGACY_REPLY_TO = 'studio@example.test'
     process.env.LEGACY_NOTIFICATION_TO = 'operator@example.test'
     ;(globalThis as typeof globalThis & { Netlify: unknown }).Netlify = { env: { get: (name: string) => process.env[name] } } as never
-    globalThis.fetch = async () => { throw new Error('fixture timeout') }
+    globalThis.fetch = async () => {
+      mailAttemptCount += 1
+      throw new Error('fixture timeout')
+    }
 
     await database.query(`INSERT INTO studio_staff (id,display_name) VALUES ('staff-fixture','Fixture Engineer')`)
     await database.query(`INSERT INTO studio_services (id,name) VALUES ('service-fixture','Fixture Session')`)
@@ -144,10 +148,16 @@ test('native schema enforces booking, mail, and authorization invariants', async
     await dispatchOutbox({ entity: { type: 'contact', id: contactId }, limit: 1 })
     const unknown = await database.query<{ state: string; idempotency_key: string }>('SELECT state,idempotency_key FROM notification_outbox WHERE entity_id=$1', [contactId])
     assert.deepEqual(unknown.rows, [{ state: 'dispatching', idempotency_key: `contact:${contactId}:operator` }])
-    await database.query("UPDATE notification_outbox SET locked_at=NOW() - INTERVAL '2 hours' WHERE entity_id=$1", [contactId])
+    await database.query("UPDATE notification_outbox SET locked_at=NOW() - INTERVAL '7 hours' WHERE entity_id=$1", [contactId])
     await dispatchOutbox({ entity: { type: 'contact', id: contactId }, limit: 1 })
     const retried = await database.query<{ state: string; attempt_count: number }>('SELECT state,attempt_count FROM notification_outbox WHERE entity_id=$1', [contactId])
     assert.deepEqual(retried.rows, [{ state: 'dispatching', attempt_count: 2 }])
+    assert.equal(mailAttemptCount, 2)
+    await database.query("UPDATE notification_outbox SET first_attempt_at=NOW() - INTERVAL '25 hours', locked_at=NOW() - INTERVAL '7 hours' WHERE entity_id=$1", [contactId])
+    await dispatchOutbox({ entity: { type: 'contact', id: contactId }, limit: 1 })
+    const terminalUnknown = await database.query<{ state: string; attempt_count: number; last_error: string }>('SELECT state,attempt_count,last_error FROM notification_outbox WHERE entity_id=$1', [contactId])
+    assert.deepEqual(terminalUnknown.rows, [{ state: 'manual_review', attempt_count: 2, last_error: 'Provider result remained unknown beyond the safe idempotency window; manual review required.' }])
+    assert.equal(mailAttemptCount, 2)
 
     const sessionId = 'cs_test_123456789012'
     await database.query("UPDATE booking_reservations SET status='confirmed',hold_expires_at=NULL WHERE id='00000000-0000-4000-8000-000000000001'")
