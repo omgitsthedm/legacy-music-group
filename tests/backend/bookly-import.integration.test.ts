@@ -36,10 +36,19 @@ test('Bookly private payload persists through the import endpoint and remains id
     await run('npx', ['tsx', 'scripts/normalize-bookly-import.mts', '--input-dir', privateDir, '--output', payloadPath])
     assert.equal((await stat(payloadPath)).mode & 0o777, 0o600)
     const payload = JSON.parse(await readFile(payloadPath, 'utf8')) as Record<string, unknown>
+    const bookly = JSON.parse(await readFile(join(privateDir, 'bookly-migration-private.json'), 'utf8')) as { services: Array<{ id: string; title: string; units_min: string; units_max: string }>; staff_services: Array<{ service_id: string }> }
+    const serviceById = new Map(bookly.services.map((service) => [service.id, service]))
+    const expectedOptions = bookly.staff_services.reduce((count, staffService) => {
+      const service = serviceById.get(staffService.service_id)
+      assert.ok(service)
+      return count + Number(service.units_max) - Number(service.units_min) + 1
+    }, 0)
     const future = (payload.futureBookings as Array<Record<string, unknown>>).map((row) => row.appointment as Record<string, string>)
     assert.equal((payload.catalog as Record<string, Array<unknown>>).services.length, 20)
     assert.equal((payload.catalog as Record<string, Array<unknown>>).staff.length, 6)
-    assert.equal((payload.catalog as Record<string, Array<unknown>>).options.length, 81)
+    assert.equal((payload.catalog as Record<string, Array<unknown>>).options.length, expectedOptions)
+    const normalizedOptions = (payload.catalog as { options: Array<{ active: boolean; metadata: { importInactiveReason: string | null } }> }).options
+    assert.equal(normalizedOptions.filter((option) => !option.active && option.metadata.importInactiveReason === 'explicit_bookly_zero_price_test_service').length, 3)
     assert.equal((payload.catalog as Record<string, Array<unknown>>).hours.length, 42)
     assert.equal((payload.catalog as Record<string, Array<unknown>>).timeOff.length, 95)
     assert.equal((payload.catalog as Record<string, Array<unknown>>).breaks.length, 3)
@@ -66,7 +75,7 @@ test('Bookly private payload persists through the import endpoint and remains id
       SELECT 'series', count(*)::int FROM legacy_series_archive
     `)
     assert.deepEqual(Object.fromEntries(counts.rows.map((row) => [row.name, row.count])), {
-      staff: 6, services: 20, options: 81, hours: 42, holidays: 95, breaks: 3, future: 2,
+      staff: 6, services: 20, options: expectedOptions, hours: 42, holidays: 95, breaks: 3, future: 2,
       customers: 1509, payments: 2175, appointments: 1168, customer_appointments: 455, orders: 1992, series: 0,
     })
     const importedTimes = await db.query<{ local_start: string; local_end: string }>(`SELECT to_char(starts_at AT TIME ZONE 'America/Chicago', 'YYYY-MM-DD HH24:MI:SS') AS local_start, to_char(ends_at AT TIME ZONE 'America/Chicago', 'YYYY-MM-DD HH24:MI:SS') AS local_end FROM booking_reservations WHERE status='imported' ORDER BY starts_at`)

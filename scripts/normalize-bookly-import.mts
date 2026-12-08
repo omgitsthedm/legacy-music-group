@@ -47,7 +47,12 @@ const rawHolidays = rows(bookly.holidays)
 const rawBreaks = rows(bookly.schedule_item_breaks)
 const option = new Map(rows(options.options).map((row) => [string(row.option_name), string(row.option_value)]))
 const serviceById = new Map(rawServices.map((row) => [String(row.id), row]))
+const staffById = new Map(rawStaff.map((row) => [String(row.id), row]))
 const hoursById = new Map(rawHours.map((row) => [String(row.id), row]))
+// Resolve this exact Bookly test-service source ID from the private export. Its
+// $0 options are historical data, not public payment inventory.
+const zeroPriceTestServiceId = rawServices.find((row) => row.title === 'Testing (Med)')?.id
+if (zeroPriceTestServiceId === undefined) throw new Error('The expected private Bookly test service is missing.')
 
 const services = rawServices.map((row) => ({
   id: asBooklyId('bookly-service', row.id),
@@ -78,32 +83,47 @@ const staff = rawStaff.map((row) => ({
   active: row.visibility === 'public',
   metadata: { timeZone: string(row.time_zone) || 'America/Chicago', source: row },
 }))
-const serviceOptions = rawStaffServices.map((row) => {
+const serviceOptions = rawStaffServices.flatMap((row) => {
   const service = serviceById.get(String(row.service_id))
   const priceCents = cents(row.price)
   const fallbackPriceCents = cents(service?.price)
   const durationMinutes = secondsToMinutes(service?.duration)
+  const unitsMin = number(service?.units_min)
+  const unitsMax = number(service?.units_max)
   if (durationMinutes === null || durationMinutes <= 0) throw new Error(`Bookly staff service ${String(row.id)} has no supported service duration.`)
   if (priceCents === null && fallbackPriceCents === null) throw new Error(`Bookly staff service ${String(row.id)} has no numeric price.`)
-  return {
-    id: asBooklyId('bookly-staff-service', row.id),
-    sourceBooklyStaffServiceId: row.id,
-    staffId: asBooklyId('bookly-staff', row.staff_id),
-    serviceId: asBooklyId('bookly-service', row.service_id),
-    durationMinutes,
-    priceCents: priceCents ?? fallbackPriceCents,
-    currency: option.get('bookly_pmt_currency') || 'USD',
-    active: true,
-    metadata: {
-      capacityMin: row.capacity_min,
-      capacityMax: row.capacity_max,
-      deposit: row.deposit,
-      serviceDurationSeconds: service?.duration,
-      servicePaddingLeftSeconds: service?.padding_left,
-      servicePaddingRightSeconds: service?.padding_right,
-      source: row,
-    },
-  }
+  if (unitsMin === null || unitsMax === null || !Number.isInteger(unitsMin) || !Number.isInteger(unitsMax) || unitsMin < 1 || unitsMax < unitsMin) throw new Error(`Bookly service ${String(row.service_id)} has invalid unit limits.`)
+  const basePriceCents = priceCents ?? fallbackPriceCents
+  const isExplicitZeroPriceTestOption = String(row.service_id) === String(zeroPriceTestServiceId) && staffById.get(String(row.staff_id))?.visibility === 'public' && basePriceCents === 0
+  return Array.from({ length: unitsMax - unitsMin + 1 }, (_, offset) => {
+    const units = unitsMin + offset
+    return {
+      id: `${asBooklyId('bookly-staff-service', row.id)}-units-${units}`,
+      // The native source column is unique. The raw source ID is still retained
+      // for every unit option in metadata below.
+      sourceBooklyStaffServiceId: units === unitsMin ? row.id : null,
+      staffId: asBooklyId('bookly-staff', row.staff_id),
+      serviceId: asBooklyId('bookly-service', row.service_id),
+      durationMinutes: durationMinutes * units,
+      priceCents: basePriceCents * units,
+      currency: option.get('bookly_pmt_currency') || 'USD',
+      active: !isExplicitZeroPriceTestOption,
+      metadata: {
+        booklyUnits: units,
+        booklyUnitsMin: unitsMin,
+        booklyUnitsMax: unitsMax,
+        sourceBooklyStaffServiceId: row.id,
+        importInactiveReason: isExplicitZeroPriceTestOption ? 'explicit_bookly_zero_price_test_service' : null,
+        capacityMin: row.capacity_min,
+        capacityMax: row.capacity_max,
+        deposit: row.deposit,
+        serviceDurationSeconds: service?.duration,
+        servicePaddingLeftSeconds: service?.padding_left,
+        servicePaddingRightSeconds: service?.padding_right,
+        source: row,
+      },
+    }
+  })
 })
 const hours = rawHours.flatMap((row) => {
   const dayIndex = number(row.day_index)
@@ -170,10 +190,19 @@ const catalog = {
   timeOff,
   breaks,
 }
-const futureBookings = rows(future.bookings).map((row) => ({
-  appointment: row.appointment,
-  customerAppointments: rows(row.customer_appointments),
-}))
+const futureBookings = rows(future.bookings).map((row) => {
+  const appointment = rows([row.appointment])[0]
+  const customerAppointments = rows(row.customer_appointments)
+  const customerAppointment = customerAppointments[0]?.customer_appointment
+  const joined = customerAppointment && typeof customerAppointment === 'object' ? customerAppointment as Row : null
+  const units = number(joined?.units) ?? 1
+  const matchingStaffService = rawStaffServices.find((item) => String(item.staff_id) === String(appointment?.staff_id) && String(item.service_id) === String(appointment?.service_id))
+  return {
+    appointment: row.appointment,
+    customerAppointments,
+    serviceOptionId: matchingStaffService ? `${asBooklyId('bookly-staff-service', matchingStaffService.id)}-units-${units}` : null,
+  }
+})
 const archives = {
   customers: rows(history.customers),
   payments: rows(history.payments),
