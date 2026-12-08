@@ -29,8 +29,8 @@ Profile portraits in this review site are illustrations, not verified team photo
 
 ## Booking and terms
 
-- Booking: __LEGACY_BACKEND_ORIGIN__/service-plus/
-- Terms: __LEGACY_BACKEND_ORIGIN__/terms-and-conditions/
-- Contact: __LEGACY_BACKEND_ORIGIN__/contacts/
+- Booking: __SITE_ORIGIN__/book
+- Terms: __SITE_ORIGIN__/terms
+- Contact: __SITE_ORIGIN__/contact
 
 All service-area pages refer to the one Deep Ellum studio. Check current social posts for event dates and locations. No recurring schedule is confirmed here.

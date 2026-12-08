@@ -8,7 +8,7 @@
  * nothing hand-kept, so a route that exists in dist is in the sitemap.
  *
  *   npm run build                    # preview: empty sitemap (current state)
- *   RELEASE_MODE=production APPROVED_SITE_ID=... LEGACY_BACKEND_ORIGIN=https://... npm run build
+ *   RELEASE_MODE=production APPROVED_SITE_ID=... npm run build
  */
 import { readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'

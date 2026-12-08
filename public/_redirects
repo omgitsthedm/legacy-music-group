@@ -5,19 +5,19 @@
 /engineers/3    /engineers/wayne    301
 /engineers/4    /engineers/terry    301
 
-# Preserve verified Booking, contact, and terms handoffs.
-/service-plus/                 __LEGACY_BACKEND_ORIGIN__/service-plus/                 301!
-/contacts/                     __LEGACY_BACKEND_ORIGIN__/contacts/                     301!
-/terms-and-conditions/         __LEGACY_BACKEND_ORIGIN__/terms-and-conditions/         301!
-/thank-you-for-booking-2/      __LEGACY_BACKEND_ORIGIN__/thank-you-for-booking-2/      301!
+# Preserve former WordPress entry points on their native Legacy equivalents.
+/service-plus/                 /book                                                    301
+/contacts/                     /contact                                                 301
+/terms-and-conditions/         /terms                                                   301
+/thank-you-for-booking-2/      /booking/confirmation                                   301
 
 # Hold legacy merchandise paths at a real studio contact route until the
 # separately configured commerce checkout is ready for public transactions.
-/shop/                         __LEGACY_BACKEND_ORIGIN__/contacts/                     301!
-/buy-beats/                    __LEGACY_BACKEND_ORIGIN__/contacts/                     301!
-/cart/                         __LEGACY_BACKEND_ORIGIN__/contacts/                     301!
-/checkout/                     __LEGACY_BACKEND_ORIGIN__/contacts/                     301!
-/product/*                     __LEGACY_BACKEND_ORIGIN__/contacts/                     301!
+/shop/                         /contact                                                 301
+/buy-beats/                    /contact                                                 301
+/cart/                         /contact                                                 301
+/checkout/                     /contact                                                 301
+/product/*                     /contact                                                 301
 
 # Map former WordPress service, team, and theme URLs to retained Legacy pages.
 /services-page/                /services                                                301
