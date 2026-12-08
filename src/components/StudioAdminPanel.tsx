@@ -102,7 +102,7 @@ export default function StudioAdminPanel() {
     setState('loading')
     setMessage('')
     try {
-      await endStudioSession()
+      await endStudioSession(csrfToken)
       setAuthenticated(false)
       setCsrfToken('')
       setBookings([])

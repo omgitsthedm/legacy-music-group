@@ -109,7 +109,7 @@ async function manualBlock(request: Request) {
 export default async (request: Request, _context: Context) => {
   try {
     const path = new URL(request.url).pathname
-    if (request.method === 'POST' && path === '/api/admin/session') return signIn(request)
+    if (request.method === 'POST' && path === '/api/admin/session') return await signIn(request)
     if (request.method === 'POST' && path === '/api/admin/logout') {
       const active = await session(request, true)
       await withTransaction(async (client) => { await client.query('DELETE FROM admin_sessions WHERE id=$1', [active.id]) })
@@ -117,13 +117,13 @@ export default async (request: Request, _context: Context) => {
       response.headers.set('set-cookie', `${cookieName}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`)
       return response
     }
-    if (request.method === 'GET' && path === '/api/admin/dashboard') return dashboard(request)
-    if (request.method === 'GET' && path === '/api/admin/inquiries') return inquiries(request)
+    if (request.method === 'GET' && path === '/api/admin/dashboard') return await dashboard(request)
+    if (request.method === 'GET' && path === '/api/admin/inquiries') return await inquiries(request)
     const cancelMatch = path.match(/^\/api\/admin\/bookings\/([0-9a-f-]{36})\/cancel$/i)
-    if (request.method === 'POST' && cancelMatch) return cancelBooking(request, cancelMatch[1])
-    if (request.method === 'POST' && path === '/api/admin/blocks') return manualBlock(request)
+    if (request.method === 'POST' && cancelMatch) return await cancelBooking(request, cancelMatch[1])
+    if (request.method === 'POST' && path === '/api/admin/blocks') return await manualBlock(request)
     throw new ApiError(404, 'not_found', 'Studio endpoint not found.')
   } catch (error) { return apiError(error) }
 }
 
-export const config: Config = { path: '/api/admin/*' }
+export const config: Config = { path: '/api/admin/*', rateLimit: { aggregateBy: 'ip', windowSize: 60, windowLimit: 30 } }

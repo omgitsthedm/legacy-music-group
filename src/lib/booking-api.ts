@@ -209,10 +209,10 @@ export function createStudioBlock(payload: { staffId?: string, startsAt: string,
   })
 }
 
-export async function endStudioSession() {
+export async function endStudioSession(csrfToken: string) {
   let response: Response
   try {
-    response = await fetch(`${API_BASE}/admin/logout`, { method: 'POST', headers: { Accept: 'application/json' } })
+    response = await fetch(`${API_BASE}/admin/logout`, { method: 'POST', headers: { Accept: 'application/json', 'X-CSRF-Token': csrfToken } })
   } catch {
     throw new BookingApiError('We could not reach the studio service. Please try again.')
   }
