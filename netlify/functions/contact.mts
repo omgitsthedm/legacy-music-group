@@ -1,7 +1,7 @@
 import type { Config, Context } from '@netlify/functions'
 import { ApiError, apiError, json, readJson, requireMethod } from './_shared/api.mts'
 import { withTransaction } from './_shared/database.mts'
-import { requiredEnv, sendResendEmail } from './_shared/runtime.mts'
+import { dispatchOutbox, enqueueContactMail } from './_shared/mail-outbox.mts'
 import { newRecordId, parseContact, requestHash, requireIdempotencyKey } from './_shared/validation.mts'
 
 export default async (request: Request, _context: Context) => {
@@ -18,25 +18,18 @@ export default async (request: Request, _context: Context) => {
       }
       const id = newRecordId()
       await client.query(`INSERT INTO contact_submissions (id,idempotency_key,request_hash,name,email,phone,message,notification_state) VALUES ($1,$2,$3,$4,$5,$6,$7,'pending')`, [id, idempotencyKey, payloadHash, input.name, input.email, input.phone ?? null, input.message])
+      await enqueueContactMail(client, { id, name: input.name, email: input.email, phone: input.phone, message: input.message })
       return { id, notification_state: 'pending', existing: false }
     })
-    if (submission.existing) return json({ id: submission.id, notificationState: submission.notification_state })
-    const to = requiredEnv('LEGACY_NOTIFICATION_TO')
-    const text = `<p><strong>${escapeHtml(input.name)}</strong> (${escapeHtml(input.email)}) sent an inquiry.</p><p>${escapeHtml(input.message).replace(/\n/g, '<br>')}</p>`
-    const receipt = `<p>Legacy Music Group received your inquiry. The studio will follow up using this email address.</p>`
-    const staffMessageId = await sendResendEmail({ to, subject: 'New Legacy Music Group inquiry', html: text, idempotencyKey: `${submission.id}:staff` })
-    const customerMessageId = await sendResendEmail({ to: input.email, subject: 'Legacy Music Group received your inquiry', html: receipt, idempotencyKey: `${submission.id}:customer` })
-    await withTransaction(async (client) => {
-      await client.query(`UPDATE contact_submissions SET notification_state='accepted', notification_reference=$2, updated_at=NOW() WHERE id=$1`, [submission.id, `${staffMessageId},${customerMessageId}`])
-    })
-    return json({ id: submission.id, notificationState: 'accepted' }, 201)
+    // Missing mail configuration, a timeout, or an existing replay are all
+    // truthful pending states. The durable outbox and hourly recovery own
+    // delivery; the inquiry itself has already been safely recorded.
+    const delivery = await dispatchOutbox({ limit: 1, entity: { type: 'contact', id: submission.id } })
+    const notificationState = delivery.accepted ? 'accepted' : 'pending'
+    return json({ id: submission.id, notificationState }, submission.existing ? 200 : 201)
   } catch (error) {
     return apiError(error)
   }
-}
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] ?? character))
 }
 
 export const config: Config = { path: '/api/contact', method: ['POST'], rateLimit: { aggregateBy: 'ip', windowSize: 60, windowLimit: 5 } }
