@@ -65,11 +65,11 @@ export default async (request: Request, _context: Context) => {
         if (!booking.rows[0] || !isNativePaidSession(session, booking.rows[0])) throw new Error('Stripe session does not match the native booking')
         const confirmed = await client.query<{ id: string }>(
           `UPDATE booking_reservations SET status='confirmed', hold_expires_at=NULL, updated_at=NOW()
-           WHERE id=$1 AND status IN ('hold','expired') RETURNING id`,
+           WHERE id=$1 AND status='hold' RETURNING id`,
           [bookingId],
         )
-        // A late paid event is never silently discarded. If a conflicting hold
-        // exists, the exclusion constraint fails and Stripe retries this event.
+        // Open Stripe sessions remain reserved until Stripe reports them
+        // expired or unpaid, so delayed verified payment webhooks still win.
         if (!confirmed.rows[0] && booking.rows[0].status !== 'confirmed') throw new Error('Paid booking could not be confirmed')
         await client.query("UPDATE stripe_checkout_sessions SET payment_status='paid', updated_at=NOW() WHERE id=$1", [session.id])
         await enqueueBookingMail(client, booking.rows[0])
