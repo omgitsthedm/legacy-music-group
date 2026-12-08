@@ -5,5 +5,38 @@
 /engineers/3    /engineers/wayne    301
 /engineers/4    /engineers/terry    301
 
+# Preserve live WordPress content that remains on its Bookly/commerce backend.
+/service-plus/                 __LEGACY_BACKEND_ORIGIN__/service-plus/                 301!
+/contacts/                     __LEGACY_BACKEND_ORIGIN__/contacts/                     301!
+/terms-and-conditions/         __LEGACY_BACKEND_ORIGIN__/terms-and-conditions/         301!
+/thank-you-for-booking-2/      __LEGACY_BACKEND_ORIGIN__/thank-you-for-booking-2/      301!
+/shop/                         __LEGACY_BACKEND_ORIGIN__/shop/                         301!
+/buy-beats/                    __LEGACY_BACKEND_ORIGIN__/buy-beats/                    301!
+/cart/                         __LEGACY_BACKEND_ORIGIN__/cart/                         301!
+/checkout/                     __LEGACY_BACKEND_ORIGIN__/checkout/                     301!
+/product/*                     __LEGACY_BACKEND_ORIGIN__/product/:splat                301!
+
+# Map former WordPress service, team, and theme URLs to retained Legacy pages.
+/services-page/                /services                                                301
+/services/recording/           /services                                                301
+/services/editing/             /services                                                301
+/services/production/          /services                                                301
+/services/sound-design/        /services                                                301
+/team/                         /engineers                                               301
+/team/wayne/                   /engineers/wayne                                         301
+/team/terry/                   /engineers/terry                                         301
+/equipment/                    /gear                                                    301
+/about-2/                      /studio                                                  301
+/classic-blog/icing-or-no-icing/          /blog                                         301
+/classic-blog/ladies-where-you-at/        /blog                                         301
+/classic-blog/are-you-ready-to-record/    /blog                                         301
+/classic-blog/take-care-of-your-voice/    /blog                                         301
+/grid-2/                       /                                                       301
+/masonry-2/                    /                                                       301
+/cobbles-2/                    /                                                       301
+/shortcodes/                   /                                                       301
+/typography/                   /                                                       301
+/courses-page/                 /                                                       301
+
 # Unknown paths return a real 404 while React renders the branded not-found view.
 /*    /404.html   404

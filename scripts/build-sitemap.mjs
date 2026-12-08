@@ -3,19 +3,20 @@
  *
  * The Netlify host is deliberately noindex while legacymusicgroup.com serves
  * the current WordPress site, so the default build keeps the intentionally
- * empty sitemap byte-for-byte. `INDEXABLE=true` (custom-domain cutover only)
+ * empty sitemap byte-for-byte. A production release (custom-domain cutover only)
  * populates it from the static route documents prerender-meta just emitted —
  * nothing hand-kept, so a route that exists in dist is in the sitemap.
  *
  *   npm run build                    # preview: empty sitemap (current state)
- *   INDEXABLE=true npm run build     # cutover: populated sitemap
+ *   RELEASE_MODE=production APPROVED_SITE_ID=... LEGACY_BACKEND_ORIGIN=https://... npm run build
  */
 import { readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
-const site = (process.env.VITE_SITE_URL || 'https://legacy-music-group.netlify.app').replace(/\/$/, '')
+const production = process.env.RELEASE_MODE === 'production'
+const site = production ? 'https://legacymusicgroup.com' : 'https://legacy-music-group.netlify.app'
 const dist = join(process.cwd(), 'dist')
-const indexable = process.env.INDEXABLE === 'true'
+const indexable = production
 
 const EMPTY =
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n'

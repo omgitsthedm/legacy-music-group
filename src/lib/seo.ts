@@ -2,9 +2,7 @@ import { useEffect } from 'react'
 
 const SITE = {
   name: 'Legacy Music Group',
-  // Netlify is the only verified production host; the custom domain is not
-  // attached to this site and currently serves the previous website.
-  url: 'https://legacy-music-group.netlify.app',
+  url: import.meta.env.VITE_SITE_ORIGIN,
   defaultDescription: 'Studio information and direct contact for Legacy Music Group in Dallas.',
   defaultOgImage: '/images/hero-studio-dark.jpg',
   twitterHandle: '@LegacyMusicGrp',
@@ -63,7 +61,7 @@ export function applySeo({
     'meta[name="robots"]',
     'name',
     'robots',
-    'noindex, nofollow',
+    import.meta.env.VITE_RELEASE_MODE === 'production' ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow',
   )
 
   // Open Graph

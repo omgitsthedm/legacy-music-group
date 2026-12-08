@@ -21,7 +21,11 @@ const server = http.createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     for (const group of headerGroups) if (matches(group.route, pathname)) for (const [name, value] of Object.entries(group.values)) res.setHeader(name, value);
     const redirect = rules.find(([from, , code]) => code.startsWith('3') && matches(from, pathname));
-    if (redirect) { res.writeHead(Number(redirect[2]), { Location: redirect[1] }); res.end(); return; }
+    if (redirect) {
+      const [from, to, code] = redirect;
+      const destination = from.endsWith('*') ? to.replace(':splat', pathname.slice(from.length - 1)) : to;
+      res.writeHead(parseInt(code, 10), { Location: destination }); res.end(); return;
+    }
     let file = path.resolve(root, '.' + pathname);
     if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
     let status = 200;

@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+const backendOrigin=process.env.QA_LEGACY_BACKEND_ORIGIN||'https://legacymusicgroup.com';
+const productionRelease=process.env.QA_RELEASE_MODE==='production';
 const entries=await readdir('dist',{recursive:true,withFileTypes:true});
 const routes=entries.filter(e=>e.isFile()&&e.name==='index.html').map(e=>'/'+path.relative('dist',e.parentPath).replaceAll(path.sep,'/')).sort();
 const sampled=['/','/studio','/services','/pricing','/engineers','/contact'];
@@ -49,8 +51,8 @@ test('mobile home link closes the open menu without changing its design',async({
 });
 test('booking and contact remain actual studio handoffs',async({page})=>{
  await page.goto('/contact');
- await expect(page.getByRole('link',{name:'Open contact page',exact:true})).toHaveAttribute('href','https://legacymusicgroup.com/contacts/');
- await expect(page.getByRole('link',{name:'Open booking page',exact:true})).toHaveAttribute('href','https://legacymusicgroup.com/service-plus/');
+ await expect(page.getByRole('link',{name:'Open contact page',exact:true})).toHaveAttribute('href',`${backendOrigin}/contacts/`);
+ await expect(page.getByRole('link',{name:'Open booking page',exact:true})).toHaveAttribute('href',`${backendOrigin}/service-plus/`);
  expect(await page.locator('a[href="mailto:info@legacymusicgroup.com"]').count()).toBeGreaterThan(0);
  await expect(page.locator('form')).toHaveCount(0);
 });
@@ -76,9 +78,12 @@ test('false search metadata is removed without changing visible content',async({
  const schema=JSON.parse(await page.locator('#jsonld-home-website').textContent());
  expect(schema.name).toBe('Legacy Music Group');expect(schema.potentialAction).toBeUndefined();
 });
-test('deep links, historical aliases, real 404 and noindex headers survive',async({request})=>{
+test('deep links, historical aliases, old WordPress routes, and crawl headers survive',async({request})=>{
  const missing=await request.get('/not-a-real-legacy-page');expect(missing.status()).toBe(404);
  const old=await request.get('/engineers/1',{maxRedirects:0});expect(old.status()).toBe(301);expect(old.headers().location).toContain('/engineers/matthew');
+ const formerService=await request.get('/services/recording/',{maxRedirects:0});expect(formerService.status()).toBe(301);expect(formerService.headers().location).toBe('/services');
+ const formerBooking=await request.get('/service-plus/',{maxRedirects:0});expect(formerBooking.status()).toBe(301);expect(formerBooking.headers().location).toBe(`${backendOrigin}/service-plus/`);
+ const formerProduct=await request.get('/product/legacy-logo-t-shirt/',{maxRedirects:0});expect(formerProduct.status()).toBe(301);expect(formerProduct.headers().location).toBe(`${backendOrigin}/product/legacy-logo-t-shirt/`);
  const deep=await request.get('/blog/inside-legacy-studio/');expect(deep.status()).toBe(200);expect(await deep.text()).toMatch(/src="\/assets\/index-/);
- expect(deep.headers()['x-robots-tag']).toContain('noindex');expect(deep.headers()['x-content-type-options']).toBe('nosniff');
+ expect(deep.headers()['x-robots-tag']).toContain(productionRelease?'index':'noindex');expect(deep.headers()['x-content-type-options']).toBe('nosniff');
 });

@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 52764 --strictPort",
-    "build": "tsc -b && vite build && node scripts/prerender-meta.mjs && node scripts/build-sitemap.mjs && node scripts/finalize.mjs",
+    "build": "tsc -b && vite build && node scripts/configure-release.mjs && node scripts/prerender-meta.mjs && node scripts/build-sitemap.mjs && node scripts/finalize.mjs",
     "lint": "eslint .",
     "test:accessibility-shell": "node scripts/verify-accessibility-shell.mjs",
     "test:analytics-consent": "node scripts/verify-analytics-consent.mjs",

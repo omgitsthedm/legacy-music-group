@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import AnalyticsConsent from './components/AnalyticsConsent'
 import Home from './pages/Home'
 import { BookingContext, type SessionType } from './lib/booking-context'
+import { BOOKING_HANDOFF_URL } from './lib/handoff'
 
 const Engineers = lazy(() => import('./pages/Engineers'))
 const EngineerProfile = lazy(() => import('./pages/EngineerProfile'))
@@ -35,7 +36,7 @@ function NotFound() {
 function App() {
   const location = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [location.pathname])
-  const openBooking = () => window.location.assign('https://legacymusicgroup.com/service-plus/')
+  const openBooking = () => window.location.assign(BOOKING_HANDOFF_URL)
   const openSessionBooking = (_sessionType: SessionType) => { void _sessionType; openBooking() }
 
   return (

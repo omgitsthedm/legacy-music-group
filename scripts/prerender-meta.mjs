@@ -5,7 +5,8 @@ import ts from 'typescript'
 const moduleCode = ts.transpileModule(await readFile('src/lib/data.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText
 const data = await import('data:text/javascript;base64,' + Buffer.from(moduleCode).toString('base64'))
 
-const site = (process.env.VITE_SITE_URL || 'https://legacy-music-group.netlify.app').replace(/\/$/, '')
+const production = process.env.RELEASE_MODE === 'production'
+const site = production ? 'https://legacymusicgroup.com' : 'https://legacy-music-group.netlify.app'
 const dist = path.resolve('dist')
 const source = await readFile(path.join(dist, 'index.html'), 'utf8')
 
@@ -93,7 +94,7 @@ async function setMeta(html, route, title, description, noindex = true) {
 for (const [route, title, description] of routes) {
   const target = path.join(dist, route)
   await mkdir(target, { recursive: true })
-  await writeFile(path.join(target, 'index.html'), await setMeta(source, route, title, description))
+  await writeFile(path.join(target, 'index.html'), await setMeta(source, route, title, description, !production))
 }
 
 await writeFile(

@@ -19,18 +19,18 @@ Profile portraits in this review site are illustrations, not verified team photo
 
 ## Useful pages
 
-- Services: https://legacy-music-group.netlify.app/services
-- Rates: https://legacy-music-group.netlify.app/pricing
-- Gear: https://legacy-music-group.netlify.app/gear
-- Team: https://legacy-music-group.netlify.app/engineers
-- FAQ: https://legacy-music-group.netlify.app/faq
-- Session guides: https://legacy-music-group.netlify.app/blog
-- Contact: https://legacy-music-group.netlify.app/contact
+- Services: __SITE_ORIGIN__/services
+- Rates: __SITE_ORIGIN__/pricing
+- Gear: __SITE_ORIGIN__/gear
+- Team: __SITE_ORIGIN__/engineers
+- FAQ: __SITE_ORIGIN__/faq
+- Session guides: __SITE_ORIGIN__/blog
+- Contact: __SITE_ORIGIN__/contact
 
 ## Booking and terms
 
-- Booking: https://legacymusicgroup.com/service-plus/
-- Terms: https://legacymusicgroup.com/terms-and-conditions/
-- Contact: https://legacymusicgroup.com/contacts/
+- Booking: __LEGACY_BACKEND_ORIGIN__/service-plus/
+- Terms: __LEGACY_BACKEND_ORIGIN__/terms-and-conditions/
+- Contact: __LEGACY_BACKEND_ORIGIN__/contacts/
 
 All service-area pages refer to the one Deep Ellum studio. Check current social posts for event dates and locations. No recurring schedule is confirmed here.
