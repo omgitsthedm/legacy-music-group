@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Instagram, Youtube } from 'lucide-react'
 import { contact, services, neighborhoods } from '../lib/data'
 import LifiCredit from './LifiCredit'
-import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -23,12 +22,12 @@ export default function Footer() {
               Recording and music production on Main Street in Deep Ellum.
               Plan the session, work on the song, and talk through what comes next.
             </p>
-            <a
-              href={BOOKING_HANDOFF_URL}
+            <Link
+              to="/book"
               className="inline-flex items-center justify-center bg-[#E8A33D] text-[#0A0A0A] font-body text-[0.85rem] font-medium px-6 py-2.5 rounded-full hover:bg-[#D4873C] transition-colors duration-300"
             >
-              Book on Legacy
-            </a>
+              Book a session
+            </Link>
             <div className="flex items-center gap-3 pt-2">
               <a
                 href={contact.social.instagram}
@@ -185,6 +184,9 @@ export default function Footer() {
             </Link>
             <Link to="/terms" className="font-body text-[0.85rem] text-[#A38F7B] hover:text-[#F5F0E8] transition-colors duration-300">
               Terms
+            </Link>
+            <Link to="/studio-admin" className="font-body text-[0.85rem] text-[#A38F7B] hover:text-[#F5F0E8] transition-colors duration-300">
+              Studio access
             </Link>
           </div>
         </div>

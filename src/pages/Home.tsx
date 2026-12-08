@@ -30,7 +30,7 @@ export default function Home() {
   useSeo({
     title: 'Recording Studio in Deep Ellum, Dallas',
     description:
-      'Legacy records vocals, bands, voiceovers, and podcasts on Main Street in Deep Ellum. Call, email, or use the studio’s current booking page.',
+      'Legacy records vocals, bands, voiceovers, and podcasts on Main Street in Deep Ellum. Call, email, or book a studio session online.',
     path: '/',
   })
 
@@ -325,13 +325,13 @@ export default function Home() {
               Ready to make a record that lasts?
             </h2>
             <p className="font-body text-[1.1rem] text-[#A38F7B] mt-4 mb-8">
-              Continue to Legacy&apos;s current booking page to review its live session options.
+              Choose a service and review current studio openings in Dallas.
             </p>
             <a
               href={BOOKING_HANDOFF_URL}
               className="bg-[#E8A33D] text-[#0A0A0A] font-body text-[1rem] font-medium px-10 py-4 rounded-full hover:bg-[#D4873C] transition-colors duration-300"
             >
-              Open booking page
+              Book a session
             </a>
           </ScrollReveal>
         </div>

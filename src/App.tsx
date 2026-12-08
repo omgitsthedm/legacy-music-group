@@ -5,7 +5,6 @@ import Footer from './components/Footer'
 import AnalyticsConsent from './components/AnalyticsConsent'
 import Home from './pages/Home'
 import { BookingContext, type SessionType } from './lib/booking-context'
-import { BOOKING_HANDOFF_URL } from './lib/handoff'
 
 const Engineers = lazy(() => import('./pages/Engineers'))
 const EngineerProfile = lazy(() => import('./pages/EngineerProfile'))
@@ -20,6 +19,9 @@ const BlogPost = lazy(() => import('./pages/BlogPost'))
 const Reviews = lazy(() => import('./pages/Reviews'))
 const Events = lazy(() => import('./pages/Events'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Booking = lazy(() => import('./pages/Booking'))
+const BookingConfirmation = lazy(() => import('./pages/BookingConfirmation'))
+const StudioAdmin = lazy(() => import('./pages/StudioAdmin'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Policies = lazy(() => import('./pages/Policies'))
 const Privacy = lazy(() => import('./pages/Privacy'))
@@ -36,7 +38,7 @@ function NotFound() {
 function App() {
   const location = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [location.pathname])
-  const openBooking = () => window.location.assign(BOOKING_HANDOFF_URL)
+  const openBooking = () => window.location.assign('/book')
   const openSessionBooking = (_sessionType: SessionType) => { void _sessionType; openBooking() }
 
   return (
@@ -62,6 +64,9 @@ function App() {
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/events" element={<Events />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/book" element={<Booking />} />
+              <Route path="/booking/confirmation" element={<BookingConfirmation />} />
+              <Route path="/studio-admin" element={<StudioAdmin />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/policies" element={<Policies />} />
               <Route path="/privacy" element={<Privacy />} />

@@ -2,8 +2,8 @@ import ScrollReveal from '../components/ScrollReveal'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schemas'
-import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 import { contact, faqs } from '../lib/data'
+import { Link } from 'react-router-dom'
 
 export default function FAQ() {
   useSeo({ title: 'Studio FAQ', description: 'Current contact, booking, and location information for Legacy Music Group.', path: '/faq' })
@@ -23,7 +23,7 @@ export default function FAQ() {
       <section className="pb-16 px-[clamp(1.5rem,5vw,4rem)]">
         <div className="mx-auto max-w-[800px] space-y-3">
           {faqs.map((faq, i) => <ScrollReveal key={faq.question} delay={i * 50}><details className="group bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl overflow-hidden hover:border-[rgba(232,163,61,0.3)] transition-colors duration-300"><summary className="cursor-pointer list-none flex items-center justify-between gap-4 p-5 sm:p-6"><h2 className="font-body text-[1rem] sm:text-[1.05rem] font-medium text-[#F5F0E8]">{faq.question}</h2><span aria-hidden="true" className="shrink-0 w-7 h-7 rounded-full border border-[rgba(245,240,232,0.2)] flex items-center justify-center text-[#A38F7B] group-open:bg-[#E8A33D] group-open:border-[#E8A33D] group-open:text-[#0A0A0A]"><span className="group-open:hidden text-lg">+</span><span className="hidden group-open:block text-lg">−</span></span></summary><p className="px-5 sm:px-6 pb-5 sm:pb-6 font-body text-[0.95rem] text-[#A38F7B] leading-[1.7]">{faq.answer}</p></details></ScrollReveal>)}
-          <ScrollReveal><div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center"><a href={BOOKING_HANDOFF_URL} className="rounded-full bg-[#E8A33D] px-6 py-3 text-center font-body text-[0.95rem] font-medium text-[#0A0A0A] hover:bg-[#D4873C] transition-colors duration-300">Open booking page</a><a href={`mailto:${contact.email}`} className="rounded-full border border-[rgba(245,240,232,0.25)] px-6 py-3 text-center font-body text-[0.95rem] text-[#F5F0E8] hover:border-[#E8A33D] transition-colors duration-300">Email the studio</a></div></ScrollReveal>
+          <ScrollReveal><div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center"><Link to="/book" className="rounded-full bg-[#E8A33D] px-6 py-3 text-center font-body text-[0.95rem] font-medium text-[#0A0A0A] hover:bg-[#D4873C] transition-colors duration-300">Book a session</Link><a href={`mailto:${contact.email}`} className="rounded-full border border-[rgba(245,240,232,0.25)] px-6 py-3 text-center font-body text-[0.95rem] text-[#F5F0E8] hover:border-[#E8A33D] transition-colors duration-300">Email the studio</a></div></ScrollReveal>
         </div>
       </section>
     </div>

@@ -152,16 +152,15 @@ function loadPixel(eligible: boolean) {
   window.fbq('track', 'PageView')
 }
 
-// Booking happens on Legacy's external booking page, which will never fire
-// this pixel, so the handoff click is the InitiateCheckout the ad account
-// optimises on. Calls and emails are Contact. See docs/ADS.md.
+// The native booking flow stays on this site, so the first booking action is
+// the earliest truthful InitiateCheckout signal the ad account can observe.
 function trackAdsClick(event: MouseEvent) {
   if (typeof window.fbq !== 'function') return
   const target = event.target instanceof Element ? event.target.closest('a, button') : null
   if (!target) return
   const hook = target.closest('[data-legacy-event]')?.getAttribute('data-legacy-event')
   const href = target.getAttribute('href') || ''
-  if (hook === 'booking_handoff') window.fbq('track', 'InitiateCheckout')
+  if (hook === 'booking_start') window.fbq('track', 'InitiateCheckout')
   else if (hook === 'contact' || href.startsWith('tel:') || href.startsWith('mailto:')) window.fbq('track', 'Contact')
 }
 

@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -95,12 +94,12 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-4">
-            <a
-              href={BOOKING_HANDOFF_URL}
+            <Link
+              to="/book"
               className="hidden sm:inline-flex items-center justify-center bg-[#E8A33D] text-[#0A0A0A] font-body text-[0.85rem] font-medium px-6 py-2.5 rounded-full hover:bg-[#D4873C] transition-colors duration-300"
             >
-              Book on Legacy
-            </a>
+              Book a session
+            </Link>
             <button
               ref={menuButton}
               type="button"
@@ -159,13 +158,13 @@ export default function Navbar() {
               Reviews
             </Link>
           </div>
-          <a
-            href={BOOKING_HANDOFF_URL}
+          <Link
+            to="/book"
             onClick={() => setMenuOpen(false)}
             className="mt-3 bg-[#E8A33D] text-[#0A0A0A] font-body text-[1rem] font-medium px-8 py-3 rounded-full hover:bg-[#D4873C] transition-colors duration-300"
           >
-            Book on Legacy
-          </a>
+            Book a session
+          </Link>
         </div>
       </div>
     </>

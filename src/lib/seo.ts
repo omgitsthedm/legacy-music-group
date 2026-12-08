@@ -15,6 +15,7 @@ export interface SeoOptions {
   path?: string
   ogImage?: string
   ogType?: 'website' | 'article' | 'profile'
+  noindex?: boolean
 }
 
 const setOrCreateMeta = (
@@ -48,6 +49,7 @@ export function applySeo({
   path = '',
   ogImage = SITE.defaultOgImage,
   ogType = 'website',
+  noindex = false,
 }: SeoOptions) {
   const fullTitle =
     title === SITE.name ? title : `${title} | ${SITE.name}`
@@ -61,7 +63,7 @@ export function applySeo({
     'meta[name="robots"]',
     'name',
     'robots',
-    import.meta.env.VITE_RELEASE_MODE === 'production' ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow',
+    !noindex && import.meta.env.VITE_RELEASE_MODE === 'production' ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow',
   )
 
   // Open Graph
@@ -97,6 +99,7 @@ export function useSeo(options: SeoOptions) {
     options.path,
     options.ogImage,
     options.ogType,
+    options.noindex,
   ])
 }
 
