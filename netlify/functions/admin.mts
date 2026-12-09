@@ -27,8 +27,10 @@ async function session(request: Request, requireCsrf = false) {
     const active = result.rows[0]
     if (!active) throw new ApiError(401, 'admin_auth_required', 'Sign in to view studio records.')
     if (requireCsrf) {
+      // Same-origin writes only: the public domain, or the host serving this request (the Netlify address before and during the domain cutover).
       const origin = request.headers.get('origin')
-      if (origin !== requiredHttpsUrl('PUBLIC_SITE_URL').origin || !equalSecret(hash(request.headers.get('x-csrf-token') ?? ''), active.csrf_hash)) throw new ApiError(403, 'admin_csrf_rejected', 'The studio action could not be verified.')
+      const sameOrigin = origin !== null && (origin === requiredHttpsUrl('PUBLIC_SITE_URL').origin || origin === new URL(request.url).origin)
+      if (!sameOrigin || !equalSecret(hash(request.headers.get('x-csrf-token') ?? ''), active.csrf_hash)) throw new ApiError(403, 'admin_csrf_rejected', 'The studio action could not be verified.')
     }
     return active
   } finally { client.release() }
@@ -43,7 +45,8 @@ async function signIn(request: Request) {
   const csrfToken = randomBytes(32).toString('base64url')
   const expiresAt = new Date(Date.now() + minutes * 60_000)
   await withTransaction(async (client) => {
-    await client.query('DELETE FROM admin_sessions WHERE expires_at <= NOW()')
+    // Sessions named in the audit log are kept (expired) so the trail stays intact.
+    await client.query('DELETE FROM admin_sessions session WHERE session.expires_at <= NOW() AND NOT EXISTS (SELECT 1 FROM admin_audit_log audit WHERE audit.session_id=session.id)')
     await client.query('INSERT INTO admin_sessions (id,token_hash,csrf_hash,expires_at) VALUES ($1,$2,$3,$4)', [newRecordId(), hash(token), hash(csrfToken), expiresAt.toISOString()])
   })
   const response = json({ authenticated: true, csrfToken, expiresAt: expiresAt.toISOString() })
@@ -116,7 +119,8 @@ export default async (request: Request, _context: Context) => {
     if (request.method === 'POST' && path === '/api/admin/session') return await signIn(request)
     if (request.method === 'POST' && path === '/api/admin/logout') {
       const active = await session(request, true)
-      await withTransaction(async (client) => { await client.query('DELETE FROM admin_sessions WHERE id=$1', [active.id]) })
+      // Expire rather than delete: audit rows reference the session.
+      await withTransaction(async (client) => { await client.query('UPDATE admin_sessions SET expires_at=NOW() WHERE id=$1', [active.id]) })
       const response = new Response(null, { status: 204 })
       response.headers.set('set-cookie', `${cookieName}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`)
       return response

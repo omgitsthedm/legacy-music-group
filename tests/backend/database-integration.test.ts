@@ -191,8 +191,22 @@ test('native schema enforces booking, mail, and authorization invariants', async
     assert.deepEqual(importedHold?.service, { id: '', name: 'FIXTURE LIVE ALBUM' })
     assert.ok(upcoming.bookings.some((booking) => booking.service.name === 'Fixture Session'))
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/blocks', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'content-type': 'application/json' }, body: JSON.stringify({ startsAt: '2030-01-03T10:00:00Z', endsAt: '2030-01-03T11:00:00Z', reason: 'Synthetic test block' }) }), {} as never)).status, 403)
+    // Before the domain cutover the studio works from the Netlify address: a same-origin action there passes, a foreign origin never does.
+    const netlifyHost = 'https://legacy-fixture.netlify.test'
+    const blockBody = JSON.stringify({ startsAt: '2030-01-04T10:00:00Z', endsAt: '2030-01-04T11:00:00Z', reason: 'Synthetic test block' })
+    const blockAt = (host: string, origin: string) => admin(new Request(`${host}/api/admin/blocks`, { method: 'POST', headers: { cookie, origin, 'x-csrf-token': signInBody.csrfToken, 'content-type': 'application/json' }, body: blockBody }), {} as never)
+    assert.equal((await blockAt(netlifyHost, netlifyHost)).status, 201)
+    assert.equal((await blockAt(netlifyHost, 'https://attacker.example.test')).status, 403)
+    assert.equal((await blockAt(netlifyHost, 'null')).status, 403)
+    assert.equal((await database.query<{ count: number }>("SELECT count(*)::int AS count FROM operator_blocks WHERE reason='Synthetic test block'")).rows[0].count, 1)
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/logout', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'x-csrf-token': 'wrong-token' } }), {} as never)).status, 403)
+    // Signing out after an audited action must work, end the session and keep the audit trail.
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/logout', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'x-csrf-token': signInBody.csrfToken } }), {} as never)).status, 204)
+    assert.equal((await admin(new Request('https://legacy.example.test/api/admin/dashboard', { headers: { cookie } }), {} as never)).status, 401)
+    // Expired sessions with audit history must not block the next sign-in's cleanup.
+    await database.query("UPDATE admin_sessions SET expires_at=NOW() - INTERVAL '1 day'")
+    assert.equal((await admin(new Request('https://legacy.example.test/api/admin/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ credential: 'fixture-admin-secret' }) }), {} as never)).status, 200)
+    assert.equal((await database.query<{ count: number }>("SELECT count(*)::int AS count FROM admin_audit_log WHERE action='create_manual_block' AND session_id IS NOT NULL")).rows[0].count, 1)
 
     const { default: importBookly } = await import('../../netlify/functions/bookly-import.mts')
     assert.equal((await importBookly(new Request('https://legacy.example.test/api/internal/bookly-import', { method: 'POST', headers: { authorization: 'Bearer wrong-token' }, body: '{}' }), {} as never)).status, 401)
