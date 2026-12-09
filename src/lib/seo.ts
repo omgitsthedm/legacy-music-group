@@ -4,7 +4,7 @@ const SITE = {
   name: 'Legacy Music Group',
   url: import.meta.env.VITE_SITE_ORIGIN,
   defaultDescription: 'Studio information and direct contact for Legacy Music Group in Dallas.',
-  defaultOgImage: '/images/hero-studio-dark.jpg',
+  defaultOgImage: '/images/og-legacy-studio.jpg',
   twitterHandle: '@LegacyMusicGrp',
   locale: 'en_US',
 } as const

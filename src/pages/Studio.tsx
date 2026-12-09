@@ -1,25 +1,98 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Quote } from 'lucide-react'
+import { Quote } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { buildBreadcrumbSchema } from '../lib/schemas'
 import { contact } from '../lib/data'
+import { studioImages, type StudioImage } from '../lib/studio-images'
+import PageOpener from '../components/PageOpener'
+import Frame from '../components/Frame'
+import { pageColors, usePageColor } from '../lib/page-theme'
 
-const galleryImages = [
-  '/images/studio-control-room.jpg',
-  '/images/studio-vocal-booth.jpg',
-  '/images/studio-live-room.jpg',
-  '/images/studio-lobby.jpg',
-  '/images/studio-gear.jpg',
-  '/images/about-studio-wide.jpg',
+interface Tile {
+  image: StudioImage
+  caption: string
+  /** Grid placement and image box, written out per tile so the mosaic stays deliberate. */
+  figure: string
+  frame: string
+  shape: 'arch' | 'pill' | 'round' | 'soft'
+  focus?: string
+}
+
+const gallery: Tile[] = [
+  {
+    image: studioImages.bRoom,
+    caption: 'B Room',
+    shape: 'soft',
+    figure: 'col-span-2 md:col-span-8',
+    frame: 'aspect-[3/2]',
+  },
+  {
+    image: studioImages.isoBooth,
+    caption: 'ISO booth',
+    shape: 'arch',
+    figure: 'col-span-2 md:col-span-4 md:row-span-2 md:flex md:flex-col',
+    frame: 'aspect-[4/5] md:aspect-auto md:min-h-0 md:flex-1',
+  },
+  {
+    image: studioImages.outboardRack,
+    caption: 'Outboard rack',
+    shape: 'round',
+    figure: 'col-span-1 md:col-span-4',
+    frame: 'aspect-square md:aspect-[4/3]',
+  },
+  {
+    image: studioImages.vocalMic,
+    caption: 'Vocal microphone',
+    shape: 'round',
+    figure: 'col-span-1 md:col-span-4',
+    frame: 'aspect-square md:aspect-[4/3]',
+  },
+  {
+    image: studioImages.loungeMural,
+    caption: 'Lounge',
+    shape: 'soft',
+    figure: 'col-span-2 md:col-span-7',
+    frame: 'aspect-[3/2]',
+  },
+  {
+    image: studioImages.bRoomKeys,
+    caption: 'B Room keys',
+    shape: 'pill',
+    figure: 'col-span-2 md:col-span-5 md:flex md:flex-col',
+    frame: 'aspect-[3/2] md:aspect-auto md:min-h-0 md:flex-1',
+    focus: 'object-[66%_50%]',
+  },
+]
+
+const nextPages = [
+  {
+    to: '/gear',
+    label: 'Inside the room',
+    title: 'See the full gear list',
+    body: 'Console, mics, outboard, monitoring. What makes a session sound like a record.',
+  },
+  {
+    to: '/neighborhoods/deep-ellum',
+    label: 'The neighborhood',
+    title: 'About Deep Ellum',
+    body: 'The address, parking, and what to plan before you arrive.',
+  },
+  {
+    to: '/pricing',
+    label: 'Transparent rates',
+    title: 'See pricing',
+    body: 'Recording, mixing, mastering, and package prices.',
+  },
 ]
 
 export default function Studio() {
+  usePageColor(pageColors.ink2)
   useSeo({
     title: 'The Studio',
     description:
-      'Inside Legacy Music Group — acoustically treated rooms, professional gear, and a creative atmosphere designed for serious work in Deep Ellum, Dallas.',
+      'Inside Legacy Music Group: Control Room A, the B Room, the ISO booth and the lounge at 2815 Main St in Deep Ellum, Dallas.',
     path: '/studio',
   })
 
@@ -33,212 +106,183 @@ export default function Studio() {
         ])}
       />
 
-      <section className="relative h-[60vh] min-h-[400px] overflow-hidden">
-        <img
-          src="/images/about-studio-wide.jpg"
-          alt="Inside Legacy Music Group's Deep Ellum studio"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[rgba(10,10,10,0.3)] to-[rgba(10,10,10,0.5)]" />
-        <div className="absolute bottom-0 left-0 right-0 p-[clamp(1.5rem,5vw,4rem)]">
-          <div className="mx-auto max-w-[1400px]">
-            <ScrollReveal>
-              <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-                The Space
+      <PageOpener
+        eyebrow="The space"
+        title="The Studio"
+        voice="Control Room A, the B Room, an ISO booth and a lounge."
+        body="Main Street in Deep Ellum. Two rooms to work in, one booth to sing in, and a lounge with the records on the wall."
+        image={studioImages.controlRoomA}
+        shape="arch"
+        focus="object-[60%_50%]"
+        object={studioImages.cutOutboard}
+        objectClass="w-[52%] -left-[10%] -bottom-[6%]"
+        secondary={{ to: '/gear', label: 'See the gear list' }}
+      />
+
+      <section className="px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <ScrollReveal>
+            <div className="space-y-6">
+              <span className="eyebrow text-[#F2B11F]">
+                About Legacy
               </span>
-              <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3">
-                The Studio
-              </h1>
-              <p className="font-body text-[1.1rem] text-[#A38F7B] mt-3 max-w-[500px]">
-                Designed for sound. Built for creativity.
+              <h2 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
+                A Dallas studio run by Matthew Medlock.
+              </h2>
+              <p className="font-body text-[1rem] leading-[1.75] text-[#A9A3B8]">
+                Legacy is a recording studio and production company on Main Street in Deep Ellum. Owner Matthew Medlock grew up near Memphis and studied Music Business. The studio brings recording and music business support into the same place.
               </p>
-            </ScrollReveal>
-          </div>
+              <p className="font-body text-[1rem] leading-[1.75] text-[#A9A3B8]">
+                Vocals are a core part of the work. Legacy also records bands, voiceovers, podcasts, and ads, with mixing, mastering, production, and songwriting services. Tell the team what you have and what the project needs next.
+              </p>
+              <Link
+                to="/services"
+                className="link-underline inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#F5F0E8]"
+              >
+                Explore Our Services
+              </Link>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={80}>
+            <figure>
+              <div className="frame frame-pill">
+                <img
+                  src={studioImages.controlRoomConsole.src}
+                  alt={studioImages.controlRoomConsole.alt}
+                  width={studioImages.controlRoomConsole.width}
+                  height={studioImages.controlRoomConsole.height}
+                  className="h-auto w-full"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="mt-3 font-body text-[0.85rem] text-[#A9A3B8]">Control Room A.</figcaption>
+            </figure>
+          </ScrollReveal>
         </div>
       </section>
 
-      <section className="py-[clamp(6rem,12vw,10rem)] px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <ScrollReveal>
-              <div className="space-y-6">
-                <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-                  About Legacy
-                </span>
-                <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] tracking-[-1px] text-[#F5F0E8]">
-                  A Dallas studio run by Matthew Medlock.
-                </h2>
-                <p className="font-body text-[1rem] text-[#A38F7B] leading-[1.7]">
-                  Legacy is a recording studio and production company on Main Street in Deep Ellum. Owner Matthew Medlock grew up near Memphis and studied Music Business. The studio brings recording and music business support into the same place.
-                </p>
-                <p className="font-body text-[1rem] text-[#A38F7B] leading-[1.7]">
-                  Vocals are a core part of the work. Legacy also records bands, voiceovers, podcasts, and ads, with mixing, mastering, production, and songwriting services. Tell the team what you have and what the project needs next.
-                </p>
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 font-body text-[1rem] text-[#F5F0E8] hover:text-[#E8A33D] transition-colors duration-300 group"
-                >
-                  Explore Our Services
-                  <ChevronRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal delay={150}>
-              <div className="rounded-xl overflow-hidden">
+      <section className="bg-[#15111C] px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
+          <ScrollReveal delay={80} className="order-2 lg:order-1">
+            <figure>
+              <div className="frame frame-arch frame-ring">
                 <img
-                  src="/images/studio-control-room.jpg"
-                  alt="Legacy Music Group control room with mixing desk"
-                  className="w-full h-auto object-cover hover:scale-105 transition-transform [transition-duration:1200ms] ease-out"
+                  src={studioImages.frontDoor.src}
+                  alt={studioImages.frontDoor.alt}
+                  width={studioImages.frontDoor.width}
+                  height={studioImages.frontDoor.height}
+                  className="h-auto w-full"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-[clamp(6rem,12vw,10rem)] px-[clamp(1.5rem,5vw,4rem)] bg-[#111111]">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <ScrollReveal delay={150} className="order-2 lg:order-1">
-              <div className="rounded-xl overflow-hidden">
-                <img
-                  src="/images/studio-lobby.jpg"
-                  alt="Legacy Music Group studio lobby in Deep Ellum"
-                  className="w-full h-auto object-cover hover:scale-105 transition-transform [transition-duration:1200ms] ease-out"
-                  loading="lazy"
-                />
-              </div>
-            </ScrollReveal>
-            <ScrollReveal className="order-1 lg:order-2">
-              <div className="space-y-6">
-                <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-                  Location
-                </span>
-                <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] tracking-[-1px] text-[#F5F0E8]">
-                  Rooted in Deep Ellum.
-                </h2>
-                <p className="font-body text-[1rem] text-[#A38F7B] leading-[1.7]">
-                  You will find Legacy at 2815 Main St, Suite A, in Deep Ellum. Save the address, prepare your files, and leave time to park before the session.
-                </p>
-                <p className="font-body text-[1rem] text-[#A38F7B] leading-[1.7]">
-                  Need to load instruments or bring several people? Ask about entry and guest arrangements before you set out.
-                </p>
-                <div className="flex flex-wrap gap-4 pt-2">
-                  <div className="text-center px-4 py-3 bg-[#1A1A1A] rounded-lg border border-[rgba(245,240,232,0.08)]">
-                    <p className="font-body text-[1.25rem] font-medium text-[#F5F0E8]">Deep Ellum</p>
-                    <p className="font-body text-[0.75rem] uppercase tracking-[1px] text-[#A38F7B]">Neighborhood</p>
-                  </div>
-                  <div className="text-center px-4 py-3 bg-[#1A1A1A] rounded-lg border border-[rgba(245,240,232,0.08)]">
-                    <p className="font-body text-[1.25rem] font-medium text-[#F5F0E8]">Dallas, TX</p>
-                    <p className="font-body text-[0.75rem] uppercase tracking-[1px] text-[#A38F7B]">City</p>
-                  </div>
+              <figcaption className="mt-3 font-body text-[0.85rem] text-[#A9A3B8]">
+                The sign over the door at {contact.addressLine1}.
+              </figcaption>
+            </figure>
+          </ScrollReveal>
+          <ScrollReveal className="order-1 lg:order-2">
+            <div className="space-y-6">
+              <span className="eyebrow text-[#F2B11F]">
+                Location
+              </span>
+              <h2 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
+                Rooted in Deep Ellum.
+              </h2>
+              <p className="font-body text-[1rem] leading-[1.75] text-[#A9A3B8]">
+                You will find Legacy at 2815 Main St, Suite A, in Deep Ellum. Save the address, prepare your files, and leave time to park before the session.
+              </p>
+              <p className="font-body text-[1rem] leading-[1.75] text-[#A9A3B8]">
+                Need to load instruments or bring several people? Ask about entry and guest arrangements before you set out.
+              </p>
+              <dl className="grid max-w-[26rem] grid-cols-2 gap-x-8 border-t border-[rgba(245,240,232,0.14)] pt-5">
+                <div>
+                  <dt className="font-body text-[0.72rem] uppercase tracking-[1.5px] text-[#A9A3B8]">Neighborhood</dt>
+                  <dd className="mt-1 font-display text-[1.5rem] leading-[1.15] text-[#F5F0E8]">Deep Ellum</dd>
                 </div>
-              </div>
-            </ScrollReveal>
-          </div>
+                <div>
+                  <dt className="font-body text-[0.72rem] uppercase tracking-[1.5px] text-[#A9A3B8]">City</dt>
+                  <dd className="mt-1 font-display text-[1.5rem] leading-[1.15] text-[#F5F0E8]">Dallas, TX</dd>
+                </div>
+              </dl>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Owner-written quote (sourced from Google Business Profile) */}
-      <section className="py-12 px-[clamp(1.5rem,5vw,4rem)] bg-[#111111]">
-        <div className="mx-auto max-w-[800px]">
+      <section className="bg-[#15111C] px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(4rem,8vw,6rem)]">
+        <div className="mx-auto max-w-[1400px] border-t border-[rgba(245,240,232,0.14)] pt-12">
           <ScrollReveal>
-            <div className="flex items-start gap-4">
-              <Quote
-                size={32}
-                className="text-[#E8A33D] shrink-0 mt-1 -scale-x-100"
-                aria-hidden
-              />
-              <p
-                data-speakable
-                className="font-display text-[clamp(1.25rem,2.2vw,1.6rem)] leading-[1.5] text-[#F5F0E8]"
-              >
-                {contact.ownerTagline}
+            <div className="flex max-w-[54rem] items-start gap-5">
+              <Quote size={30} className="mt-1 shrink-0 -scale-x-100 text-[#F2B11F]" aria-hidden />
+              <div>
+                <p
+                  data-speakable
+                  className="font-voice text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.25] text-[#F5F0E8]"
+                >
+                  {contact.ownerTagline}
+                </p>
+                <p className="mt-5 font-body text-[0.8rem] uppercase tracking-[2px] text-[#A9A3B8]">
+                  From Legacy Music Group
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section className="px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          <ScrollReveal>
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+              <div>
+                <span className="eyebrow text-[#F2B11F]">
+                  Gallery
+                </span>
+                <h2 className="mt-2 font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
+                  Inside Legacy
+                </h2>
+              </div>
+              <p className="max-w-[20rem] font-body text-[0.9rem] leading-[1.6] text-[#A9A3B8]">
+                Photographs and video stills taken inside the studio.
               </p>
             </div>
-            <p className="font-body text-[0.8rem] uppercase tracking-[2px] text-[#A38F7B] mt-5 ml-12">
-              — From Legacy Music Group
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Internal links to deeper pages */}
-      <section className="py-12 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1100px]">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Link
-              to="/gear"
-              className="group block bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl p-6 hover:border-[rgba(232,163,61,0.3)] hover:-translate-y-1 transition-all duration-300"
-            >
-              <h3 className="font-body text-[0.7rem] uppercase tracking-[2px] text-[#E8A33D] font-medium mb-2">
-                Inside the room
-              </h3>
-              <p className="font-display text-[1.4rem] text-[#F5F0E8] group-hover:text-[#E8A33D] transition-colors duration-300">
-                See the full gear list
-              </p>
-              <p className="font-body text-[0.85rem] text-[#A38F7B] mt-2">
-                Console, mics, outboard, monitoring — what makes a session sound like a record.
-              </p>
-            </Link>
-            <Link
-              to="/neighborhoods/deep-ellum"
-              className="group block bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl p-6 hover:border-[rgba(232,163,61,0.3)] hover:-translate-y-1 transition-all duration-300"
-            >
-              <h3 className="font-body text-[0.7rem] uppercase tracking-[2px] text-[#E8A33D] font-medium mb-2">
-                The neighborhood
-              </h3>
-              <p className="font-display text-[1.4rem] text-[#F5F0E8] group-hover:text-[#E8A33D] transition-colors duration-300">
-                About Deep Ellum
-              </p>
-              <p className="font-body text-[0.85rem] text-[#A38F7B] mt-2">
-                The address, parking, and what to plan before you arrive.
-              </p>
-            </Link>
-            <Link
-              to="/pricing"
-              className="group block bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl p-6 hover:border-[rgba(232,163,61,0.3)] hover:-translate-y-1 transition-all duration-300"
-            >
-              <h3 className="font-body text-[0.7rem] uppercase tracking-[2px] text-[#E8A33D] font-medium mb-2">
-                Transparent rates
-              </h3>
-              <p className="font-display text-[1.4rem] text-[#F5F0E8] group-hover:text-[#E8A33D] transition-colors duration-300">
-                See pricing
-              </p>
-              <p className="font-body text-[0.85rem] text-[#A38F7B] mt-2">
-                Recording, mixing, mastering, and package prices.
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-[clamp(6rem,12vw,10rem)] px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1400px]">
-          <ScrollReveal className="text-center mb-12">
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-              Gallery
-            </span>
-            <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] tracking-[-1px] text-[#F5F0E8] mt-3">
-              Inside Legacy
-            </h2>
           </ScrollReveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {galleryImages.map((src, i) => (
-              <ScrollReveal key={i} delay={i * 80}>
-                <div className="aspect-square rounded-lg overflow-hidden group">
-                  <img
-                    src={src}
-                    alt={`Studio image ${i + 1} — Legacy Music Group`}
-                    className="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.02] group-hover:brightness-110"
-                    loading="lazy"
-                  />
-                </div>
-              </ScrollReveal>
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-12 md:gap-x-5 md:gap-y-7">
+            {gallery.map((tile) => (
+              <figure key={tile.caption} className={tile.figure}>
+                <Frame image={tile.image} shape={tile.shape} className={tile.frame} imgClassName={tile.focus ?? ''} />
+                <figcaption className="mt-3 font-body text-[0.85rem] text-[#A9A3B8]">{tile.caption}</figcaption>
+              </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Where to go next */}
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          <ul className="border-t border-[rgba(245,240,232,0.14)]">
+            {nextPages.map((page) => (
+              <li key={page.to} className="border-b border-[rgba(245,240,232,0.14)]">
+                <Link
+                  to={page.to}
+                  className="group grid grid-cols-1 gap-x-10 gap-y-2 py-7 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,5fr)] md:items-baseline md:py-9"
+                >
+                  <span className="eyebrow text-[#F2B11F]">
+                    {page.label}
+                  </span>
+                  <span className="font-display text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] text-[#F5F0E8] transition-colors duration-300 group-hover:text-[#F2B11F]">
+                    {page.title}
+                  </span>
+                  <span className="font-body text-[0.95rem] leading-[1.6] text-[#A9A3B8]">{page.body}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

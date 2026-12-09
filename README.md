@@ -1,6 +1,6 @@
 # Legacy Music Group
 
-The original recording-studio website, restored after the October 9 redesign was rejected. Maintenance preserves its design, content, photography and motion.
+The original recording-studio website, restored after the October 9 redesign was rejected, with the December 8, 2026 real-studio refresh and the premium "lit rooms" overhaul briefed the same day: the studio's own room colours, graded photographs in lit frames, Bricolage Grotesque and Fraunces type, a pinned room walk on the home page and a docked booking call to action. Maintenance preserves the approved design, content, photography and motion.
 
 React 19, Vite 7, TypeScript, Tailwind CSS 3, GSAP/ScrollTrigger, Lucide and React Router. Use Node 24.21.0 from `.nvmrc`.
 

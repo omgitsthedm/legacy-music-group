@@ -126,7 +126,7 @@ test('analytics remains off on this host after consent and navigation',async({pa
 test('original entrance and pinned gallery motion remain enabled',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
  await expect(page.locator('.hero-headline')).toHaveCSS('opacity','1',{timeout:8000});
- await expect(page.locator('.pin-spacer')).toHaveCount(1);
+ await expect(page.locator('.pin-spacer')).toHaveCount(5);
  await expect(page.locator('.hero-headline')).toHaveText('Record Your Legacy');
 });
 test('false search metadata is removed without changing visible content',async({page})=>{

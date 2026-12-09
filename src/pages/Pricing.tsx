@@ -1,12 +1,16 @@
 import { useContext } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ChevronRight } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { BookingContext } from '../lib/booking-context'
 import ScrollReveal from '../components/ScrollReveal'
+import FaqList from '../components/FaqList'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { pricingTiers, alaCarteServices } from '../lib/data'
 import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schemas'
+import PageOpener from '../components/PageOpener'
+import { studioImages } from '../lib/studio-images'
+import { pageColors, usePageColor } from '../lib/page-theme'
 
 const pricingFaqs = [
   {
@@ -33,6 +37,7 @@ const pricingFaqs = [
 
 export default function Pricing() {
   const { openBooking } = useContext(BookingContext)
+  usePageColor(pageColors.ink)
 
   useSeo({
     title: 'Pricing — Recording, Mixing, Mastering Rates',
@@ -52,161 +57,116 @@ export default function Pricing() {
       />
       <JsonLd id="pricing-faq" data={buildFaqSchema(pricingFaqs)} />
 
-      <section className="pt-[clamp(4rem,8vw,6rem)] pb-8 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[900px] text-center">
-          <ScrollReveal>
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-              Transparent Pricing
-            </span>
-            <h1
-              data-speakable
-              className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3"
-            >
-              Pricing
-            </h1>
-            <p className="font-body text-[1rem] text-[#A38F7B] mt-4 leading-[1.7] max-w-[640px] mx-auto">
-              Start with the published rates below. Then match the time, files, and
-              services to your project before you book.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      <PageOpener
+        eyebrow="Published rates"
+        title="Pricing"
+        voice="Book the hours; the room and the engineer come with them."
+        body="Recording is $75 an hour with a two-hour minimum. Mixing starts at $150, mastering is listed at $30, and the packages below bundle time, mixes, masters and artwork."
+        headlineProps={{ 'data-speakable': true }}
+        image={studioImages.detailFaders}
+        shape="pill"
+        focus="object-[50%_60%]"
+        object={studioImages.cutOutboard}
+        objectClass="w-[54%] -left-[12%] -bottom-[8%]"
+        secondary={{ to: '/book', label: 'Check open times' }}
+      />
 
-      <section className="pb-12 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1200px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pricingTiers.map((tier, i) => (
-              <ScrollReveal key={tier.name} delay={i * 80}>
-                <div
-                  className={`h-full bg-[#111111] border rounded-xl p-6 sm:p-7 flex flex-col transition-all duration-300 hover:-translate-y-1 ${
+      {/* The four published options, set as one rate sheet */}
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          <ul className="border-t border-[rgba(245,240,232,0.16)]">
+            {pricingTiers.map((tier) => (
+              <li key={tier.name} className="reveal grid grid-cols-1 gap-x-10 gap-y-5 border-b border-[rgba(245,240,232,0.16)] py-9 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)_auto] lg:items-start lg:py-11">
+                <div>
+                  {tier.highlighted && <p className="eyebrow mb-3 text-[#F2B11F]">Music + photos</p>}
+                  <h2 className="font-display text-[clamp(1.9rem,3.2vw,2.9rem)] font-bold leading-[1] tracking-[-0.02em] text-[#F5F0E8]">{tier.name}</h2>
+                  <p className="font-voice mt-3 text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.3] text-[rgba(245,240,232,0.85)]">{tier.tagline}</p>
+                </div>
+                <div>
+                  <p className="font-display text-[clamp(3rem,5vw,4.75rem)] font-extrabold leading-none text-[#F2B11F]">{tier.price}</p>
+                  <p className="mt-2 font-body text-[0.9rem] leading-[1.5] text-[rgba(245,240,232,0.68)]">{tier.unit}</p>
+                </div>
+                <ul className="space-y-2.5">
+                  {tier.features.map((f) => (
+                    <li key={f} className="flex items-start gap-3">
+                      <Check size={15} className="mt-[0.3rem] shrink-0 text-[#F2B11F]" aria-hidden="true" />
+                      <span className="font-body text-[0.98rem] leading-[1.5] text-[#F5F0E8]">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={openBooking}
+                  className={`btn-press self-start rounded-full px-7 py-3.5 font-body text-[0.95rem] font-semibold transition-colors duration-300 ${
                     tier.highlighted
-                      ? 'border-[#E8A33D] shadow-[0_0_40px_rgba(232,163,61,0.15)]'
-                      : 'border-[rgba(245,240,232,0.08)] hover:border-[rgba(232,163,61,0.3)]'
+                      ? 'bg-[#F2B11F] text-[#0C0A12] hover:bg-[#ffc94a]'
+                      : 'border border-[rgba(245,240,232,0.3)] text-[#F5F0E8] hover:border-[#F2B11F] hover:text-[#F2B11F]'
                   }`}
                 >
-                  {tier.highlighted && (
-                    <span className="font-body text-[0.7rem] uppercase tracking-[2px] text-[#E8A33D] font-medium mb-3">
-                      Music + Photos
-                    </span>
-                  )}
-                  <h2 className="font-body text-[1.05rem] font-medium text-[#F5F0E8]">
-                    {tier.name}
-                  </h2>
-                  <p className="font-body text-[0.85rem] text-[#A38F7B] mt-1">{tier.tagline}</p>
-                  <div className="mt-5 mb-5">
-                    <span className="font-display text-[2.5rem] text-[#F5F0E8] leading-none">
-                      {tier.price}
-                    </span>
-                    <p className="font-body text-[0.8rem] text-[#A38F7B] mt-2">{tier.unit}</p>
-                  </div>
-                  <ul className="space-y-2.5 mb-6 flex-1">
-                    {tier.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5">
-                        <Check size={14} className="text-[#4A7C59] shrink-0 mt-1" />
-                        <span className="font-body text-[0.85rem] text-[#A38F7B] leading-[1.5]">
-                          {f}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    onClick={openBooking}
-                    className={`w-full font-body text-[0.9rem] font-medium px-6 py-2.5 rounded-full transition-all duration-300 ${
-                      tier.highlighted
-                        ? 'bg-[#E8A33D] text-[#0A0A0A] hover:bg-[#D4873C]'
-                        : 'border border-[rgba(245,240,232,0.2)] text-[#F5F0E8] hover:border-[#E8A33D] hover:text-[#E8A33D]'
-                    }`}
-                  >
-                    Check this option
-                  </button>
-                </div>
-              </ScrollReveal>
+                  Check this option
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* À la carte services */}
-      <section className="py-12 px-[clamp(1.5rem,5vw,4rem)] bg-[#111111]">
-        <div className="mx-auto max-w-[1000px]">
+      <section className="bg-[#15111C] px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[4fr_8fr]">
           <ScrollReveal>
             <h2
               data-speakable
-              className="font-display text-[clamp(1.75rem,3vw,2.5rem)] text-[#F5F0E8] mb-3 text-center"
+              className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]"
             >
               À La Carte
             </h2>
-            <p className="font-body text-[0.95rem] text-[#A38F7B] mb-8 text-center max-w-[560px] mx-auto">
-              Beyond the packages — individual services, hourly rates, and consultations.
+            <p className="mt-5 max-w-[26rem] font-body text-[1rem] leading-[1.7] text-[#A9A3B8]">
+              Beyond the packages: individual services, hourly rates, and consultations.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          </ScrollReveal>
+          <ScrollReveal delay={60}>
+            <ul className="border-t border-[rgba(245,240,232,0.14)]">
               {alaCarteServices.map((s) => (
-                <div
+                <li
                   key={s.name}
-                  className="bg-[#0A0A0A] border border-[rgba(245,240,232,0.08)] rounded-xl p-4"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1.5 border-b border-[rgba(245,240,232,0.14)] py-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_minmax(7rem,auto)]"
                 >
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h3 className="font-body text-[0.95rem] font-medium text-[#F5F0E8] leading-[1.3]">
-                      {s.name}
-                    </h3>
-                    <span className="font-body text-[0.85rem] text-[#E8A33D] font-medium whitespace-nowrap">
-                      {s.price}
-                    </span>
-                  </div>
-                  <p className="font-body text-[0.8rem] text-[#A38F7B] leading-[1.5]">
+                  <h3 className="font-display text-[clamp(1.25rem,2vw,1.6rem)] leading-[1.15] text-[#F5F0E8]">
+                    {s.name}
+                  </h3>
+                  <p className="col-span-2 row-start-2 font-body text-[0.95rem] leading-[1.6] text-[#A9A3B8] md:col-span-1 md:row-start-auto">
                     {s.description}
                   </p>
-                </div>
+                  <p className="col-start-2 row-start-1 whitespace-nowrap text-right font-body text-[1rem] font-medium tabular-nums text-[#F5F0E8] md:col-start-auto md:row-start-auto">
+                    {s.price}
+                  </p>
+                </li>
               ))}
-            </div>
+            </ul>
           </ScrollReveal>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-[clamp(4rem,8vw,6rem)] px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[800px]">
-          <ScrollReveal className="text-center mb-10">
+      <section className="px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[4fr_8fr]">
+          <ScrollReveal>
             <h2
               data-speakable
-              className="font-display text-[clamp(1.75rem,3vw,2.5rem)] text-[#F5F0E8]"
+              className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]"
             >
               Pricing Questions
             </h2>
+            <Link
+              to="/policies"
+              className="link-underline mt-7 inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#F5F0E8]"
+            >
+              See full booking policies
+            </Link>
           </ScrollReveal>
-
-          <div className="space-y-3">
-            {pricingFaqs.map((faq, i) => (
-              <ScrollReveal key={i} delay={i * 50}>
-                <details className="group bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl overflow-hidden hover:border-[rgba(232,163,61,0.3)] transition-colors duration-300">
-                  <summary className="cursor-pointer list-none flex items-center justify-between gap-4 p-5 sm:p-6">
-                    <h3 className="font-body text-[1rem] sm:text-[1.05rem] font-medium text-[#F5F0E8]">
-                      {faq.question}
-                    </h3>
-                    <span className="shrink-0 w-7 h-7 rounded-full border border-[rgba(245,240,232,0.2)] flex items-center justify-center text-[#A38F7B] group-open:bg-[#E8A33D] group-open:border-[#E8A33D] group-open:text-[#0A0A0A] transition-all duration-300">
-                      <span className="block group-open:hidden text-lg leading-none">+</span>
-                      <span className="hidden group-open:block text-lg leading-none">−</span>
-                    </span>
-                  </summary>
-                  <div className="px-5 sm:px-6 pb-5 sm:pb-6">
-                    <p className="font-body text-[0.95rem] text-[#A38F7B] leading-[1.7]">
-                      {faq.answer}
-                    </p>
-                  </div>
-                </details>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          <ScrollReveal>
-            <div className="mt-12 text-center">
-              <Link
-                to="/policies"
-                className="inline-flex items-center gap-1 font-body text-[0.9rem] text-[#A38F7B] hover:text-[#F5F0E8] transition-colors duration-300"
-              >
-                See full booking policies <ChevronRight size={14} />
-              </Link>
-            </div>
+          <ScrollReveal delay={60}>
+            <FaqList faqs={pricingFaqs} />
           </ScrollReveal>
         </div>
       </section>

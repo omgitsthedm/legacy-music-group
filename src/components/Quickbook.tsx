@@ -1,47 +1,41 @@
-import { Headphones, ChevronRight } from 'lucide-react'
+import { CalendarClock } from 'lucide-react'
 import { BOOKING_HANDOFF_URL } from '../lib/handoff'
-import ScrollReveal from './ScrollReveal'
 
 /**
  * Direct entry to Legacy's native booking flow.
+ * A solid band under the home photograph: one line of information, one action.
  */
 export default function Quickbook() {
   return (
-    <section className="relative px-[clamp(1.5rem,5vw,4rem)] -mt-12 sm:-mt-20 z-20">
-      <div className="mx-auto max-w-[900px]">
-        <ScrollReveal>
-          <div className="bg-[rgba(17,17,17,0.92)] backdrop-blur-xl border border-[rgba(245,240,232,0.1)] rounded-2xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
-            <div className="flex items-center justify-between gap-4 mb-5">
-              <div>
-                <p className="font-body text-[0.7rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-                  Studio booking
-                </p>
-                <h2 className="font-body text-[1.05rem] sm:text-[1.15rem] font-medium text-[#F5F0E8] mt-1">
-                  Check live studio availability.
-                </h2>
-              </div>
-              <Headphones size={20} className="text-[#E8A33D] shrink-0" aria-hidden="true" />
-            </div>
-            <a
-              href={BOOKING_HANDOFF_URL}
-              data-legacy-event="booking_start"
-              className="group flex items-center gap-4 rounded-xl bg-[#0A0A0A] border border-[rgba(245,240,232,0.08)] p-4 sm:p-5 hover:border-[rgba(232,163,61,0.4)] hover:bg-[#111111] transition-colors duration-300"
+    <section
+      aria-labelledby="quickbook-title"
+      className="relative z-20 border-y border-[rgba(245,240,232,0.1)] bg-[#15111C] px-[clamp(1.25rem,5vw,4rem)]"
+    >
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:py-8">
+        <div className="flex items-start gap-4">
+          <CalendarClock size={22} className="mt-1 shrink-0 text-[#F2B11F]" aria-hidden="true" />
+          <div>
+            <p className="font-body text-[0.72rem] font-medium uppercase tracking-[2px] text-[#F2B11F]">
+              Studio booking
+            </p>
+            <h2
+              id="quickbook-title"
+              className="mt-1 font-display text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.15] text-[#F5F0E8]"
             >
-              <div className="w-10 h-10 rounded-full bg-[rgba(232,163,61,0.15)] flex items-center justify-center shrink-0">
-                <Headphones size={18} className="text-[#E8A33D]" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-body text-[0.95rem] font-medium text-[#F5F0E8] group-hover:text-[#E8A33D] transition-colors duration-300">
-                  Book a session
-                </h3>
-                <p className="font-body text-[0.85rem] text-[#A38F7B] mt-0.5">
-                  Choose a service and see current Dallas openings.
-                </p>
-              </div>
-              <ChevronRight size={16} className="text-[#A38F7B] group-hover:text-[#E8A33D] group-hover:translate-x-1 transition-transform duration-300" />
-            </a>
+              Check live studio availability.
+            </h2>
+            <p className="mt-1.5 font-body text-[0.95rem] text-[#A9A3B8]">
+              Choose a service and see current Dallas openings.
+            </p>
           </div>
-        </ScrollReveal>
+        </div>
+        <a
+          href={BOOKING_HANDOFF_URL}
+          data-legacy-event="booking_start"
+          className="btn-press inline-flex shrink-0 items-center justify-center self-start rounded-full border border-[rgba(245,240,232,0.3)] px-7 py-3 font-body text-[0.95rem] font-medium text-[#F5F0E8] transition-colors duration-300 hover:border-[#F2B11F] hover:bg-[#F2B11F] hover:text-[#0C0A12] sm:self-center"
+        >
+          See open times
+        </a>
       </div>
     </section>
   )

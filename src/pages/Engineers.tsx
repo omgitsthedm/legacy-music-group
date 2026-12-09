@@ -1,12 +1,17 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
-import ScrollReveal from '../components/ScrollReveal'
 import JsonLd from '../components/JsonLd'
+import Frame from '../components/Frame'
+import PageOpener from '../components/PageOpener'
 import { useSeo } from '../lib/seo'
 import { engineers } from '../lib/data'
 import { buildBreadcrumbSchema } from '../lib/schemas'
+import { describeImage, studioImages } from '../lib/studio-images'
+import { pageColors, usePageColor } from '../lib/page-theme'
+
+const shapes = ['arch', 'pill', 'pill', 'arch'] as const
 
 export default function Engineers() {
+  usePageColor(pageColors.violet)
   useSeo({
     title: 'Engineers',
     description:
@@ -24,57 +29,48 @@ export default function Engineers() {
         ])}
       />
 
-      <section className="pt-[clamp(4rem,8vw,6rem)] pb-16 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1400px]">
-          <ScrollReveal>
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-              The Team
-            </span>
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3">
-              Meet the Engineers
-            </h1>
-            <p className="font-body text-[1rem] text-[#A38F7B] mt-4 max-w-[600px] leading-[1.7]">
-              Meet the people behind the studio. Read their roles, then ask who is available for the work you have in mind. Portraits on this page are illustrations.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      <PageOpener
+        eyebrow="The team"
+        title="Meet the Engineers"
+        voice="You book a person, not a desk."
+        body="Read each role, then ask who is free for the work you have in mind. Ray Dallas runs tracking, editing and mixes; Matthew runs the studio."
+        image={studioImages.teamRay}
+        shape="pill"
+        object={studioImages.cutMic}
+        objectClass="w-[46%] -right-[8%] -bottom-[4%]"
+        secondary={{ to: '/contact', label: 'Ask who is available' }}
+      />
 
-      <section className="pb-[clamp(6rem,12vw,10rem)] px-[clamp(1.5rem,5vw,4rem)]">
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(6rem,12vw,10rem)]">
         <div className="mx-auto max-w-[1400px]">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {engineers.map((eng, i) => (
-              <ScrollReveal key={eng.id} delay={i * 100}>
-                <Link
-                  to={`/engineers/${eng.id}`}
-                  className="group block bg-[#111111] rounded-xl overflow-hidden border border-[rgba(245,240,232,0.08)] hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300"
-                >
-                  <div className="aspect-square overflow-hidden">
-                    <img
-                      src={eng.image}
-                      alt="Illustrative studio portrait"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
+          <ul className="grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:gap-x-16">
+            {engineers.map((eng, i) => {
+              const photo = eng.id === 'matthew' ? studioImages.ownerRooftop : describeImage(eng.image, `${eng.name} at Legacy Music Group`)
+              return (
+                <li key={eng.id} className={`reveal ${i % 2 === 1 ? 'sm:mt-20' : ''}`}>
+                  <Link to={`/engineers/${eng.id}`} className="group block">
+                    <Frame
+                      image={photo}
+                      shape={shapes[i % shapes.length]}
+                      className="aspect-[4/5] w-full"
+                      imgClassName={`transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${eng.id === 'matthew' ? 'object-[50%_20%]' : ''}`}
+                      sizes="(min-width: 640px) 45vw, 90vw"
                     />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-body text-[1.25rem] font-medium text-[#F5F0E8]">
-                      {eng.name}
-                    </h3>
-                    <p className="font-body text-[0.85rem] text-[#E8A33D] uppercase tracking-[1px] mt-1">
-                      {eng.specialty}
-                    </p>
-                    <p className="font-body text-[0.9rem] text-[#A38F7B] mt-3 leading-[1.6] line-clamp-2">
+                    <div className="mt-6 flex items-baseline justify-between gap-6">
+                      <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-[#F5F0E8] transition-colors duration-300 group-hover:text-[#F2B11F]">
+                        {eng.name}
+                      </h2>
+                      <span className="link-live shrink-0 font-body text-[0.95rem] font-medium text-[#F5F0E8]">Profile</span>
+                    </div>
+                    <p className="eyebrow mt-2 text-[#F2B11F]">{eng.specialty}</p>
+                    <p className="mt-3 max-w-[34rem] font-body text-[1rem] leading-[1.65] text-[rgba(245,240,232,0.72)] line-clamp-2">
                       {eng.bio}
                     </p>
-                    <span className="inline-flex items-center gap-1 font-body text-[0.9rem] text-[#F5F0E8] mt-4 group-hover:text-[#E8A33D] transition-colors duration-300">
-                      View Profile <ChevronRight size={14} />
-                    </span>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </section>
     </div>

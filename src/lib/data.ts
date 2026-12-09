@@ -53,14 +53,14 @@ export interface Engineer {
 }
 
 // Real engineers sourced from legacymusicgroup.com 2026-05-07.
-// Photos remain placeholder paths — engineer headshots exist on the live site
-// and need to be downloaded/uploaded. See PLACEHOLDERS.md §Engineers.
+// Photos are the team photos published on Legacy's previous website (added 2026-12-08).
+// Descriptions and sizes live in studio-images.ts.
 export const engineers: Engineer[] = [
   {
     "id": "matthew",
     "name": "Matthew Medlock",
     "specialty": "Studio Owner & Manager",
-    "image": "/images/engineer-1.jpg",
+    "image": "/images/team-matthew.webp",
     "bio": "Matthew owns and manages Legacy Music Group. Raised near Memphis, he studied Music Business and took part in GRAMMY U while in college. His work at Legacy includes music business consultation. Bring your music and the questions behind your next release.",
     "stats": {
       "experience": "Music",
@@ -82,7 +82,7 @@ export const engineers: Engineer[] = [
     "id": "ray",
     "name": "Ray Dallas",
     "specialty": "Head Engineer",
-    "image": "/images/engineer-2.jpg",
+    "image": "/images/team-ray.webp",
     "bio": "Ray is Legacy’s head engineer. He works in tracking, mixing, editing, and Melodyne. His published client credits include Mac Miller, B.o.B, Dorrough, and Young Jeezy. His listed interests include rap, pop, and singer-songwriter music.",
     "stats": {
       "experience": "Tracking",
@@ -120,7 +120,7 @@ export const engineers: Engineer[] = [
     "id": "wayne",
     "name": "Wayne",
     "specialty": "Studio Engineer / Producer",
-    "image": "/images/engineer-3.jpg",
+    "image": "/images/team-wayne.webp",
     "bio": "Wayne is a studio engineer and producer at Legacy. His work focuses on mixing, production, and editing in Pro Tools. Ask the studio about his availability and the work your session needs.",
     "stats": {
       "experience": "Engineer",
@@ -143,7 +143,7 @@ export const engineers: Engineer[] = [
     "id": "terry",
     "name": "Terry",
     "specialty": "Maintenance Engineer",
-    "image": "/images/engineer-4.jpg",
+    "image": "/images/team-terry.webp",
     "bio": "Terry is Legacy’s maintenance engineer. For recording sessions and current team availability, contact the studio.",
     "stats": {
       "experience": "Team",
@@ -192,7 +192,7 @@ export const services: Service[] = [
     "shortName": "Rap Recording",
     "category": "recording",
     "oneLiner": "Bring the verse. Make room for the details.",
-    "hero": "/images/studio-vocal-booth.jpg",
+    "hero": "/images/iso-booth-mic.webp",
     "intro": "The line is written. The beat is right. Now comes the work you hear between the words: a breath, a double, an ad-lib that lands just behind the lead. Record rap vocals at Legacy in Deep Ellum.",
     "body": [
       "Bring the current beat, your lyrics, and one or two tracks that show the sound you want. Tell the team whether you need to record, edit, mix, or finish a song. Each is a different part of the job.",
@@ -227,7 +227,7 @@ export const services: Service[] = [
         "answer": "Tell the studio who is coming and who will run the session. Confirm the room, engineer, and guest arrangements before booking."
       }
     ],
-    "image": "/images/studio-vocal-booth.jpg",
+    "image": "/images/iso-booth-mic.webp",
     "recommendedEngineerIds": [
       "ray",
       "wayne"
@@ -239,7 +239,7 @@ export const services: Service[] = [
     "shortName": "R&B Recording",
     "category": "recording",
     "oneLiner": "A lead vocal worth listening to twice.",
-    "hero": "/images/studio-control-room.jpg",
+    "hero": "/images/vocal-mic.webp",
     "intro": "R&B can put a lot into a small space: one quiet lead, a stack of harmonies, a hook that opens up. Bring the song to Legacy and plan time for the parts that give it shape.",
     "body": [
       "Start with the lead melody and lyrics. Mark where you want harmonies, doubles, or a spoken line. A rough phone demo can help explain the idea before the session.",
@@ -273,7 +273,7 @@ export const services: Service[] = [
         "answer": "Legacy publishes packages with studio time, mixes, masters, and artwork. The $999 package lists five studio hours, three mixes, three masters, a consultation, and a photoshoot."
       }
     ],
-    "image": "/images/studio-control-room.jpg",
+    "image": "/images/vocal-mic.webp",
     "recommendedEngineerIds": [
       "ray",
       "wayne"
@@ -285,7 +285,7 @@ export const services: Service[] = [
     "shortName": "Podcasts",
     "category": "creative",
     "oneLiner": "Keep the conversation. Plan the recording.",
-    "hero": "/images/studio-live-room.jpg",
+    "hero": "/images/control-room-night.webp",
     "intro": "A good guest can take a conversation somewhere you did not expect. The recording plan should be clear before anyone sits down. Legacy offers podcast recording at its Deep Ellum studio.",
     "body": [
       "Send the team your show format, guest count, planned episode length, and a sample if you have one. Say whether you need audio only or want to discuss video as well.",
@@ -320,7 +320,7 @@ export const services: Service[] = [
         "answer": "Send your planned episode count, dates, and release schedule. The team can discuss the time and scope before you reserve sessions."
       }
     ],
-    "image": "/images/studio-live-room.jpg",
+    "image": "/images/control-room-night.webp",
     "recommendedEngineerIds": [
       "ray"
     ]
@@ -331,7 +331,7 @@ export const services: Service[] = [
     "shortName": "Voiceover",
     "category": "creative",
     "oneLiner": "A clear read starts with a clear brief.",
-    "hero": "/images/studio-vocal-booth.jpg",
+    "hero": "/images/iso-booth-wide.webp",
     "intro": "A voiceover may be thirty seconds long and still need several reads. Bring the final script, the audience, and the file requirements. Legacy records voiceovers and advertisements in Deep Ellum.",
     "body": [
       "Mark names, pronunciations, and any lines that must fit a time limit. A reference read helps show the pace and tone you want without asking the engineer to guess.",
@@ -366,7 +366,7 @@ export const services: Service[] = [
         "answer": "Send the current requirements with your brief. The studio must confirm the recording, editing, and delivery scope before you rely on a deadline or format."
       }
     ],
-    "image": "/images/studio-vocal-booth.jpg",
+    "image": "/images/iso-booth-wide.webp",
     "recommendedEngineerIds": [
       "ray"
     ]
@@ -377,7 +377,7 @@ export const services: Service[] = [
     "shortName": "Artist Development",
     "category": "creative",
     "oneLiner": "Bring the music. Talk through the next move.",
-    "hero": "/images/about-studio-wide.jpg",
+    "hero": "/images/lounge-mural.webp",
     "intro": "You may have a finished song and still have a page of questions. Which work comes next? What needs a budget? What can wait? A music business consultation gives those questions a place to start.",
     "body": [
       "Legacy is owned and operated by Matthew Medlock, whose background includes a Music Business degree. The studio publishes a $99 music business consultation.",
@@ -412,7 +412,7 @@ export const services: Service[] = [
         "answer": "Bring your music, release plans, budget, and a short list of questions. Pick the decisions you most need help making."
       }
     ],
-    "image": "/images/about-studio-wide.jpg",
+    "image": "/images/lounge-mural.webp",
     "recommendedEngineerIds": [
       "matthew"
     ]
@@ -513,12 +513,12 @@ export const alaCarteServices: AlaCarteService[] = [
     "description": "One-on-one beat production with a Legacy producer."
   },
   {
-    "name": "Freelance Rate — Room A",
+    "name": "Freelance Rate, Room A",
     "price": "$55/hour",
     "description": "Published freelance studio rate. Confirm room access and engineer arrangements."
   },
   {
-    "name": "Freelance Rate — Room B",
+    "name": "Freelance Rate, Room B",
     "price": "$45/hour",
     "description": "Published freelance studio rate. Confirm room access and engineer arrangements."
   },
@@ -774,7 +774,7 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Confirm the session, entry, and parking"
       }
     ],
-    "image": "/images/studio-lobby.jpg"
+    "image": "/images/front-door.webp"
   },
   {
     "slug": "uptown",
@@ -1025,7 +1025,7 @@ export const studioEvents: StudioEvent[] = nextMondaysCentral(6).map((d) => {
     endDate: end.toISOString(),
     description:
       "One mic. One song. Dallas, show us what you got. Legacy Live is our weekly open mic for the Dallas artist community at TX Tea Room in Deep Ellum. Sign-ups at 8:30 PM, show starts at 9:00 PM. One song per artist, limited performance slots. Free event for rappers, singers, musicians, and poets — pull up, perform, and connect. Hosted by Legacy Music Group with sound by Kyle Cannon.",
-    image: '/images/studio-live-room.jpg',
+    image: '/images/mural-hallway.webp',
   }
 })
 
@@ -1101,7 +1101,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Neighborhood",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/studio-lobby.jpg",
+    "image": "/images/front-door.webp",
     "sections": [
       {
         "heading": "Start with the room and the work",
@@ -1158,7 +1158,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Getting Started",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/studio-vocal-booth.jpg",
+    "image": "/images/iso-booth-wide.webp",
     "sections": [
       {
         "heading": "Pick one clear goal",
@@ -1222,7 +1222,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Hip-Hop",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/studio-control-room.jpg",
+    "image": "/images/iso-booth-mic.webp",
     "sections": [
       {
         "heading": "Listen for the work you need",
@@ -1279,7 +1279,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Mixing & Mastering",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/studio-control-room.jpg",
+    "image": "/images/outboard-rack.webp",
     "sections": [
       {
         "heading": "Two different parts of the job",
@@ -1332,7 +1332,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Artist Development",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/about-studio-wide.jpg",
+    "image": "/images/lounge-mural.webp",
     "sections": [
       {
         "heading": "Bring a decision, not just a dream",
@@ -1385,7 +1385,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Studio",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/studio-control-room.jpg",
+    "image": "/images/control-room-a.webp",
     "sections": [
       {
         "heading": "Match the room to the work",

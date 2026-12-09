@@ -1,9 +1,11 @@
 import BookingFlow from '../components/BookingFlow'
 import JsonLd from '../components/JsonLd'
+import { pageColors, usePageColor } from '../lib/page-theme'
 import { useSeo } from '../lib/seo'
 import { buildBreadcrumbSchema } from '../lib/schemas'
 
 export default function Booking() {
+  usePageColor(pageColors.ink)
   useSeo({ title: 'Book a Session', description: 'Choose a Legacy Music Group studio session and check live availability in Dallas.', path: '/book' })
-  return <div className="pt-20"><JsonLd id="booking-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book a session', path: '/book' }])} /><section className="pt-[clamp(4rem,8vw,6rem)] pb-12 px-[clamp(1.5rem,5vw,4rem)]"><div className="mx-auto max-w-[800px]"><span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">Studio booking</span><h1 className="mt-3 font-display text-balance text-[clamp(2.5rem,5vw,4.5rem)] leading-[1] tracking-[-1.5px] text-[#F5F0E8]">Book time at Legacy.</h1><p className="mt-4 max-w-[620px] font-body text-[1rem] leading-[1.7] text-[#A38F7B]">Choose a studio service, select a live opening, and continue to secure payment. All available times are shown in Dallas local time.</p></div></section><section className="pb-[clamp(5rem,10vw,8rem)] px-[clamp(1.5rem,5vw,4rem)]"><div className="mx-auto max-w-[800px]"><BookingFlow /></div></section></div>
+  return <div className="pt-20"><JsonLd id="booking-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book a session', path: '/book' }])} /><section className="pt-[clamp(4rem,8vw,6rem)] pb-12 px-[clamp(1.25rem,5vw,4rem)]"><div className="mx-auto max-w-[800px]"><span className="eyebrow text-[#F2B11F]">Studio booking</span><h1 className="mt-4 font-display text-balance text-[clamp(3rem,7.4vw,6rem)] font-extrabold leading-[0.9] text-[#F5F0E8]">Book time at Legacy.</h1><p className="font-voice mt-6 max-w-[30rem] text-[clamp(1.4rem,2.3vw,1.95rem)] leading-[1.22] text-[rgba(245,240,232,0.92)]">Pick the service, pick the time, pay once.</p><p className="mt-4 max-w-[620px] font-body text-[1.05rem] leading-[1.7] text-[rgba(245,240,232,0.72)]">Choose a studio service, select a live opening, and continue to secure payment. All available times are shown in Dallas local time.</p></div></section><section className="pb-[clamp(5rem,10vw,8rem)] px-[clamp(1.25rem,5vw,4rem)]"><div className="mx-auto max-w-[800px]"><BookingFlow /></div></section></div>
 }

@@ -1,15 +1,20 @@
 import { MapPin, Phone, Mail, CalendarDays } from 'lucide-react'
-import ScrollReveal from '../components/ScrollReveal'
+import { Link } from 'react-router-dom'
+import PageOpener from '../components/PageOpener'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
+import { pageColors, usePageColor } from '../lib/page-theme'
 import { contact } from '../lib/data'
+import { studioImages } from '../lib/studio-images'
 import { buildBreadcrumbSchema } from '../lib/schemas'
-import { Link } from 'react-router-dom'
 import ContactForm from '../components/ContactForm'
 
-const actionClass = 'group flex min-h-14 items-center justify-center gap-2 rounded-full px-6 py-3 font-body text-[0.95rem] font-medium transition-colors duration-300'
+const termClass = 'eyebrow flex items-center gap-2 text-[#F2B11F]'
+const valueClass = 'mt-2 font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#F5F0E8] [overflow-wrap:anywhere]'
+const noteClass = 'mt-1 font-body text-[0.9rem] text-[rgba(245,240,232,0.66)]'
 
 export default function Contact() {
+  usePageColor(pageColors.plum)
   useSeo({
     title: 'Contact',
     description: 'Contact Legacy Music Group about your studio project in Dallas.',
@@ -19,25 +24,85 @@ export default function Contact() {
   return (
     <div className="pt-20">
       <JsonLd id="contact-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])} />
-      <section className="pt-[clamp(4rem,8vw,6rem)] pb-12 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[800px] text-center">
-          <ScrollReveal>
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">Get in Touch</span>
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3">Let&apos;s talk about your project.</h1>
-            <p className="font-body text-[1rem] text-[#A38F7B] mt-4 leading-[1.7] max-w-[620px] mx-auto">
-              Tell us what you are making, where the project stands, and when you hope to work. The studio will follow up with the right next step.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
 
-      <section className="pb-16 px-[clamp(1.5rem,5vw,4rem)]"><div className="mx-auto max-w-[760px]"><ScrollReveal><ContactForm /></ScrollReveal><div className="mt-5 rounded-2xl border border-[rgba(232,163,61,0.28)] bg-[#111111] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><div><h2 className="font-display text-2xl text-[#F5F0E8]">Ready to choose a time?</h2><p className="mt-2 font-body text-[0.95rem] leading-relaxed text-[#A38F7B]">See live studio openings in Dallas local time.</p></div><Link to="/book" className={`${actionClass} mt-5 bg-[#E8A33D] text-[#0A0A0A] hover:bg-[#D4873C] sm:mt-0 sm:shrink-0`}><CalendarDays size={17} aria-hidden="true" />Book a session</Link></div></div></section>
+      <PageOpener
+        eyebrow="Get in touch"
+        title={
+          <>
+            Let&apos;s talk about
+            <br />
+            your project.
+          </>
+        }
+        voice="Tell us what you’re making. We’ll say what comes next."
+        body="Where the project stands, when you hope to work, and what you need from the room. The studio follows up with the right next step."
+        image={studioImages.frontDoor}
+        shape="arch"
+        focus="object-[50%_40%]"
+        object={studioImages.cutMic}
+        objectClass="w-[44%] -right-[8%] -bottom-[5%]"
+        cta={null}
+      >
+        <dl className="mt-10 grid max-w-[36rem] grid-cols-1 gap-x-10 border-t border-[rgba(245,240,232,0.14)] sm:grid-cols-2">
+          <div className="border-b border-[rgba(245,240,232,0.14)] py-5 sm:col-span-2">
+            <dt className={termClass}>
+              <MapPin size={13} aria-hidden="true" />
+              Studio
+            </dt>
+            <dd>
+              <p className={valueClass}>{contact.addressLine1}</p>
+              <p className={noteClass}>{contact.addressLine2}</p>
+            </dd>
+          </div>
+          <div className="border-b border-[rgba(245,240,232,0.14)] py-5">
+            <dt className={termClass}>
+              <Phone size={13} aria-hidden="true" />
+              Phone
+            </dt>
+            <dd>
+              <a href={`tel:${contact.phoneE164}`} className={`${valueClass} inline-flex items-center transition-colors duration-300 hover:text-[#F2B11F]`}>
+                {contact.phone}
+              </a>
+              <p className={noteClass}>Call the studio directly.</p>
+            </dd>
+          </div>
+          <div className="border-b border-[rgba(245,240,232,0.14)] py-5">
+            <dt className={termClass}>
+              <Mail size={13} aria-hidden="true" />
+              Email
+            </dt>
+            <dd>
+              <a href={`mailto:${contact.email}`} className={`${valueClass} inline-flex items-center text-[1.05rem] sm:text-[1.15rem] transition-colors duration-300 hover:text-[#F2B11F]`}>
+                {contact.email}
+              </a>
+              <p className={noteClass}>Email the studio directly.</p>
+            </dd>
+          </div>
+        </dl>
+      </PageOpener>
 
-      <section className="py-12 px-[clamp(1.5rem,5vw,4rem)] bg-[#111111]">
-        <div className="mx-auto max-w-[960px] grid grid-cols-1 sm:grid-cols-3 gap-8">
-          <ScrollReveal><div className="text-center"><MapPin size={20} className="text-[#E8A33D] mx-auto mb-4" aria-hidden="true" /><p className="font-body text-[0.95rem] text-[#F5F0E8] font-medium">{contact.addressLine1}</p><p className="font-body text-[0.85rem] text-[#A38F7B] mt-1">{contact.addressLine2}</p></div></ScrollReveal>
-          <ScrollReveal delay={100}><div className="text-center"><Phone size={20} className="text-[#E8A33D] mx-auto mb-4" aria-hidden="true" /><a href={`tel:${contact.phoneE164}`} className="font-body text-[0.95rem] text-[#F5F0E8] font-medium hover:text-[#E8A33D] transition-colors duration-300">{contact.phone}</a><p className="font-body text-[0.85rem] text-[#A38F7B] mt-1">Call the studio directly.</p></div></ScrollReveal>
-          <ScrollReveal delay={200}><div className="text-center"><Mail size={20} className="text-[#E8A33D] mx-auto mb-4" aria-hidden="true" /><a href={`mailto:${contact.email}`} className="font-body text-[0.95rem] text-[#F5F0E8] font-medium hover:text-[#E8A33D] transition-colors duration-300 break-all">{contact.email}</a><p className="font-body text-[0.85rem] text-[#A38F7B] mt-1">Email the studio directly.</p></div></ScrollReveal>
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(5rem,10vw,9rem)]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 border-t border-[rgba(245,240,232,0.14)] pt-[clamp(3rem,6vw,5rem)] lg:grid-cols-[5fr_7fr]">
+          <div className="reveal lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow text-[#F2B11F]">Write to the studio</p>
+            <h2 className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-[#F5F0E8]">
+              Or send it
+              <br />
+              in writing.
+            </h2>
+            <p className="mt-5 max-w-[26rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(245,240,232,0.72)]">Four fields. The studio reads every message and replies with the next step.</p>
+            <div className="mt-9 border-t border-[rgba(245,240,232,0.14)] pt-7">
+              <h3 className="font-display text-[1.5rem] font-bold leading-[1.1] tracking-[-0.02em] text-[#F5F0E8]">Ready to choose a time?</h3>
+              <p className="mt-2 font-body text-[0.95rem] leading-relaxed text-[rgba(245,240,232,0.66)]">See live studio openings in Dallas local time.</p>
+              <Link to="/book" className="btn-gold btn-press mt-5 font-body" data-legacy-event="booking_start">
+                <CalendarDays size={17} aria-hidden="true" />
+                Book a session
+              </Link>
+            </div>
+          </div>
+          <div className="reveal">
+            <ContactForm />
+          </div>
         </div>
       </section>
     </div>

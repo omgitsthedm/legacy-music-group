@@ -54,7 +54,7 @@ export const localBusinessSchema = {
   telephone: BUSINESS.phone,
   email: BUSINESS.email,
   priceRange: BUSINESS.priceRange,
-  image: `${SITE.url}/images/hero-studio-dark.jpg`,
+  image: `${SITE.url}/images/og-legacy-studio.jpg`,
   sameAs: BUSINESS.sameAs,
   address: {
     '@type': 'PostalAddress',
@@ -270,7 +270,7 @@ export const buildArticleSchema = (a: ArticleSchemaInput) => ({
   '@id': `${SITE.url}/blog/${a.slug}#article`,
   headline: a.title,
   description: a.description,
-  image: `${SITE.url}${a.image ?? '/images/hero-studio-dark.jpg'}`,
+  image: `${SITE.url}${a.image ?? '/images/og-legacy-studio.jpg'}`,
   datePublished: a.datePublished,
   dateModified: a.dateModified ?? a.datePublished,
   author: {

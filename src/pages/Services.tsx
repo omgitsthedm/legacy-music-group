@@ -1,39 +1,49 @@
 import { useContext } from 'react'
 import { Link } from 'react-router-dom'
-import { Mic, Sliders, Star, Check, ChevronRight } from 'lucide-react'
 import { BookingContext } from '../lib/booking-context'
 import ScrollReveal from '../components/ScrollReveal'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { pricing, services as genreServices } from '../lib/data'
 import { buildBreadcrumbSchema, buildServiceSchema, buildItemListSchema } from '../lib/schemas'
+import { describeImage, studioImages, type StudioImage } from '../lib/studio-images'
+import PageOpener from '../components/PageOpener'
+import Frame from '../components/Frame'
+import { pageColors, usePageColor } from '../lib/page-theme'
 
-const services = [
+interface Offering {
+  title: string
+  body: string
+  features: string[]
+  image: StudioImage
+  focus?: string
+}
+
+const services: Offering[] = [
   {
-    icon: Mic,
     title: 'Recording',
     body: 'Record the parts your project needs: a lead vocal, a band, a voiceover, or a podcast. Tell the team what you want to capture so you can plan the room and session.',
     features: ['Vocal tracking', 'Instrument recording', 'Full band sessions', 'Pro Tools & Logic Pro'],
-    image: '/images/studio-vocal-booth.jpg',
+    image: studioImages.controlRoomConsole,
   },
   {
-    icon: Sliders,
     title: 'Mixing & Mastering',
     body: 'Bring the recorded parts together, then prepare the final mix for delivery. Mixing and mastering are separate services. Share your tracks, references, and deadline for a quote.',
     features: ['Mixing from $150', 'Mastering listed at $30', 'Agree on revisions', 'Confirm files and delivery'],
-    image: '/images/studio-control-room.jpg',
+    image: studioImages.outboardRack,
   },
   {
-    icon: Star,
     title: 'Music & Visual Packages',
     body: 'Plan the song and its visual side together. Published packages combine studio time, mixes, masters, and artwork. Larger options add a consultation, photos, and video.',
     features: ['Studio time', 'Mixes and masters', 'Cover art', 'Compare package details'],
-    image: '/images/studio-live-room.jpg',
+    image: studioImages.muralHallway,
+    focus: 'object-[74%_50%]',
   },
 ]
 
 export default function ServicesPage() {
   const { openBooking } = useContext(BookingContext)
+  usePageColor(pageColors.violetDeep)
 
   useSeo({
     title: 'Services',
@@ -70,166 +80,167 @@ export default function ServicesPage() {
         />
       ))}
 
-      <section className="pt-[clamp(4rem,8vw,6rem)] pb-16 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1400px]">
-          <ScrollReveal>
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-              What We Do
-            </span>
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3">
-              Studio Services
-            </h1>
-            <p className="font-body text-[1rem] text-[#A38F7B] mt-4 max-w-[600px] leading-[1.7]">
-              Record a song, finish a mix, or talk through what comes next. Start with the work your project needs.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      <PageOpener
+        eyebrow="What we do"
+        title="Studio Services"
+        voice="Record the song, finish the mix, or plan what comes next."
+        body="Recording, mixing, mastering, production and music business support, each priced on the published rate sheet."
+        image={studioImages.isoBoothMic}
+        shape="pill"
+        object={studioImages.cutMic}
+        objectClass="w-[46%] -right-[8%] -bottom-[4%]"
+        secondary={{ to: '/pricing', label: 'See every rate' }}
+      />
 
-      <section className="pb-16 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1000px] space-y-16">
+      {/* The three kinds of work, each beside a room it happens in */}
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto max-w-[1400px] space-y-[clamp(4rem,9vw,7.5rem)]">
           {services.map((service, i) => (
-            <ScrollReveal key={service.title} delay={i * 100}>
-              <div className={`bg-[#111111] rounded-xl overflow-hidden border border-[rgba(245,240,232,0.08)] flex flex-col ${
-                i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-              }`}>
-                <div className="lg:w-1/2">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover aspect-[4/3] lg:aspect-auto lg:h-full"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
-                  <div className="w-12 h-12 rounded-full bg-[rgba(232,163,61,0.15)] flex items-center justify-center mb-6">
-                    <service.icon size={24} className="text-[#E8A33D]" />
-                  </div>
-                  <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] text-[#F5F0E8] mb-4">
+            <ScrollReveal key={service.title}>
+              <article className="grid grid-cols-1 items-center gap-x-16 gap-y-8 lg:grid-cols-12">
+                <figure className={`lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                  <Frame image={service.image} shape={i % 2 === 1 ? 'pill' : 'arch'} ring={i === 0} className="aspect-[4/3] w-full sm:aspect-[3/2]" imgClassName={service.focus ?? ''} sizes="(min-width: 1024px) 55vw, 90vw" />
+                </figure>
+                <div className="lg:col-span-5">
+                  <h2 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.04] tracking-[-0.02em] text-[#F5F0E8]">
                     {service.title}
                   </h2>
-                  <p className="font-body text-[1rem] text-[#A38F7B] leading-[1.7] mb-6">
+                  <p className="mt-5 font-body text-[1rem] leading-[1.75] text-[rgba(245,240,232,0.72)]">
                     {service.body}
                   </p>
-                  <ul className="space-y-3 mb-6">
+                  <ul className="mt-7 border-t border-[rgba(245,240,232,0.14)]">
                     {service.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-3">
-                        <Check size={16} className="text-[#4A7C59] shrink-0" />
-                        <span className="font-body text-[0.95rem] text-[#F5F0E8]">{feature}</span>
+                      <li
+                        key={feature}
+                        className="border-b border-[rgba(245,240,232,0.14)] py-3 font-body text-[0.95rem] text-[#F5F0E8]"
+                      >
+                        {feature}
                       </li>
                     ))}
                   </ul>
                   <button
+                    type="button"
                     onClick={openBooking}
-                    className="inline-flex items-center gap-1 font-body text-[0.95rem] text-[#E8A33D] hover:gap-2 transition-all duration-300 self-start"
+                    className="link-underline mt-7 inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#F5F0E8]"
                   >
-                    Book This Service <ChevronRight size={16} />
+                    Book This Service
                   </button>
                 </div>
-              </div>
+              </article>
             </ScrollReveal>
           ))}
         </div>
       </section>
 
-      {/* Genre / category service pages */}
-      <section className="py-16 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1000px]">
-          <ScrollReveal className="text-center mb-10">
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
+      {/* Genre and format pages, listed like a rate card */}
+      <section className="bg-[#15111C] px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          <ScrollReveal>
+            <span className="eyebrow text-[#F2B11F]">
               Specialized
             </span>
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] text-[#F5F0E8] mt-3">
+            <h2 className="mt-2 max-w-[20ch] font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
               Genre &amp; format-specific recording
             </h2>
-            <p className="font-body text-[0.95rem] text-[#A38F7B] mt-3 max-w-[560px] mx-auto">
+            <p className="mt-5 max-w-[36rem] font-body text-[1rem] leading-[1.7] text-[#A9A3B8]">
               Plan a rap vocal, R&amp;B track, podcast, voiceover, or music business consultation.
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {genreServices.map((s, i) => (
-              <ScrollReveal key={s.slug} delay={i * 60}>
-                <Link
-                  to={`/services/${s.slug}`}
-                  className="group block bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl overflow-hidden hover:border-[rgba(232,163,61,0.3)] hover:-translate-y-1 transition-all duration-300 h-full"
-                >
-                  <div className="aspect-[16/9] overflow-hidden">
-                    <img
-                      src={s.image}
-                      alt={s.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-body text-[1.05rem] font-medium text-[#F5F0E8] group-hover:text-[#E8A33D] transition-colors duration-300">
-                      {s.shortName}
-                    </h3>
-                    <p className="font-body text-[0.85rem] text-[#A38F7B] mt-1.5 leading-[1.5]">
-                      {s.oneLiner}
-                    </p>
-                    <p className="font-body text-[0.75rem] text-[#E8A33D] mt-3 font-medium">
-                      {s.startingPrice}
-                    </p>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
+          <ScrollReveal>
+            <ul className="mt-12 border-t border-[rgba(245,240,232,0.14)]">
+              {genreServices.map((s) => {
+                const photo = describeImage(s.image, s.name)
+                return (
+                  <li key={s.slug} className="border-b border-[rgba(245,240,232,0.14)]">
+                    <Link
+                      to={`/services/${s.slug}`}
+                      className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-5 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-8 md:grid-cols-[11rem_minmax(0,4fr)_minmax(0,5fr)_minmax(0,2fr)] md:py-6"
+                    >
+                      <div className="frame frame-pill row-span-3 aspect-[4/3] self-start bg-[#1F1928] md:row-span-1 md:self-center">
+                        <img
+                          src={photo.src}
+                          alt=""
+                          width={photo.width}
+                          height={photo.height}
+                          className="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] text-[#F5F0E8] transition-colors duration-300 group-hover:text-[#F2B11F]">
+                        {s.shortName}
+                      </h3>
+                      <p className="font-body text-[0.95rem] leading-[1.6] text-[#A9A3B8]">{s.oneLiner}</p>
+                      <p className="font-body text-[0.95rem] font-medium tabular-nums text-[#F5F0E8] md:text-right">
+                        {s.startingPrice}
+                      </p>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Published rate table. */}
-      <section className="py-16 px-[clamp(1.5rem,5vw,4rem)] bg-[#111111]">
-        <div className="mx-auto max-w-[800px]">
-          <ScrollReveal className="text-center mb-3">
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] text-[#F5F0E8]">
+      <section className="px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
+          <ScrollReveal>
+            <h2 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
               Session Rates
             </h2>
-          </ScrollReveal>
-          <ScrollReveal className="text-center mb-10">
-            <p className="font-body text-[0.85rem] text-[#A38F7B]">
+            <p className="mt-5 max-w-[26rem] font-body text-[1rem] leading-[1.7] text-[#A9A3B8]">
               Published service prices. Confirm the full scope and total with the studio before booking.
             </p>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div className="border border-[rgba(245,240,232,0.08)] rounded-xl overflow-hidden">
-              <div className="grid grid-cols-3 bg-[#1A1A1A] px-6 py-4">
-                <span className="font-body text-[0.8rem] uppercase tracking-[1px] text-[#A38F7B]">Service</span>
-                <span className="font-body text-[0.8rem] uppercase tracking-[1px] text-[#A38F7B] text-center">Rate</span>
-                <span className="font-body text-[0.8rem] uppercase tracking-[1px] text-[#A38F7B] text-center">Details</span>
-              </div>
-              {pricing.map((row, i) => (
-                <div
-                  key={row.service}
-                  className={`grid grid-cols-3 px-6 py-4 items-center ${
-                    i < pricing.length - 1 ? 'border-b border-[rgba(245,240,232,0.05)]' : ''
-                  }`}
-                >
-                  <span className="font-body text-[0.95rem] text-[#A38F7B]">{row.service}</span>
-                  <span className="font-body text-[0.95rem] text-[#F5F0E8] font-medium text-center">{row.withEngineer}</span>
-                  <span className="font-body text-[0.95rem] text-[#F5F0E8] font-medium text-center">{row.withoutEngineer}</span>
-                </div>
-              ))}
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <button
+                type="button"
+                onClick={openBooking}
+                className="btn-gold btn-press font-body"
+              >
+                Book a session
+              </button>
+              <Link
+                to="/pricing"
+                className="link-underline inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#F5F0E8]"
+              >
+                See full pricing
+              </Link>
             </div>
           </ScrollReveal>
 
-          <div className="mt-8 text-center flex items-center justify-center gap-4 flex-wrap">
-            <button
-              onClick={openBooking}
-              className="bg-[#E8A33D] text-[#0A0A0A] font-body text-[0.95rem] font-medium px-8 py-3 rounded-full hover:bg-[#D4873C] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(232,163,61,0.3)]"
-            >
-              Book a Session
-            </button>
-            <Link
-              to="/pricing"
-              className="font-body text-[0.9rem] text-[#A38F7B] hover:text-[#F5F0E8] transition-colors duration-300 inline-flex items-center gap-1"
-            >
-              See full pricing <ChevronRight size={14} />
-            </Link>
-          </div>
+          <ScrollReveal delay={60}>
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[rgba(245,240,232,0.28)]">
+                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#A9A3B8]">
+                    Service
+                  </th>
+                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#A9A3B8]">
+                    Rate
+                  </th>
+                  <th scope="col" className="pb-3 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#A9A3B8]">
+                    Details
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricing.map((row) => (
+                  <tr key={row.service} className="border-b border-[rgba(245,240,232,0.14)]">
+                    <th scope="row" className="py-4 pr-4 font-display text-[clamp(1.2rem,2vw,1.6rem)] font-normal leading-[1.15] text-[#F5F0E8]">
+                      {row.service}
+                    </th>
+                    <td className="py-4 pr-4 font-body text-[1rem] font-medium tabular-nums text-[#F5F0E8]">
+                      {row.withEngineer}
+                    </td>
+                    <td className="py-4 font-body text-[0.95rem] text-[#A9A3B8]">{row.withoutEngineer}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ScrollReveal>
         </div>
       </section>
     </div>

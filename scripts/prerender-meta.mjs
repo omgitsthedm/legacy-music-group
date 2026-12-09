@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import ts from 'typescript'
 
@@ -11,7 +11,7 @@ const dist = path.resolve('dist')
 const source = await readFile(path.join(dist, 'index.html'), 'utf8')
 
 const fixedRoutes = [
-  ['studio', 'The Studio', 'See the control room, vocal booth, live room and working environment at Legacy Music Group in Deep Ellum.'],
+  ['studio', 'The Studio', 'Inside Legacy Music Group: Control Room A, the B Room, the ISO booth and the lounge at 2815 Main St in Deep Ellum, Dallas.'],
   ['services', 'Recording Studio Services', 'Recording, mixing, mastering, podcasts, voiceover and artist development services in Deep Ellum, Dallas.'],
   ['engineers', 'Studio Engineers', 'Meet the engineers and studio team behind recording, mixing and production at Legacy Music Group.'],
   ['gear', 'Studio Gear', 'Explore the recording, monitoring and production tools available at Legacy Music Group in Deep Ellum.'],
@@ -31,6 +31,31 @@ const serviceRoutes = data.services.map(s => [`services/${s.slug}`, s.name, `${s
 const neighborhoodRoutes = data.neighborhoods.map(p => [`neighborhoods/${p.slug}`, `Recording Studio Near ${p.name}`, `Recording for artists from ${p.fullName} at Legacy Music Group in Deep Ellum, Dallas. Plan your session at 2815 Main St, Suite A.`])
 const blogRoutes = data.blogPosts.map(b => [`blog/${b.slug}`, b.title, b.excerpt])
 
+// Each inner page's chunk and opening photograph, hinted from its static document so
+// the browser fetches them with the main bundle instead of after it.
+const assetFiles = await readdir(path.join(dist, 'assets'))
+const chunkFor = (name) => assetFiles.find((f) => f.startsWith(`${name}-`) && f.endsWith('.js'))
+const openerImage = {
+  studio: 'control-room-a.webp',
+  services: 'iso-booth-mic.webp',
+  engineers: 'team-ray.webp',
+  gear: 'detail-faders.webp',
+  pricing: 'detail-faders.webp',
+  blog: 'control-room-night.webp',
+  reviews: 'portraits-wall.webp',
+  events: 'lounge-mural.webp',
+  contact: 'front-door.webp',
+  policies: 'control-room-a.webp',
+}
+const chunkName = { studio: 'Studio', services: 'Services', engineers: 'Engineers', gear: 'Gear', pricing: 'Pricing', blog: 'Blog', reviews: 'Reviews', events: 'Events', contact: 'Contact', faq: 'FAQ', policies: 'Policies', privacy: 'Privacy', terms: 'Terms' }
+function routeHints(route) {
+  const hints = []
+  const chunk = chunkName[route] && chunkFor(chunkName[route])
+  if (chunk) hints.push(`<link rel="modulepreload" href="/assets/${chunk}" />`)
+  if (openerImage[route]) hints.push(`<link rel="preload" as="image" href="/images/${openerImage[route]}" fetchpriority="high" />`)
+  return hints.map((h) => `    ${h}\n`).join('')
+}
+
 const routes = [
   ...fixedRoutes,
   ...engineerRoutes,
@@ -45,7 +70,7 @@ const escapeHtml = (value) =>
 async function assertRootAbsoluteAssets(html, destination) {
   const assetUrls = [...html.matchAll(/(?:href|src)="([^"]*\/assets\/[^\"]+)"/g)].map((match) => match[1])
   const relativeUrls = [...html.matchAll(/(?:href|src)="\.\/([^"]+)"/g)].map((match) => match[1])
-  const rootStaticUrls = ['/favicon.svg', '/site.webmanifest']
+  const rootStaticUrls = ['/favicon.ico', '/icon-32.png', '/icon-180.png', '/site.webmanifest']
 
   if (
     assetUrls.length === 0 ||
@@ -74,9 +99,14 @@ async function setMeta(html, route, title, description, noindex = true) {
     // Vite's `base: './'` is correct for the root document but breaks static
     // metadata documents served from deep routes such as `/events/`.
     .replaceAll('./assets/', '/assets/')
-    .replaceAll('./favicon.svg', '/favicon.svg')
+    .replaceAll('./favicon.ico', '/favicon.ico')
+    .replaceAll('./icon-32.png', '/icon-32.png')
+    .replaceAll('./icon-180.png', '/icon-180.png')
     .replaceAll('./site.webmanifest', '/site.webmanifest')
-    .replace(/\s*<link rel="preload" as="image" href="\/images\/control-room-signal-gold\.webp" fetchpriority="high" \/>/, '')
+    .replaceAll('./fonts/', '/fonts/')
+    // The home photograph is preloaded for `/` only; other routes open on different pictures.
+    .replace(/\s*<link rel="preload" as="image"[^>]*>/g, '')
+    .replace('</head>', `${routeHints(route)}</head>`)
     .replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${safeDescription}$2`)
     .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, `$1${robots}$2`)

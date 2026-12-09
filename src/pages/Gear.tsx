@@ -1,11 +1,11 @@
-import { useContext, useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
-import { BookingContext } from '../lib/booking-context'
-import ScrollReveal from '../components/ScrollReveal'
+import { useMemo } from 'react'
+import PageOpener from '../components/PageOpener'
+import CloseCall from '../components/CloseCall'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
+import { pageColors, usePageColor } from '../lib/page-theme'
 import { gearList } from '../lib/data'
+import { studioImages } from '../lib/studio-images'
 import { buildBreadcrumbSchema, buildProductSchema, buildItemListSchema } from '../lib/schemas'
 
 const CATEGORY_ORDER: Array<typeof gearList[number]['category']> = [
@@ -31,7 +31,7 @@ const CATEGORY_LABEL: Record<typeof gearList[number]['category'], string> = {
 }
 
 export default function Gear() {
-  const { openBooking } = useContext(BookingContext)
+  usePageColor(pageColors.ink)
 
   useSeo({
     title: 'Studio Gear — Console, Microphones, Outboard',
@@ -84,89 +84,65 @@ export default function Gear() {
         />
       ))}
 
-      <section className="pt-[clamp(4rem,8vw,6rem)] pb-12 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[900px]">
-          <ScrollReveal>
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-              Inside the Room
-            </span>
-            <h1
-              data-speakable
-              className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3"
-            >
-              Studio Gear
-            </h1>
-            <p className="font-body text-[1rem] text-[#A38F7B] mt-4 leading-[1.7] max-w-[640px]">
-              A useful session starts with the right setup. Explore Legacy’s published gear list, then ask about the tools your project needs.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      <PageOpener
+        eyebrow="Inside the room"
+        title="Studio Gear"
+        voice="Avid C24. Pro Tools. Avalon and Apollo in the rack."
+        body="A useful session starts with the right setup. This follows Legacy’s published gear list; ask about the tools your project needs."
+        image={studioImages.detailFaders}
+        shape="pill"
+        focus="object-[50%_60%]"
+        object={studioImages.cutOutboard}
+        objectClass="w-[62%] -left-[10%] -bottom-[4%]"
+        secondary={{ to: '/studio', label: 'Back to the studio' }}
+        headlineProps={{ 'data-speakable': true }}
+      />
 
-      <section className="pb-[clamp(6rem,12vw,10rem)] px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[900px] space-y-12">
-          {grouped.map(({ category, label, items }) => (
-            <ScrollReveal key={category}>
-              <div>
-                <h2
-                  data-speakable
-                  className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium mb-4"
-                >
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          {grouped.map(({ category, label, items }, gi) => (
+            <div key={category} className="reveal grid grid-cols-1 gap-x-16 gap-y-5 border-t border-[rgba(245,240,232,0.14)] py-10 lg:grid-cols-[5fr_7fr]">
+              <div className="flex items-baseline gap-4">
+                <span className="font-voice text-[1.1rem] text-[#F2B11F]">{String(gi + 1).padStart(2, '0')}</span>
+                <h2 data-speakable className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#F5F0E8]">
                   {label}
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {items.map((item) => (
-                    <div
-                      key={item.name}
-                      className="bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl p-5 hover:border-[rgba(232,163,61,0.3)] transition-colors duration-300"
-                    >
-                      <h3 className="font-body text-[1rem] font-medium text-[#F5F0E8]">
-                        {item.name}
-                      </h3>
-                      {item.brand && (
-                        <p className="font-body text-[0.75rem] uppercase tracking-[1px] text-[#E8A33D] mt-1">
-                          {item.brand}
-                        </p>
-                      )}
-                      {item.description && (
-                        <p className="font-body text-[0.85rem] text-[#A38F7B] mt-2 leading-[1.6]">
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
               </div>
-            </ScrollReveal>
+              <ul className="divide-y divide-[rgba(245,240,232,0.1)]">
+                {items.map((item) => (
+                  <li key={item.name} className="grid grid-cols-1 gap-x-8 gap-y-1 py-4 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                    <div>
+                      <h3 className="font-display text-[1.15rem] font-bold tracking-[-0.01em] text-[#F5F0E8]">{item.name}</h3>
+                      {item.brand && <p className="eyebrow mt-1 text-[#F2B11F]">{item.brand}</p>}
+                    </div>
+                    {item.description && <p className="font-body text-[0.95rem] leading-[1.6] text-[rgba(245,240,232,0.66)]">{item.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-
-          <ScrollReveal>
-            <div className="bg-[rgba(232,163,61,0.08)] border border-[rgba(232,163,61,0.25)] rounded-xl p-6 sm:p-8 mt-12">
-              <p className="font-body text-[0.85rem] text-[#A38F7B] leading-[1.6]">
-                <strong className="text-[#F5F0E8]">A note on the list:</strong> this follows Legacy’s published equipment page. If your project needs a specific mic, plugin, or app version, confirm it with the studio before booking.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div className="border-t border-[rgba(245,240,232,0.08)] pt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <Link
-                to="/studio"
-                className="inline-flex items-center gap-2 font-body text-[0.95rem] text-[#A38F7B] hover:text-[#F5F0E8] transition-colors duration-300 group"
-              >
-                <ChevronRight size={14} className="rotate-180" />
-                Back to The Studio
-              </Link>
-              <button
-                onClick={openBooking}
-                className="bg-[#E8A33D] text-[#0A0A0A] font-body text-[0.95rem] font-medium px-8 py-3 rounded-full hover:bg-[#D4873C] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(232,163,61,0.3)]"
-              >
-                Book a Session
-              </button>
-            </div>
-          </ScrollReveal>
+          <p className="reveal max-w-[40rem] border-t border-[rgba(245,240,232,0.14)] pt-8 font-body text-[0.95rem] leading-[1.7] text-[rgba(245,240,232,0.66)] lg:ml-auto lg:w-[58%]">
+            <strong className="font-medium text-[#F5F0E8]">A note on the list:</strong> this follows Legacy’s published equipment page. If your project needs a specific mic, plugin, or app version, confirm it with the studio before booking.
+          </p>
         </div>
       </section>
+
+      <CloseCall
+        eyebrow="Hear it in the room"
+        title={
+          <>
+            The rack is patched.
+            <br />
+            Pick a time.
+          </>
+        }
+        voice="U 87 through the 737, straight into Pro Tools."
+        image={studioImages.controlRoomA}
+        shape="pill"
+        object={studioImages.cutConsole}
+        objectClass="w-[70%] -left-[12%] -bottom-[2%]"
+        secondary={{ to: '/pricing', label: 'See every rate' }}
+      />
     </div>
   )
 }

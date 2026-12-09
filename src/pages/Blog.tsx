@@ -1,12 +1,18 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Clock } from 'lucide-react'
-import ScrollReveal from '../components/ScrollReveal'
+import Frame from '../components/Frame'
+import PageOpener from '../components/PageOpener'
+import CloseCall from '../components/CloseCall'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
+import { pageColors, usePageColor } from '../lib/page-theme'
 import { blogPosts } from '../lib/data'
 import { buildBreadcrumbSchema, buildItemListSchema } from '../lib/schemas'
+import { describeImage, studioImages } from '../lib/studio-images'
+
+const shapes = ['round', 'pill', 'arch', 'soft'] as const
 
 export default function Blog() {
+  usePageColor(pageColors.ink2)
   useSeo({
     title: 'Journal — Recording, Mixing, and the Dallas Music Scene',
     description:
@@ -15,6 +21,8 @@ export default function Blog() {
   })
 
   const sorted = [...blogPosts].sort((a, b) => b.datePublished.localeCompare(a.datePublished))
+  const [lead, ...rest] = sorted
+  const leadPhoto = describeImage(lead.image, 'Inside Legacy Music Group in Deep Ellum, Dallas.')
 
   return (
     <div className="pt-20">
@@ -33,67 +41,83 @@ export default function Blog() {
         )}
       />
 
-      <section className="pt-[clamp(4rem,8vw,6rem)] pb-12 px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1000px]">
-          <ScrollReveal>
-            <span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">
-              Journal
-            </span>
-            <h1
-              data-speakable
-              className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3"
-            >
-              The Legacy Journal
-            </h1>
-            <p className="font-body text-[1rem] text-[#A38F7B] mt-4 max-w-[640px] leading-[1.7]">
-              Practical notes for your next studio session: what to bring, what to ask, and how to compare the work behind a quote.
-            </p>
-          </ScrollReveal>
+      <PageOpener
+        eyebrow="Journal"
+        title="Notes from the room."
+        voice="What to bring, what to ask, and what the quote actually covers."
+        body="Short, practical writing from the Legacy team for your next session."
+        image={studioImages.controlRoomNight}
+        shape="soft"
+        object={studioImages.cutOutboard}
+        objectClass="w-[58%] -left-[8%] -bottom-[6%]"
+        cta={null}
+        headlineProps={{ 'data-speakable': true }}
+      />
+
+      {/* The latest note, full width */}
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(3rem,6vw,5rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          <Link to={`/blog/${lead.slug}`} className="group reveal grid grid-cols-1 items-center gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
+            <Frame image={leadPhoto} shape="pill" ring className="aspect-[5/4] w-full lg:aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 92vw" imgClassName="transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+            <div className="lg:pr-12">
+              <p className="eyebrow text-[#F2B11F]">
+                Latest · {lead.category} · {lead.readMins} min read
+              </p>
+              <h2 className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-[#F5F0E8] transition-colors duration-300 group-hover:text-[#F2B11F]">
+                {lead.title}
+              </h2>
+              <p className="mt-5 max-w-[36rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(245,240,232,0.72)]">{lead.excerpt}</p>
+              <span className="link-live mt-7 inline-flex font-body text-[1rem] font-medium text-[#F5F0E8]">Read the note</span>
+            </div>
+          </Link>
         </div>
       </section>
 
-      <section className="pb-[clamp(6rem,12vw,10rem)] px-[clamp(1.5rem,5vw,4rem)]">
-        <div className="mx-auto max-w-[1000px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {sorted.map((post, i) => (
-              <ScrollReveal key={post.slug} delay={i * 60}>
-                <Link
-                  to={`/blog/${post.slug}`}
-                  className="group block bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-xl overflow-hidden hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] hover:border-[rgba(232,163,61,0.3)] transition-all duration-300"
-                >
-                  <div className="aspect-[16/9] overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#E8A33D] font-medium">
-                        {post.category}
-                      </span>
-                      <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#A38F7B] flex items-center gap-1">
-                        <Clock size={11} /> {post.readMins} min read
-                      </span>
+      {/* Everything else, as ruled rows */}
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          <ol className="border-t border-[rgba(245,240,232,0.14)]">
+            {rest.map((post, i) => {
+              const photo = describeImage(post.image, 'Inside Legacy Music Group in Deep Ellum, Dallas.')
+              return (
+                <li key={post.slug} className="reveal border-b border-[rgba(245,240,232,0.14)]">
+                  <Link to={`/blog/${post.slug}`} className="group grid grid-cols-[5rem_1fr] items-center gap-x-6 py-7 sm:grid-cols-[7rem_1fr_auto] sm:gap-x-10 lg:grid-cols-[9rem_minmax(0,7fr)_minmax(0,4fr)_auto]">
+                    <Frame image={photo} shape={shapes[i % shapes.length]} className="aspect-square w-full" sizes="9rem" imgClassName="transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
+                    <div className="min-w-0">
+                      <p className="eyebrow text-[#F2B11F]">
+                        {post.category} · {post.readMins} min
+                      </p>
+                      <h2 className="mt-2 font-display text-[clamp(1.5rem,2.4vw,2.1rem)] font-bold leading-[1.08] tracking-[-0.02em] text-[#F5F0E8] transition-colors duration-300 group-hover:text-[#F2B11F]">
+                        {post.title}
+                      </h2>
                     </div>
-                    <h2 className="font-display text-[1.5rem] leading-[1.2] text-[#F5F0E8] group-hover:text-[#E8A33D] transition-colors duration-300">
-                      {post.title}
-                    </h2>
-                    <p className="font-body text-[0.95rem] text-[#A38F7B] mt-3 leading-[1.6]">
-                      {post.excerpt}
-                    </p>
-                    <span className="inline-flex items-center gap-1 mt-4 font-body text-[0.85rem] text-[#E8A33D] group-hover:gap-2 transition-all duration-300">
-                      Read article <ChevronRight size={14} />
-                    </span>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
+                    <p className="col-span-2 mt-3 font-body text-[0.95rem] leading-[1.6] text-[rgba(245,240,232,0.66)] sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:mt-0">{post.excerpt}</p>
+                    <span className="link-live hidden font-body text-[0.95rem] font-medium text-[#F5F0E8] sm:col-start-3 sm:inline-flex lg:col-start-4">Read</span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       </section>
+
+      <CloseCall
+        eyebrow="Enough reading"
+        title={
+          <>
+            Bring the song.
+            <br />
+            We have the room.
+          </>
+        }
+        voice="Two rooms, one booth, an engineer who has heard it all."
+        image={studioImages.portraitsWall}
+        shape="arch"
+        focus="object-[50%_40%]"
+        object={studioImages.cutPiano}
+        objectClass="w-[56%] -left-[6%] -bottom-[5%]"
+        secondary={{ to: '/pricing', label: 'See every rate' }}
+      />
     </div>
   )
 }

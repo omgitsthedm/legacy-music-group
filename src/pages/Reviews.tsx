@@ -1,18 +1,74 @@
 import { Star, ArrowUpRight } from 'lucide-react'
-import ScrollReveal from '../components/ScrollReveal'
+import PageOpener from '../components/PageOpener'
+import CloseCall from '../components/CloseCall'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
+import { pageColors, usePageColor } from '../lib/page-theme'
 import { reviews } from '../lib/data'
+import { studioImages } from '../lib/studio-images'
 import { buildBreadcrumbSchema } from '../lib/schemas'
 import { CURRENT_LEGACY_SITE } from '../lib/handoff'
 
 export default function Reviews() {
+  usePageColor(pageColors.plum)
   useSeo({ title: 'Selected Studio Feedback', description: 'Selected feedback currently published by Legacy Music Group.', path: '/reviews' })
   return (
     <div className="pt-20">
       <JsonLd id="reviews-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Selected Studio Feedback', path: '/reviews' }])} />
-      <section className="pt-[clamp(4rem,8vw,6rem)] pb-12 px-[clamp(1.5rem,5vw,4rem)]"><div className="mx-auto max-w-[820px] text-center"><ScrollReveal><span className="font-body text-[0.75rem] uppercase tracking-[2px] text-[#E8A33D] font-medium">Studio feedback</span><h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.0] tracking-[-1.5px] text-[#F5F0E8] mt-3">Selected feedback.</h1><p className="font-body text-[1rem] text-[#A38F7B] leading-[1.7] mt-4">Read selected feedback published on Legacy’s website. For your own session, ask about the engineer, room, and work you need.</p></ScrollReveal></div></section>
-      <section className="pb-[clamp(6rem,12vw,10rem)] px-[clamp(1.5rem,5vw,4rem)]"><div className="mx-auto max-w-[900px] grid grid-cols-1 md:grid-cols-3 gap-5">{reviews.map((review, i) => <ScrollReveal key={review.author} delay={i * 60}><article className="h-full bg-[#111111] border border-[rgba(245,240,232,0.08)] rounded-2xl p-6"><div className="flex gap-0.5 mb-4">{[1, 2, 3, 4, 5].map((star) => <Star key={star} size={13} fill={star <= review.rating ? '#E8A33D' : 'transparent'} className="text-[#E8A33D]" aria-hidden="true" />)}</div><p className="font-body text-[0.95rem] text-[#F5F0E8] leading-[1.7]">&ldquo;{review.body}&rdquo;</p><p className="font-body text-[0.85rem] text-[#A38F7B] mt-5 font-medium">{review.author} <span className="font-normal">· published on Legacy&apos;s site</span></p></article></ScrollReveal>)}</div><ScrollReveal><div className="mt-10 text-center"><a href={CURRENT_LEGACY_SITE} className="inline-flex items-center gap-2 rounded-full border border-[rgba(245,240,232,0.25)] px-6 py-3 font-body text-[0.9rem] text-[#F5F0E8] hover:border-[#E8A33D] hover:text-[#E8A33D] transition-colors duration-300">Visit Legacy&apos;s current site <ArrowUpRight size={15} aria-hidden="true" /></a></div></ScrollReveal></section>
+      <PageOpener
+        eyebrow="Studio feedback"
+        title="Selected feedback."
+        voice="What people said after the session, in their words."
+        body="Read selected feedback published on Legacy’s website. For your own session, ask about the engineer, room, and work you need."
+        image={studioImages.portraitsWall}
+        shape="arch"
+        focus="object-[50%_40%]"
+        object={studioImages.cutPlaque}
+        objectClass="w-[36%] -right-[4%] -bottom-[5%]"
+        cta={null}
+        secondary={{ to: '/engineers', label: 'Meet the engineers' }}
+      >
+        <a href={CURRENT_LEGACY_SITE} className="link-live mt-6 inline-flex items-center gap-1.5 font-body text-[0.95rem] font-medium text-[rgba(245,240,232,0.8)]">
+          Visit Legacy&apos;s current site <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </PageOpener>
+
+      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
+        <div className="mx-auto max-w-[1400px]">
+          <ul className="border-t border-[rgba(245,240,232,0.14)]">
+            {reviews.map((review, i) => (
+              <li key={review.author} className="reveal grid grid-cols-1 gap-x-16 gap-y-5 border-b border-[rgba(245,240,232,0.14)] py-10 lg:grid-cols-[3fr_9fr]">
+                <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
+                  <span className="font-voice text-[1.1rem] text-[#F2B11F]">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="flex gap-0.5" aria-label={`${review.rating} out of 5 stars`} role="img">
+                    {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={13} fill={star <= review.rating ? '#F2B11F' : 'transparent'} className="text-[#F2B11F]" aria-hidden="true" />)}
+                  </div>
+                </div>
+                <blockquote>
+                  <p className="font-voice max-w-[30ch] text-[clamp(1.6rem,3vw,2.6rem)] leading-[1.15] text-[#F5F0E8]">&ldquo;{review.body}&rdquo;</p>
+                  <footer className="mt-5 font-body text-[0.9rem] text-[rgba(245,240,232,0.66)]"><span className="font-medium text-[#F5F0E8]">{review.author}</span> · published on Legacy&apos;s site</footer>
+                </blockquote>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CloseCall
+        eyebrow="Your turn"
+        title={
+          <>
+            The next one
+            <br />
+            could be yours.
+          </>
+        }
+        voice="Book the hours; the room and the engineer come with them."
+        image={studioImages.loungeViolet}
+        shape="pill"
+        object={studioImages.cutMic}
+        secondary={{ to: '/pricing', label: 'See every rate' }}
+      />
     </div>
   )
 }

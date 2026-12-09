@@ -36,13 +36,7 @@ These were placeholders and are now real. Documenting here so future sessions do
 
 ### Engineer Photos
 
-`src/lib/data.ts` `engineers[].image`. All four engineers reference placeholder paths (`/images/engineer-1.jpg` through `engineer-4.jpg`).
-
-**Real photos exist on legacymusicgroup.com** at `/team`, `/team/wayne`, `/team/terry` (and equivalent for Matthew + Ray). Need to:
-1. Download each engineer's headshot from the live site (or get higher-res from owner)
-2. Convert to `.webp` (per LiFi NYC client rules)
-3. Save into `/public/images/` with named slugs (e.g., `engineer-matthew.webp`)
-4. Update `image` paths in `data.ts`
+✅ **DONE 2026-12-08** — `engineers[].image` now points at the real team photographs from the studio's site (`/public/images/team-*.webp`). Higher-resolution portraits from the owner would still improve the engineer profile pages.
 
 ### Engineer Track Credits (deeper)
 
@@ -118,11 +112,11 @@ The existing legacymusicgroup.com site uses a custom Wix-style booking widget (5
 
 ### Studio Imagery
 
-`/public/images/` — 7 stock studio images. Replace with real photos of Legacy's two-room setup (A Room with C24, vocal booth, B Room) when renovation/photography happens.
+✅ **DONE 2026-12-08** — stock images removed; `/public/images/` holds stills from the studio's own tour videos (B Room, Control Room A, ISO booth, lounge, hallway, front door). A dedicated photo shoot would still raise resolution.
 
 ### Session Video Clips
 
-`/public/videos/` — 5 stock session clips. Replace with real "Live from Legacy" video sessions per the compete recommendation.
+✅ **REMOVED 2026-12-08** — the stock clips are gone and the site carries no video by owner direction.
 
 ### Buy Beats / Merch (services Legacy actually offers but we haven't built yet)
 
