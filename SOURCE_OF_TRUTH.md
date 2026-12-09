@@ -46,6 +46,11 @@ The earlier Astro/LFNYC rebuild and marketing package are rejected history. They
 
 ## Current verified publication
 
+- **December 9, 2026 (UTC):** production deploy `6b18f5a5f23f5ed8ecc4f78f` of `master` `ce36c82` (premium "lit rooms" overhaul) published to site `d04515bf-0eb2-45ae-b71b-2a08dc92391a`; artifact `d0e9b2c6…`; nine functions; production release mode (index, canonical `https://legacymusicgroup.com`). Receipt: `../evidence/production-release-2026-12-08-premium.json`.
+- Custom domain: `legacymusicgroup.com` and `www` are attached to the site (SSL not yet issued). DNS still lives at GoDaddy (`ns41/ns42.domaincontrol.com`) and points at WP Engine, which redirects to the Netlify host. The registrar transfer to Porkbun (order 12921008) is pending; Porkbun's staged zone already carries the Netlify A record, the `www` CNAME and the Google MX records. Cutover is either editing the GoDaddy apex A and `www` records to Netlify now, or letting the transfer complete. Checkout stays gated (`LEGACY_CHECKOUT_ENABLED=false`) until domain and mail are confirmed.
+
+Previous record (October 9, 2026):
+
 - Application source: `a678f61af6ea6d314f8309f16a6d00869cab6d44` (PR #18, merged).
 - Production deploy: `6ac8bba15461611aa56c8f05`, ready and published at 2026-10-09T10:02:11.241Z.
 - Immutable production: https://6ac8bba15461611aa56c8f05--legacy-music-group.netlify.app/.
