@@ -59,8 +59,12 @@ async function dashboard(request: Request) {
   const client = await databaseClient()
   try {
     const rows = await client.query<Record<string, unknown>>(
-      `SELECT reservation.id,reservation.status,reservation.source_status,reservation.starts_at,reservation.ends_at,reservation.customer_name,reservation.customer_email,reservation.customer_phone,reservation.customer_notes,service.id AS service_id,service.name AS service_name,staff.id AS staff_id,staff.display_name,session.payment_status
-       FROM booking_reservations reservation JOIN studio_services service ON service.id=reservation.service_id JOIN studio_staff staff ON staff.id=reservation.staff_id LEFT JOIN stripe_checkout_sessions session ON session.booking_id=reservation.id
+      `SELECT reservation.id,reservation.status,reservation.source_status,reservation.starts_at,reservation.ends_at,reservation.customer_name,reservation.customer_email,reservation.customer_phone,reservation.customer_notes,COALESCE(service.id,'') AS service_id,COALESCE(service.name,NULLIF(archive.raw->>'custom_service_name',''),'Studio hold') AS service_name,staff.id AS staff_id,staff.display_name,session.payment_status
+       FROM booking_reservations reservation
+       -- Imported Bookly holds (e.g. a custom-named live session) carry no catalog service; keep them visible.
+       LEFT JOIN studio_services service ON service.id=reservation.service_id
+       LEFT JOIN legacy_appointment_archive archive ON archive.source_bookly_id=reservation.source_bookly_appointment_id
+       JOIN studio_staff staff ON staff.id=reservation.staff_id LEFT JOIN stripe_checkout_sessions session ON session.booking_id=reservation.id
        WHERE ${scope === 'history' ? "reservation.starts_at <= NOW()" : "reservation.starts_at > NOW()"}
        ORDER BY reservation.starts_at ${scope === 'history' ? 'DESC' : 'ASC'} LIMIT $1`, [limit],
     )

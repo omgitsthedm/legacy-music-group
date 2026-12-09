@@ -182,6 +182,14 @@ test('native schema enforces booking, mail, and authorization invariants', async
     const signInBody = await signedIn.json() as { csrfToken: string }
     const cookie = signedIn.headers.get('set-cookie')?.split(';', 1)[0]
     assert.ok(cookie)
+    // An imported Bookly hold has no catalog service; the studio list must still show it, named as in Bookly.
+    await database.query(`INSERT INTO legacy_appointment_archive (source_bookly_id,raw) VALUES (9001,'{"id":"9001","custom_service_name":"FIXTURE LIVE ALBUM"}')`)
+    await database.query(`INSERT INTO booking_reservations (id,source_bookly_appointment_id,staff_id,service_id,customer_name,customer_email,starts_at,ends_at,status,source_status)
+      VALUES ('00000000-0000-4000-8000-000000000901',9001,'staff-fixture',NULL,'Legacy operational block','operations@legacy.invalid','2030-01-05T18:00:00Z','2030-01-05T23:00:00Z','imported','operational_block')`)
+    const upcoming = await (await admin(new Request('https://legacy.example.test/api/admin/dashboard?limit=100', { headers: { cookie } }), {} as never)).json() as { bookings: Array<{ id: string; service: { id: string; name: string } }> }
+    const importedHold = upcoming.bookings.find((booking) => booking.id === '00000000-0000-4000-8000-000000000901')
+    assert.deepEqual(importedHold?.service, { id: '', name: 'FIXTURE LIVE ALBUM' })
+    assert.ok(upcoming.bookings.some((booking) => booking.service.name === 'Fixture Session'))
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/blocks', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'content-type': 'application/json' }, body: JSON.stringify({ startsAt: '2030-01-03T10:00:00Z', endsAt: '2030-01-03T11:00:00Z', reason: 'Synthetic test block' }) }), {} as never)).status, 403)
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/logout', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'x-csrf-token': 'wrong-token' } }), {} as never)).status, 403)
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/logout', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'x-csrf-token': signInBody.csrfToken } }), {} as never)).status, 204)
