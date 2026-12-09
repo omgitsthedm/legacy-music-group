@@ -20,6 +20,7 @@ const fixedRoutes = [
   ['reviews', 'Client Reviews', 'Read selected client feedback published on Legacy Music Group’s website.'],
   ['events', 'Studio Updates', 'Check Legacy’s current social posts for studio news and confirmed event details.'],
   ['contact', 'Contact the Studio', 'Call or email Legacy Music Group at 2815 Main St, Suite A, Dallas, TX 75226.'],
+  ['book', 'Book a Session', 'Choose a Legacy Music Group studio session and check live availability in Dallas.'],
   ['faq', 'Recording Studio FAQ', 'Straight answers about sessions, rates, location, gear and booking at Legacy Music Group.'],
   ['policies', 'Studio Policies', 'Read the current studio policy information published by Legacy Music Group.'],
   ['privacy', 'Privacy', 'Read the Legacy Music Group website privacy notice.'],
@@ -47,7 +48,7 @@ const openerImage = {
   contact: 'front-door.webp',
   policies: 'control-room-a.webp',
 }
-const chunkName = { studio: 'Studio', services: 'Services', engineers: 'Engineers', gear: 'Gear', pricing: 'Pricing', blog: 'Blog', reviews: 'Reviews', events: 'Events', contact: 'Contact', faq: 'FAQ', policies: 'Policies', privacy: 'Privacy', terms: 'Terms' }
+const chunkName = { studio: 'Studio', services: 'Services', engineers: 'Engineers', gear: 'Gear', pricing: 'Pricing', blog: 'Blog', reviews: 'Reviews', events: 'Events', contact: 'Contact', book: 'Booking', faq: 'FAQ', policies: 'Policies', privacy: 'Privacy', terms: 'Terms' }
 function routeHints(route) {
   const hints = []
   const chunk = chunkName[route] && chunkFor(chunkName[route])
@@ -132,5 +133,18 @@ await writeFile(
   await setMeta(source, '404', 'Page Not Found', 'The requested page could not be found.', true),
 )
 
+// Canonical URLs, structured data and in-app links all use the no-slash form
+// (`/studio`). Netlify otherwise answers that form with a 301 to `/studio/`, so a
+// page's canonical would point at a redirect. Serve each document at its
+// canonical address directly; the forced rules sit above the 404 catch-all.
+const catchAll = '/*    /404.html   404'
+const redirectsPath = path.join(dist, '_redirects')
+const redirects = await readFile(redirectsPath, 'utf8')
+if (!redirects.includes(catchAll)) throw new Error('dist/_redirects is missing the 404 catch-all rule.')
+const canonicalRules = routes.map(([route]) => `/${route}    /${route}/index.html    200!`).join('\n')
+await writeFile(
+  redirectsPath,
+  redirects.replace(catchAll, `# Prerendered documents at their canonical, no-slash addresses (generated).\n${canonicalRules}\n\n${catchAll}`),
+)
 
 console.log(`Generated metadata-first HTML for ${routes.length} routes plus 404.`)

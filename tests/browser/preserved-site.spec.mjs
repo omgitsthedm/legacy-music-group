@@ -26,7 +26,7 @@ for(const width of [390,1440]) test(`original routes render at ${width}px`,async
    if(route==='/')await page.screenshot({path:path.join(shots,`home-${device}-viewport.png`)});
   }
  }
- expect(routes).toHaveLength(35);expect(errors).toEqual([]);
+ expect(routes).toHaveLength(36);expect(errors).toEqual([]);
 });
 for(const width of [320,768,1024])test(`original homepage reflows at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});await page.goto('/');
@@ -139,7 +139,11 @@ test('deep links, historical aliases, held commerce, and crawl headers survive',
  const old=await request.get('/engineers/1',{maxRedirects:0});expect(old.status()).toBe(301);expect(old.headers().location).toContain('/engineers/matthew');
  const formerService=await request.get('/services/recording/',{maxRedirects:0});expect(formerService.status()).toBe(301);expect(formerService.headers().location).toBe('/services');
  const formerBooking=await request.get('/service-plus/',{maxRedirects:0});expect(formerBooking.status()).toBe(301);expect(formerBooking.headers().location).toBe('/book');
- for(const path of ['/shop/','/buy-beats/','/cart/','/checkout/','/product/legacy-logo-t-shirt/']){
+ const booking=await request.get('/book');expect(booking.status()).toBe(200);expect(await booking.text()).toContain('<title>Book a Session | Legacy Music Group</title>');
+ for(const [path,target] of [['/recording-studio/','/'],['/courses/drums-course/','/']]){
+  const formerPage=await request.get(path,{maxRedirects:0});expect(formerPage.status(),path).toBe(301);expect(formerPage.headers().location,path).toBe(target);
+ }
+ for(const path of ['/shop/','/buy-beats/','/cart/','/checkout/','/product/legacy-logo-t-shirt/','/product-category/apparel/','/product-tag/hats/']){
   const heldCommerce=await request.get(path,{maxRedirects:0});expect(heldCommerce.status(),path).toBe(301);expect(heldCommerce.headers().location,path).toBe('/contact');
  }
  const deep=await request.get('/blog/inside-legacy-studio/');expect(deep.status()).toBe(200);expect(await deep.text()).toMatch(/src="\/assets\/index-/);

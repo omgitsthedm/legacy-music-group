@@ -40,6 +40,10 @@
 /shortcodes/                   /                                                       301
 /typography/                   /                                                       301
 /courses-page/                 /                                                       301
+/courses/*                     /                                                       301
+/recording-studio/             /                                                       301
+/product-category/*            /contact                                                 301
+/product-tag/*                 /contact                                                 301
 
 # Unknown paths return a real 404 while React renders the branded not-found view.
 /*    /404.html   404

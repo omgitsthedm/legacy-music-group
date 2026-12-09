@@ -37,6 +37,8 @@ if (!indexable) {
   const urls = walk(dist)
     .map((p) => `/${relative(dist, p).replace(/index\.html$/, '').split(sep).join('/')}`)
     .filter((route) => route !== '/404/')
+    // Match each page's canonical URL, which has no trailing slash.
+    .map((route) => (route === '/' ? route : route.replace(/\/$/, '')))
     .sort((a, b) => a.localeCompare(b))
   const body = urls.map((route) => `  <url><loc>${site}${route}</loc></url>`).join('\n')
   writeFileSync(
