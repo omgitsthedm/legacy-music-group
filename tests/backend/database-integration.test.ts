@@ -8,6 +8,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import test from 'node:test'
 import { NetlifyDB } from '@netlify/database-dev'
 import { Pool } from 'pg'
+import { postgresBinaries } from '../support/postgres-binaries.ts'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const migrations = join(root, 'netlify/database/migrations')
@@ -28,11 +29,12 @@ function run(command: string, args: string[]) {
 }
 
 async function openNativePostgres(): Promise<LocalDatabase> {
+  const binaries = postgresBinaries()
   const directory = await mkdtemp(join(tmpdir(), 'legacy-native-postgres-'))
   const data = join(directory, 'data')
   const port = 54_320 + Math.floor(Math.random() * 500)
-  await run('/opt/homebrew/bin/initdb', ['-D', data, '-A', 'trust', '-U', 'legacy_test', '--no-locale'])
-  const server = spawn('/opt/homebrew/bin/postgres', ['-D', data, '-h', '127.0.0.1', '-p', String(port)], { stdio: 'ignore' })
+  await run(binaries.initdb, ['-D', data, '-A', 'trust', '-U', 'legacy_test', '--no-locale'])
+  const server = spawn(binaries.postgres, ['-D', data, '-h', '127.0.0.1', '-k', directory, '-p', String(port)], { stdio: 'ignore' })
   const pool = new Pool({ connectionString: `postgres://legacy_test@127.0.0.1:${port}/postgres` })
   try {
     for (let attempt = 0; attempt < 50; attempt += 1) {
@@ -199,6 +201,11 @@ test('native schema enforces booking, mail, and authorization invariants', async
     assert.equal((await blockAt(netlifyHost, 'https://attacker.example.test')).status, 403)
     assert.equal((await blockAt(netlifyHost, 'null')).status, 403)
     assert.equal((await database.query<{ count: number }>("SELECT count(*)::int AS count FROM operator_blocks WHERE reason='Synthetic test block'")).rows[0].count, 1)
+    const cancelled = await admin(new Request(`${netlifyHost}/api/admin/bookings/00000000-0000-4000-8000-000000000001/cancel`, { method: 'POST', headers: { cookie, origin: netlifyHost, 'x-csrf-token': signInBody.csrfToken } }), {} as never)
+    assert.equal(cancelled.status, 200)
+    assert.deepEqual(await cancelled.json(), { id: '00000000-0000-4000-8000-000000000001', status: 'cancelled', refundIssued: false, paymentActionRequired: true })
+    assert.equal((await database.query<{ status: string }>("SELECT status FROM booking_reservations WHERE id='00000000-0000-4000-8000-000000000001'")).rows[0].status, 'cancelled')
+    assert.equal((await database.query<{ count: number }>("SELECT count(*)::int AS count FROM admin_audit_log WHERE action='cancel_without_refund' AND session_id IS NOT NULL")).rows[0].count, 1)
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/logout', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'x-csrf-token': 'wrong-token' } }), {} as never)).status, 403)
     // Signing out after an audited action must work, end the session and keep the audit trail.
     assert.equal((await admin(new Request('https://legacy.example.test/api/admin/logout', { method: 'POST', headers: { cookie, origin: 'https://legacy.example.test', 'x-csrf-token': signInBody.csrfToken } }), {} as never)).status, 204)

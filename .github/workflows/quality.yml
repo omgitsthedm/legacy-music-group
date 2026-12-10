@@ -26,6 +26,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=moderate
+      - name: Install PostgreSQL for disposable integration fixtures
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql postgresql-contrib libpq-dev
+          echo "PG_BINDIR=$(pg_config --bindir)" >> "$GITHUB_ENV"
       - run: npm run verify
       - name: Browser checks using installed Google Chrome
         run: npm run test:browser
