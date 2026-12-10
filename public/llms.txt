@@ -13,7 +13,7 @@ Confirm scope, room, engineer, fees, payment terms, revisions, and delivery with
 
 ## Team
 
-Booking contact: Mike Ziemer. Ray Dallas: head engineer. Wayne: studio engineer and producer. Terry: maintenance engineer.
+Booking contact: mz@legacymusicgroup.com. Ray Dallas: head engineer. Wayne: studio engineer and producer. Terry: maintenance engineer.
 
 ## Useful pages
 
@@ -29,7 +29,7 @@ Booking contact: Mike Ziemer. Ray Dallas: head engineer. Wayne: studio engineer 
 
 ## Booking and terms
 
-Email Mike at mz@legacymusicgroup.com to arrange sessions.
+Email the studio at mz@legacymusicgroup.com to arrange sessions.
 
 - Booking: __SITE_ORIGIN__/book
 - Terms: __SITE_ORIGIN__/terms

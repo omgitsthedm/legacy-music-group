@@ -101,7 +101,7 @@
     "src/components/StudioPhoto.tsx": "f37b2e2846d99c98970f5ac97401ab7ea7d21b0e4419ccc18377a76162ba9ef5",
     "src/components/Wordmark.tsx": "37849d86f9764bb66d4074edd580da94d705abf2e51d7fdfa3a42dbdd069163a",
     "src/index.css": "ff3c0f8306c8a9338986332a3e27d7b895720be321f9a22afe12be843fec0a1d",
-    "src/lib/data.ts": "0440cf7ca1d352576933ec6c6f31db8c079bb7f65281423dda2960a8f0cd2ac7",
+    "src/lib/data.ts": "4b83f47516ce5c726a2eb6d27908012c7cadc080e29bd07dcdc1dc9d3abd6316",
     "src/lib/page-theme.ts": "86711047ae2e3576c09850e1db0587268d5da941f2e3ee654f888ef37f354546",
     "src/lib/schemas.ts": "c4210d36c5a945786260a3b3566070393c26b8045750af4026b1c2669a32761e",
     "src/lib/seo.ts": "768cba5df4c3b4316cb3116dc496ff27ddae1c53b4f9272b30cd00378dd28210",
@@ -109,9 +109,9 @@
     "src/lib/studio-motion.ts": "8256a052b41cef1efd3daf8b0b64e6aa1529076bb19aed8cc1863b7bf19431fe",
     "src/pages/Blog.tsx": "ee6bc5b721fbaf2f0e58af4dcfb4b9ce964186e74ee5474fd79de897da077843",
     "src/pages/BlogPost.tsx": "2f6a411f68be92ff993a0147973bb18d3338f8350225f17aa780e62b4c4824f3",
-    "src/pages/Booking.tsx": "2113e7c0095a6e517c407e419a25247a71a2a888c60124afbb9fe9c9abe71317",
+    "src/pages/Booking.tsx": "1194d20e010116877e5d06617fd14c4d7a1ac89ed205a484b3b80bdcf71c88b3",
     "src/pages/BookingConfirmation.tsx": "c6794e3a2ec82b56d0976e2fc41730702abc6d3914180e628ec40aee033401d4",
-    "src/pages/Contact.tsx": "e3f3c07a0f220fa18b35ac71a7c3d4f47279e4b3efdab77628bce31a0ff1fd36",
+    "src/pages/Contact.tsx": "40f44f2507d6b200ae381e0b484b65f04f6dd6cd8b4b579b6a5295f43339452f",
     "src/pages/EngineerProfile.tsx": "f33bef1f46330320867e03573b081b7bbd9d99ce0fe5cd647b4dca2410ad4e13",
     "src/pages/Engineers.tsx": "5e93f13275cecd5e7c0f0a448ee766ad179fcd0070d3b5bfb5a21ebdb5f04746",
     "src/pages/Events.tsx": "08049a311fd0dba759dca9fdbc381876335aca6817d16dad644f39e2c71e6c9f",
@@ -136,7 +136,9 @@
     "src/lib/analog-deck.ts": "8c33c43f4a9795a745b09099089405ccd4b0c309979a11543df85361bcbab6bc",
     "src/styles/studio-signal.css": "6f582a0c5e2e317944b0cec83c285bba2b88dd86d7c21749dda5a00fdf58418d",
     "src/main.tsx": "58c348ee0d969142baf3c43e17d32f99cd5007b7e2fd4c3b4f34babf88300413",
-    "src/styles/studio-brand.css": "9b6fbf970732c3275c42978e3125ffee1bfb46bb4adbeb5b5493943c3914c434"
+    "src/styles/studio-brand.css": "9b6fbf970732c3275c42978e3125ffee1bfb46bb4adbeb5b5493943c3914c434",
+    "scripts/prerender-meta.mjs": "a01ba394e793f82ceed439711202e18e38bd95f849f957f3633a065d923b3646",
+    "public/llms.txt": "62ed1582ff1d09f9a931f152181ae4b17e173540bee9c10dbc4d40ee75095f1f"
   },
   "nativeRebuildApproval": {
     "date": "2026-12-08",
@@ -515,6 +517,15 @@
       "src/components/AnalogDeck.tsx": "2aeb33c519511d73be5b1bf7d70dea467936b5bd8c96210aef830ba07b98eef0",
       "src/lib/analog-deck.ts": "19670e8a350b6fd301ab940ab83cd0012ad1dc2b624dfc4cd392b348c4e5e38d"
     },
-    "previousCssSha256": "772c10f3ed967573fce0ac9e5e6efdda2b343a59ac0a9873d8d066b2bfc97860"
+    "previousCssSha256": "772c10f3ed967573fce0ac9e5e6efdda2b343a59ac0a9873d8d066b2bfc97860",
+    "studioEmailWording": {
+      "date": "2026-12-10",
+      "scope": "Owner correction: public references say the studio, with the existing booking email connected.",
+      "previousHashes": {
+        "src/pages/Contact.tsx": "e3f3c07a0f220fa18b35ac71a7c3d4f47279e4b3efdab77628bce31a0ff1fd36",
+        "src/pages/Booking.tsx": "2113e7c0095a6e517c407e419a25247a71a2a888c60124afbb9fe9c9abe71317",
+        "src/lib/data.ts": "0440cf7ca1d352576933ec6c6f31db8c079bb7f65281423dda2960a8f0cd2ac7"
+      }
+    }
   }
 }

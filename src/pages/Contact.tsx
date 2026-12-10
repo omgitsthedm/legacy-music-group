@@ -53,7 +53,7 @@ export default function Contact() {
               <a href={`mailto:${contact.email}`} className={`${valueClass} inline-flex items-center text-[1.05rem] sm:text-[1.15rem] transition-colors duration-300 hover:text-[#c99b58]`}>
                 {contact.email}
               </a>
-              <p className={noteClass}>Mike Ziemer · Studio bookings</p>
+              <p className={noteClass}>Studio bookings</p>
             </dd>
           </div>
         </dl>

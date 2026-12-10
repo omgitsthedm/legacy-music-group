@@ -14,6 +14,8 @@ for(const width of [390,1440]) test(`original routes render at ${width}px`,async
   const response=await page.goto(route,{waitUntil:'load'});expect(response.status(),route).toBe(200);
   await expect(page.locator('h1'),route).toHaveCount(1);
   await expect(page.locator('h1'),route).not.toBeEmpty();
+  await expect(page.locator('body'),route).not.toContainText(/\bMike\b|\bZiemer\b/);
+  expect(await page.locator('meta[name="description"]').getAttribute('content'),route).not.toMatch(/\bMike\b|\bZiemer\b/);
   await page.evaluate(()=>document.fonts.ready);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route).toBe(true);
   if(sampled.includes(route)){
