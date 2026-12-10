@@ -1,4 +1,4 @@
-import { Instagram, Mail, Phone } from 'lucide-react'
+import { Instagram, Mail } from 'lucide-react'
 import PageOpener from '../components/PageOpener'
 import CloseCall from '../components/CloseCall'
 import JsonLd from '../components/JsonLd'
@@ -33,11 +33,6 @@ export default function Events() {
           <li>
             <a href={contact.social.instagram} target="_blank" rel="noopener noreferrer" className={rowClass}>
               Follow Instagram <span className={iconClass}><Instagram size={18} aria-hidden="true" /></span>
-            </a>
-          </li>
-          <li>
-            <a href={`tel:${contact.phoneE164}`} className={rowClass}>
-              Call the studio <span className={iconClass}><Phone size={18} aria-hidden="true" /></span>
             </a>
           </li>
           <li>

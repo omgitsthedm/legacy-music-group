@@ -48,40 +48,22 @@ test('mobile home link closes the open menu without changing its design',async({
  await expect(page.getByRole('heading',{name:'Record Your Legacy',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'Toggle menu'})).toHaveAttribute('aria-expanded','false');
 });
-test('native booking and contact stay on Legacy',async({page})=>{
- await page.goto('/contact');
- await expect(page.getByRole('link',{name:'Book a session',exact:true}).first()).toHaveAttribute('href','/book');
- expect(await page.locator('a[href="mailto:info@legacymusicgroup.com"]').count()).toBeGreaterThan(0);
- await expect(page.locator('form')).toHaveCount(1);
+// Public booking is email-only by owner request; backend reservation tests remain intact.
+for(const width of [320,390,768,1440])test(`email session request reflows at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const writes=[];page.on('request',r=>{if(r.method()!=='GET'&&r.method()!=='HEAD')writes.push(r.url());});
+ await page.goto('/book');await expect(page.getByRole('heading',{name:'Book time at Legacy.'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Email Mike',exact:true}).first()).toHaveAttribute('href','mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request');
+ await expect(page.locator('form,select,a[href^="tel:"]')).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(writes).toEqual([]);
 });
-async function useBookingFixtures(page,{catalogStatus=200,status='pending',checkoutHandler}={}){
- await page.route('**/api/booking/catalog',route=>route.fulfill({status:catalogStatus,contentType:'application/json',body:catalogStatus===200?JSON.stringify({timezone:'America/Chicago',services:[{id:'service-recording',name:'Recording',durationOptions:[{durationMinutes:120,priceCents:15000,currency:'USD',label:'Two hours',staffIds:['staff-matthew']}]}],staff:[{id:'staff-matthew',displayName:'Matthew',serviceIds:['service-recording']}]}):JSON.stringify({error:{code:'booking_configuration_unavailable',message:'Booking is being configured. Please contact the studio.'}})}));
- await page.route('**/api/booking/availability?**',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({timezone:'America/Chicago',date:'2027-01-15',serviceId:'service-recording',durationMinutes:120,slots:[{startIso:'2027-01-15T20:00:00.000Z',staffId:'staff-matthew'}]})}));
- await page.route('**/api/booking/checkout',route=>checkoutHandler?checkoutHandler(route):route.fulfill({contentType:'application/json',body:JSON.stringify({checkoutUrl:'/booking/confirmation?session_id=cs_fixture',sessionId:'cs_fixture',bookingId:'booking_fixture'})}));
- await page.route('**/api/booking/status?**',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({status,booking:{serviceName:'Recording',staffName:'Matthew',startIso:'2027-01-15T20:00:00.000Z',durationMinutes:120}})}));
-}
-for(const width of [390,768,1440])test(`native booking fixture reflows at ${width}px`,async({page})=>{
- await useBookingFixtures(page);await page.setViewportSize({width,height:900});await page.goto('/book');
- await expect(page.getByRole('heading',{name:'Book time at Legacy.'})).toBeVisible();await expect(page.getByLabel('Service')).toBeVisible();
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-});
-test('native booking fixture reaches truthful pending payment state without a live checkout',async({page})=>{
- await useBookingFixtures(page);await page.goto('/book');
- await page.getByLabel('Service').selectOption('service-recording');await page.getByLabel('Length').selectOption('120');
- await page.getByLabel('Date').fill('2027-01-15');await page.getByRole('button',{name:'Check availability'}).click();
- await page.getByRole('button',{name:/Jan 15/}).click();await page.getByLabel('Name').fill('Fixture Customer');await page.getByLabel('Email').fill('fixture@example.test');await page.getByLabel('Phone').fill('2145550100');
- await page.getByRole('button',{name:'Continue to secure payment'}).click();await expect(page.getByRole('heading',{name:'Your payment is still pending.'})).toBeVisible();
-});
-test('native booking faithfully shows a public catalog error',async({page})=>{
- await useBookingFixtures(page,{catalogStatus:503});await page.goto('/book');
- await expect(page.getByRole('alert')).toContainText('Booking is being configured. Please contact the studio.');await expect(page.locator('select')).toHaveCount(0);
-});
-test('same-duration catalog options retain every engineer and show the selected engineer price',async({page})=>{
- await page.route('**/api/booking/catalog',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({timezone:'America/Chicago',services:[{id:'recording',name:'Recording',durationOptions:[{durationMinutes:60,priceCents:7500,currency:'USD',staffIds:['staff-a']},{durationMinutes:60,priceCents:10000,currency:'USD',staffIds:['staff-b']}]}],staff:[{id:'staff-a',displayName:'Avery',serviceIds:['recording']},{id:'staff-b',displayName:'Blake',serviceIds:['recording']}]})}));
- await page.route('**/api/booking/availability?**',route=>{const staffId=new URL(route.request().url()).searchParams.get('staffId');return route.fulfill({contentType:'application/json',body:JSON.stringify({slots:[{startIso:'2027-01-15T20:00:00.000Z',staffId}]})})});
- await page.goto('/book');await page.getByLabel('Service').selectOption('recording');await page.getByLabel('Length').selectOption('60');
- await expect(page.getByLabel('Length')).toContainText('$75.00–$100.00');await expect(page.getByLabel('Length').locator('option')).toHaveCount(2);await expect(page.getByLabel('Engineer').locator('option')).toHaveCount(3);
- await page.getByLabel('Engineer').selectOption('staff-b');await page.getByLabel('Date').fill('2027-01-15');await page.getByRole('button',{name:'Check availability'}).click();await expect(page.getByRole('button',{name:/Blake.*\$100\.00/})).toBeVisible();await page.getByRole('button',{name:/Blake.*\$100\.00/}).click();await expect(page.getByText(/Dallas local time.*\$100\.00/)).toBeVisible();
+test('all sampled visitor pages direct inquiries to Mike instead of phone or checkout',async({page})=>{
+ for(const route of ['/','/contact','/services','/pricing','/events','/book']){
+  await page.goto(route);await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  expect(await page.locator('a[href^="mailto:mz@legacymusicgroup.com"]').count(),route).toBeGreaterThan(0);
+  await expect(page.locator('a[href^="mailto:info@legacymusicgroup.com"]')).toHaveCount(0);
+ }
+ await page.goto('/contact');await expect(page.locator('form')).toHaveCount(0);
 });
 async function useStudioAdminFixtures(page){
  const calls={cancelCsrf:null,block:null};
@@ -102,15 +84,6 @@ test('private studio fixture keeps operator records gated and has a clear logout
  await expect(page.getByRole('heading',{name:'Studio operations'})).toBeVisible();await expect(page.getByText('Fixture Customer')).toBeVisible();await page.getByRole('button',{name:'Cancel booking'}).click();await expect(page.getByRole('dialog')).toContainText('does not issue a refund');await page.getByRole('button',{name:'Confirm cancellation'}).click();await expect(page.getByText('Booking cancelled. No refund was issued; complete any needed refund manually in Stripe.')).toBeVisible();expect(calls.cancelCsrf).toBe('fixture-csrf-token');
  await page.getByLabel('Start').fill('2027-01-15T10:00');await page.getByLabel('End').fill('2027-01-15T12:00');await page.getByLabel('Reason').fill('Fixture maintenance');await page.getByRole('button',{name:'Add time block'}).click();await expect(page.getByText('Time block added. It is now excluded from new availability.')).toBeVisible();expect(calls.block).toMatchObject({startsAt:expect.stringMatching(/Z$/),endsAt:expect.stringMatching(/Z$/),reason:'Fixture maintenance'});
  await page.getByRole('button',{name:'Log out'}).click();await expect(page.getByRole('heading',{name:'Private studio access'})).toBeVisible();
-});
-test('checkout and contact retries retain their in-memory idempotency key',async({page})=>{
- const checkoutKeys=[];await useBookingFixtures(page,{checkoutHandler:route=>{checkoutKeys.push(route.request().headers()['idempotency-key']);return route.abort('timedout')}});await page.goto('/book');
- await page.getByLabel('Service').selectOption('service-recording');await page.getByLabel('Length').selectOption('120');await page.getByLabel('Date').fill('2027-01-15');await page.getByRole('button',{name:'Check availability'}).click();await page.getByRole('button',{name:/Jan 15/}).click();await page.getByLabel('Name').fill('Fixture Customer');await page.getByLabel('Email').fill('fixture@example.test');await page.getByLabel('Phone').fill('2145550100');await page.getByRole('button',{name:'Continue to secure payment'}).click();await expect(page.getByRole('alert')).toBeVisible();await page.getByRole('button',{name:'Continue to secure payment'}).click();await expect.poll(()=>checkoutKeys.length).toBe(2);expect(checkoutKeys[0]).toBe(checkoutKeys[1]);await page.getByLabel('Name').fill('Changed Customer');await page.getByRole('button',{name:'Continue to secure payment'}).click();await expect.poll(()=>checkoutKeys.length).toBe(3);expect(checkoutKeys[2]).not.toBe(checkoutKeys[1]);
- const contactKeys=[];await page.route('**/api/contact',route=>{contactKeys.push(route.request().headers()['idempotency-key']);return route.abort('timedout')});await page.goto('/contact');await page.getByLabel('Name').fill('Fixture Contact');await page.getByLabel('Email').fill('contact@example.test');await page.getByLabel(/Phone/).fill('2145550100');await page.getByLabel('What are you working on?').fill('First message');await page.getByRole('button',{name:'Send message'}).click();await expect(page.getByRole('alert')).toBeVisible();await page.getByRole('button',{name:'Send message'}).click();await expect.poll(()=>contactKeys.length).toBe(2);expect(contactKeys[0]).toBe(contactKeys[1]);await page.getByLabel('What are you working on?').fill('Changed message');await page.getByRole('button',{name:'Send message'}).click();await expect.poll(()=>contactKeys.length).toBe(3);expect(contactKeys[2]).not.toBe(contactKeys[1]);
-});
-test('native contact truthfully distinguishes pending notification and leaves phone optional',async({page})=>{
- await page.route('**/api/contact',route=>route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({accepted:true,notificationState:'pending'})}));await page.goto('/contact');
- await page.getByLabel('Name').fill('Fixture Contact');await page.getByLabel('Email').fill('contact@example.test');await page.getByLabel('What are you working on?').fill('Need a quick answer');await page.getByRole('button',{name:'Send message'}).click();await expect(page.getByRole('status')).toContainText('Your request was saved. Email notification is pending; call the studio if you need a quick answer.');
 });
 test('FAQ and keyboard skip link work',async({page})=>{
  await page.goto('/faq');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to main content'})).toBeFocused();

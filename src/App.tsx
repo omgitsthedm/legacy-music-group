@@ -8,6 +8,7 @@ import { scrollToTop } from './lib/scroll'
 import { applyMotionAttribute } from './lib/motion'
 import Dock from './components/Dock'
 import Home from './pages/Home'
+import { BOOKING_HANDOFF_URL } from './lib/handoff'
 import { BookingContext, type SessionType } from './lib/booking-context'
 
 const Engineers = lazy(() => import('./pages/Engineers'))
@@ -40,7 +41,7 @@ function App() {
   const location = useLocation()
   useEffect(() => { scrollToTop() }, [location.pathname])
   useEffect(() => { applyMotionAttribute() }, [])
-  const openBooking = () => window.location.assign('/book')
+  const openBooking = () => window.location.assign(BOOKING_HANDOFF_URL)
   const openSessionBooking = (_sessionType: SessionType) => { void _sessionType; openBooking() }
 
   return (

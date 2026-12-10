@@ -68,7 +68,7 @@ export default function Pricing() {
         focus="object-[50%_60%]"
         object={studioImages.cutOutboard}
         objectClass="w-[54%] -left-[12%] -bottom-[8%]"
-        secondary={{ to: '/book', label: 'Check open times' }}
+        secondary={{ to: '/book', label: 'Email to book' }}
       />
 
       {/* The four published options, set as one rate sheet */}

@@ -1,6 +1,6 @@
 {
   "source": "Approved Legacy design as of the December 8, 2026 real-studio refresh: the preceding site's character (dark palette, DM Serif Display + Inter, gold pills, hero entrance, pinned room gallery) with every AI-generated image and video replaced by stills and photographs from the studio's own site. Prior approvals and hashes retained below.",
-  "cssSha256": "cb9e52dc54a3cee99400f180efb2f2dced634886b02bf160d99bca4000f49f3d",
+  "cssSha256": "72f5032f589a0ca57152c96ec3c41125eb9fcfaee7dfedd86038370f3765e791",
   "files": {
     "index.html": "191f154c4d54165b7925a6156695a9d8e7e116ca762d72e71aff67d9761620b0",
     "public/favicon.ico": "966bd22baa8d337674a8562f9addf9db01051ecaeffffee63f133b6eb6f50035",
@@ -46,39 +46,39 @@
     "public/images/vocal-mic.webp": "2b8bc97c7f78267b705b3f897d2553b2da638fcba3942d0f460490fb7943a914",
     "public/site.webmanifest": "c6a531803374243297617da464e3cdc4b47fd894998d08dea353d518fca95eb3",
     "src/App.css": "a0715e0a09edbd0fbde65816a75e0fa0fc8b314c5260c0768c19bf3aac22621a",
-    "src/App.tsx": "953b7801a46c1c6b4aefe5f0527829a4d87cf2a758e1dce97e3f591171af43d9",
+    "src/App.tsx": "921959c99db6e98f02af793576396ea1392eccb70e5de9471eca260f31173337",
     "src/components/BookingFlow.tsx": "24137f17dff8c5e642d8da61a230f645b41fc84388f27898cd5a6473c60708bf",
     "src/components/ContactForm.tsx": "d41c2cbbef61a7df825c04730305363015b94c50021fbe151d5fd15d4ae65c5b",
-    "src/components/Dock.tsx": "889c584f76ea21f53bc168ab02baad3f790d5c36f90f9c31a335a73d8243be67",
+    "src/components/Dock.tsx": "cae9fdec38d157670ef5690147e750e4eac39f30755fcbcf0378b53b59706dc6",
     "src/components/FaqList.tsx": "4a1a60750377c44e3096a0a7d71bbf7d6507eb3786f91b07a74fb27b64db5fe0",
-    "src/components/Footer.tsx": "3b0651f3ca56ffc281b72c9bc608a32573bc9bf4293ae5ff601d66fd218bd234",
+    "src/components/Footer.tsx": "81a25a26b52f1c0d99b588cc6204b8e9433eb013593bbc721e9a4358d6b769f6",
     "src/components/Frame.tsx": "fc31c7e6a8b7f57b678595193cc4b515b8d188fc34a657de49a77cdcda977483",
-    "src/components/Navbar.tsx": "a88e2e214884c31e45081b131c0c4ce6e35f56bd1d73ba19fbd9250a9d23c2f3",
+    "src/components/Navbar.tsx": "005f98100657d98a4e9e691acc2530b54c2a67f72c861b0edc6e6725ecdaf213",
     "src/components/PageOpener.tsx": "0a5b60484fa938e999aa3e81137ecd0a105cf645400c09d4fe5107313d073073",
     "src/components/Quickbook.tsx": "f483214203cc1c0f88bc839d61a919bee6f8b4e61e29569f4c5dd9e3fd911f34",
     "src/components/ScrollReveal.tsx": "2982ae38c14a55b2135159f5503435130df392e63dd142e8f1afb550e9ae020c",
     "src/components/SmoothScroll.tsx": "a651e72e5ca55717dc0def402403ad2eb46d15f72d9b794cc547a73451f7d083",
     "src/components/StudioAdminPanel.tsx": "c9bf7f3c80a5fb98916c8e6430e85a533f49773c97e4b72066e9a4bf717310de",
     "src/index.css": "c9c47d1b689d937b2a1fe8a0f482d08b81d8d4b8774600457d3dd47c6a7c2633",
-    "src/lib/data.ts": "52b33a7237603efbe43d31df4ddde9501abe9f0f65385c2c3a3997d468fe9c2c",
+    "src/lib/data.ts": "02dabf56332c34c0b9a6905746be336d0ec9eecb2b262040d4b5285f4461cc36",
     "src/lib/page-theme.ts": "7d4b6f29c1aa8cafd7d03d186165ad28e469c87fe6a5c29ce3b730ceb8c4ac0c",
-    "src/lib/schemas.ts": "74e0a72ef6ca0f6b45ca0423b91bcd3f66f054fc97427a404f83391eebabcfb1",
+    "src/lib/schemas.ts": "7bfcd3a64e09c51901f85a78efbc2bf801f12b6bff55ad7950019afcddef4557",
     "src/lib/seo.ts": "768cba5df4c3b4316cb3116dc496ff27ddae1c53b4f9272b30cd00378dd28210",
     "src/lib/studio-images.ts": "4e4591a9cb4dbbd45927167f08407442bc3609c179e3c319364be1276fb567cf",
     "src/pages/Blog.tsx": "8f90618784b6cea931f13717b27654ee985c9c89b514b5b516b929c883eda7d9",
     "src/pages/BlogPost.tsx": "817cec24296984c245e45b9b548a0e101207e920904291965518542e4e71397e",
-    "src/pages/Booking.tsx": "5a755a9b22ef67331fde17aec1d03ca43baab5b76bd96054a48cc90148bad337",
+    "src/pages/Booking.tsx": "12c145e244590859c8d2c9bbc91a263354b743c56771b9750324a3ccde058c73",
     "src/pages/BookingConfirmation.tsx": "d848907bfcf65ebce7b5f4977080f4b9ae7d7cfc048044dda4c487c4ed36b07c",
-    "src/pages/Contact.tsx": "ecd262f87cd8fd9971a163e154c4b4d52255f65fd9e2b55b38c8745b010c93ef",
+    "src/pages/Contact.tsx": "c57087e5884b7e2a3442566e2bbb0883794dd1fb423af225d335b249e0cc215a",
     "src/pages/EngineerProfile.tsx": "0cec5f870621df7cd1ab9abd93803972940c56c734dad681668c997df60b9143",
     "src/pages/Engineers.tsx": "07d72bc4fc5857f25fce3459e4ba0c723df62dcbe24898ef70c47d22fe432dcd",
-    "src/pages/Events.tsx": "404845e70ddb8782b56a29a092e49a5decac1b6631cc8c7a4bf780cc08eb512e",
-    "src/pages/FAQ.tsx": "36a3e7f73ab2ff67afc70048668444af1e837dffd1886627b05ef2295a7acb18",
+    "src/pages/Events.tsx": "0ff06d6bd7ec0b517c3642dbe51b86b294efe3a1daf18df3b089188a2c1689ee",
+    "src/pages/FAQ.tsx": "34ec374c9811df8381737315652eb68c303afbe088b646dd5ca7b704f1c09bab",
     "src/pages/Gear.tsx": "4f35fdcd330ffe1ef04549c13e263b592551e5f90277930551cb138170bcc3b9",
-    "src/pages/Home.tsx": "2080e4727276ee011dbb5b5a9d2e07d6e981c0bd424345e300aca6d466fe6401",
+    "src/pages/Home.tsx": "a71242e3e73ec0856726f57de84013bb348daedf1d5ea7e57e26fadab1ca81f8",
     "src/pages/NeighborhoodPage.tsx": "519c08534d09d52e3319025059c3ad08d27bc0786f4add3ea75d1d272075e242",
     "src/pages/Policies.tsx": "3f73c0c6c91d929c06b8355761464e84a3b0f54a5dad5fbf77d3b36320800c95",
-    "src/pages/Pricing.tsx": "175807d5dcac917f9c2cc08e31c59c9411d577a5ed21c2543c0749fd7ae6e8c8",
+    "src/pages/Pricing.tsx": "74de85379eb56ba1d320ae54b6ac48aa0d0d77fe289ddb3781c3b891ac988f6f",
     "src/pages/Privacy.tsx": "7c0407643158dc9b09cb7ce69888deab5fec0a5b20244839fe879ac80b7fb222",
     "src/pages/Reviews.tsx": "4c51245e60d907ed90a99139309c3ac5fa51da67d99579e87de7dbe4bc95a6fa",
     "src/pages/ServicePage.tsx": "36a83f60e24d6a5e1a05c403c5f6c2098888c366972603871ff8e84590458090",
@@ -232,5 +232,73 @@
       "tailwind.config.js": "149b62bbe6c8c83d2f3dfb3196bbdb309156a63a7a289acc12f6c9066c763752"
     },
     "previousCompiledCssSha256": "71952ffa646004741ab4730834596355714bf4831e33da2b21ac4e14e613972a"
+  },
+  "emailSessionApproval": {
+    "date": "2026-12-10",
+    "brief": "Owner requests sessions by email to mz@legacymusicgroup.com, not phone. Replace public booking/checkout and contact form with email handoff; preserve brand, layout language, assets, motion, existing records and backend.",
+    "changedFiles": [
+      {
+        "file": "src/components/Dock.tsx",
+        "before": "889c584f76ea21f53bc168ab02baad3f790d5c36f90f9c31a335a73d8243be67",
+        "after": "cae9fdec38d157670ef5690147e750e4eac39f30755fcbcf0378b53b59706dc6"
+      },
+      {
+        "file": "src/components/Footer.tsx",
+        "before": "3b0651f3ca56ffc281b72c9bc608a32573bc9bf4293ae5ff601d66fd218bd234",
+        "after": "81a25a26b52f1c0d99b588cc6204b8e9433eb013593bbc721e9a4358d6b769f6"
+      },
+      {
+        "file": "src/components/Navbar.tsx",
+        "before": "a88e2e214884c31e45081b131c0c4ce6e35f56bd1d73ba19fbd9250a9d23c2f3",
+        "after": "005f98100657d98a4e9e691acc2530b54c2a67f72c861b0edc6e6725ecdaf213"
+      },
+      {
+        "file": "src/lib/data.ts",
+        "before": "52b33a7237603efbe43d31df4ddde9501abe9f0f65385c2c3a3997d468fe9c2c",
+        "after": "02dabf56332c34c0b9a6905746be336d0ec9eecb2b262040d4b5285f4461cc36"
+      },
+      {
+        "file": "src/lib/schemas.ts",
+        "before": "74e0a72ef6ca0f6b45ca0423b91bcd3f66f054fc97427a404f83391eebabcfb1",
+        "after": "7bfcd3a64e09c51901f85a78efbc2bf801f12b6bff55ad7950019afcddef4557"
+      },
+      {
+        "file": "src/pages/Booking.tsx",
+        "before": "5a755a9b22ef67331fde17aec1d03ca43baab5b76bd96054a48cc90148bad337",
+        "after": "12c145e244590859c8d2c9bbc91a263354b743c56771b9750324a3ccde058c73"
+      },
+      {
+        "file": "src/pages/Contact.tsx",
+        "before": "ecd262f87cd8fd9971a163e154c4b4d52255f65fd9e2b55b38c8745b010c93ef",
+        "after": "c57087e5884b7e2a3442566e2bbb0883794dd1fb423af225d335b249e0cc215a"
+      },
+      {
+        "file": "src/pages/Events.tsx",
+        "before": "404845e70ddb8782b56a29a092e49a5decac1b6631cc8c7a4bf780cc08eb512e",
+        "after": "0ff06d6bd7ec0b517c3642dbe51b86b294efe3a1daf18df3b089188a2c1689ee"
+      },
+      {
+        "file": "src/pages/Home.tsx",
+        "before": "2080e4727276ee011dbb5b5a9d2e07d6e981c0bd424345e300aca6d466fe6401",
+        "after": "a71242e3e73ec0856726f57de84013bb348daedf1d5ea7e57e26fadab1ca81f8"
+      },
+      {
+        "file": "src/pages/Pricing.tsx",
+        "before": "175807d5dcac917f9c2cc08e31c59c9411d577a5ed21c2543c0749fd7ae6e8c8",
+        "after": "74de85379eb56ba1d320ae54b6ac48aa0d0d77fe289ddb3781c3b891ac988f6f"
+      },
+      {
+        "file": "src/App.tsx",
+        "before": "953b7801a46c1c6b4aefe5f0527829a4d87cf2a758e1dce97e3f591171af43d9",
+        "after": "921959c99db6e98f02af793576396ea1392eccb70e5de9471eca260f31173337"
+      },
+      {
+        "file": "src/pages/FAQ.tsx",
+        "before": "36a3e7f73ab2ff67afc70048668444af1e837dffd1886627b05ef2295a7acb18",
+        "after": "34ec374c9811df8381737315652eb68c303afbe088b646dd5ca7b704f1c09bab"
+      }
+    ],
+    "previousCssSha256": "cb9e52dc54a3cee99400f180efb2f2dced634886b02bf160d99bca4000f49f3d",
+    "cssSha256": "72f5032f589a0ca57152c96ec3c41125eb9fcfaee7dfedd86038370f3765e791"
   }
 }

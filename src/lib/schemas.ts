@@ -12,7 +12,7 @@ const BUSINESS = {
     neighborhood: 'Deep Ellum',
   },
   phone: '+1-214-377-9729',
-  email: 'info@legacymusicgroup.com',
+  email: 'mz@legacymusicgroup.com',
   priceRange: '$$',
   sameAs: [
     'https://www.instagram.com/legacymusicgroup/',
@@ -36,7 +36,7 @@ export const organizationSchema = {
   sameAs: BUSINESS.sameAs,
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: BUSINESS.phone,
+
     contactType: 'customer service',
     email: BUSINESS.email,
     areaServed: 'US',
@@ -51,7 +51,7 @@ export const localBusinessSchema = {
   name: BUSINESS.legalName,
   description: BUSINESS.description,
   url: SITE.url,
-  telephone: BUSINESS.phone,
+
   email: BUSINESS.email,
   priceRange: BUSINESS.priceRange,
   image: `${SITE.url}/images/og-legacy-studio.jpg`,

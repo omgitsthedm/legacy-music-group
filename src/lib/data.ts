@@ -12,7 +12,7 @@ import type { FaqEntry } from './schemas'
 export const contact = {
   "phone": "(214) 377-9729",
   "phoneE164": "+12143779729",
-  "email": "info@legacymusicgroup.com",
+  "email": "mz@legacymusicgroup.com",
   "addressLine1": "2815 Main St, Suite A",
   "addressLine2": "Dallas, TX 75226",
   "ownerTagline": "Recording and music production at 2815 Main Street in Deep Ellum, Dallas. Vocals, mixing, mastering, and help with the business behind your music.",
@@ -753,7 +753,7 @@ export const neighborhoods: Neighborhood[] = [
     "driveTime": "Studio in Deep Ellum, Dallas",
     "intro": "Legacy is at 2815 Main St, Suite A, in Deep Ellum. Use this address for your session, whether you are coming to record a verse, finish a mix, or talk through a project.",
     "body": [
-      "A studio visit has a few moving parts: your start time, the files, the people, and the way into the building. Save the studio phone number before you set out.",
+      "A studio visit has a few moving parts: your start time, the files, the people, and the way into the building. Email Mike to confirm the details before you set out.",
       "Parking near the studio includes meters and paid lots. Check the posted rules where you park and leave time to reach Suite A. Ask the team about entry and loading gear."
     ],
     "highlights": [
@@ -1113,7 +1113,7 @@ export const blogPosts: BlogPost[] = [
       {
         "heading": "Plan your arrival",
         "paragraphs": [
-          "Save the address and phone number. Ask how to enter and where to unload instruments before you set out.",
+          "Save the address and Mike’s email. Ask how to enter and where to unload instruments before you set out.",
           "Allow time to park. Read the signs at the meter or paid lot you use; a studio booking does not reserve a parking space."
         ]
       },

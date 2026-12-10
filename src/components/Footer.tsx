@@ -33,11 +33,11 @@ export default function Footer() {
               {contact.addressLine1}, {contact.addressLine2}. Main Street, under the sign.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link to="/book" className="btn-gold btn-press font-body" data-legacy-event="booking_start">
+              <Link to="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request" className="btn-gold btn-press font-body" data-legacy-event="booking_start">
                 Book a session
               </Link>
-              <a href={`tel:${contact.phoneE164}`} className="link-live font-body text-[1rem] font-medium text-[#F5F0E8]">
-                {contact.phone}
+              <a href={`mailto:${contact.email}`} className="link-live font-body text-[1rem] font-medium text-[#F5F0E8]">
+                Email Mike
               </a>
             </div>
           </div>
@@ -142,14 +142,9 @@ export default function Footer() {
                 </span>
               </li>
               <li>
-                <a href={`tel:${contact.phoneE164}`} className={colLink}>
-                  {contact.phone}
-                </a>
-              </li>
-              <li>
                 <a href={`mailto:${contact.email}`} className={`${colLink} min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]`}>
                   <span>
-                    {contact.email.split('@')[0]}@<wbr />{contact.email.split('@')[1]}
+                    Email Mike
                   </span>
                 </a>
               </li>

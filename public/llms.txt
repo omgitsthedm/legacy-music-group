@@ -2,8 +2,7 @@
 
 > Recording and music production at 2815 Main St, Suite A, Dallas, TX 75226, in Deep Ellum.
 
-Phone: (214) 377-9729
-Email: info@legacymusicgroup.com
+Email: mz@legacymusicgroup.com
 
 ## Services and published rates
 
@@ -28,6 +27,8 @@ Profile portraits in this review site are illustrations, not verified team photo
 - Contact: __SITE_ORIGIN__/contact
 
 ## Booking and terms
+
+Email Mike at mz@legacymusicgroup.com to arrange sessions.
 
 - Booking: __SITE_ORIGIN__/book
 - Terms: __SITE_ORIGIN__/terms

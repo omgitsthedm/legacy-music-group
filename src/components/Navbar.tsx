@@ -128,7 +128,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3 sm:gap-4">
             <Link
-              to="/book"
+              to="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request"
               className="btn-press hidden sm:inline-flex items-center justify-center bg-[#F2B11F] text-[#0C0A12] font-body text-[0.85rem] font-semibold px-6 py-2.5 rounded-full hover:bg-[#D9940A] transition-colors duration-300"
             >
               Book a session
@@ -194,12 +194,12 @@ export default function Navbar() {
               <p className="font-voice text-[1.25rem] leading-[1.3] text-[rgba(245,240,232,0.86)]">
                 {contact.addressLine1}, {contact.addressLine2}.
               </p>
-              <a href={`tel:${contact.phoneE164}`} className="link-live mt-3 inline-flex font-body text-[1rem] font-medium text-[#F5F0E8]">
-                {contact.phone}
+              <a href={`mailto:${contact.email}`} className="link-live mt-3 inline-flex font-body text-[1rem] font-medium text-[#F5F0E8]">
+                Email Mike
               </a>
             </div>
             <Link
-              to="/book"
+              to="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request"
               onClick={() => setMenuOpen(false)}
               data-legacy-event="booking_start"
               className="btn-gold btn-press font-body sm:justify-self-end"

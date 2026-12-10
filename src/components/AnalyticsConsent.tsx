@@ -152,15 +152,14 @@ function loadPixel(eligible: boolean) {
   window.fbq('track', 'PageView')
 }
 
-// The native booking flow stays on this site, so the first booking action is
-// the earliest truthful InitiateCheckout signal the ad account can observe.
+// Email handoffs express contact intent; they are not checkouts or confirmed sessions.
 function trackAdsClick(event: MouseEvent) {
   if (typeof window.fbq !== 'function') return
   const target = event.target instanceof Element ? event.target.closest('a, button') : null
   if (!target) return
   const hook = target.closest('[data-legacy-event]')?.getAttribute('data-legacy-event')
   const href = target.getAttribute('href') || ''
-  if (hook === 'booking_start') window.fbq('track', 'InitiateCheckout')
+  if (hook === 'booking_start') window.fbq('track', 'Contact')
   else if (hook === 'contact' || href.startsWith('tel:') || href.startsWith('mailto:')) window.fbq('track', 'Contact')
 }
 

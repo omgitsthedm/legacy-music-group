@@ -146,7 +146,7 @@ export default function Home() {
 
   useSeo({
     title: 'Recording Studio in Deep Ellum, Dallas',
-    description: 'Legacy records vocals, bands, voiceovers, and podcasts on Main Street in Deep Ellum. Call, email, or book a studio session online.',
+    description: 'Legacy records vocals, bands, voiceovers, and podcasts on Main Street in Deep Ellum. Email Mike to arrange your studio session.',
     path: '/',
   })
 
@@ -303,7 +303,7 @@ export default function Home() {
               <span className="eyebrow mb-3 block text-[#F2B11F]">Find the studio</span>
               <span className="block">{contact.addressLine1}</span>
               <span className="block">{contact.addressLine2}</span>
-              <a href={`tel:${contact.phoneE164}`} className="link-live text-[#F5F0E8]">{contact.phone}</a>
+              <a href={`mailto:${contact.email}`} className="link-live text-[#F5F0E8]">Email Mike</a>
             </address>
           </div>
         </div>
@@ -526,7 +526,7 @@ export default function Home() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a href={BOOKING_HANDOFF_URL} className="btn-gold btn-press font-body">Book a session</a>
-              <a href={`tel:${contact.phoneE164}`} className="link-live font-body text-[1rem] font-medium text-[#F5F0E8]">Call {contact.phone}</a>
+              <a href={`mailto:${contact.email}`} className="link-live font-body text-[1rem] font-medium text-[#F5F0E8]">Email Mike</a>
             </div>
           </div>
           <Frame image={studioImages.isoBoothWide} shape="pill" ring className="reveal aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-[4/3]" />

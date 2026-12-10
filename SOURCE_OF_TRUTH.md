@@ -64,3 +64,9 @@ Previous record (October 9, 2026):
 - Local and production Chrome suites: 13 passed each. Every public file (82) matches local bytes across both production URLs and both review URLs.
 - Final proof: `../evidence/preserved-final-provider.json`, `preserved-production-parity.json`, `preserved-review-parity.json`, `preserve-design-browser-production.txt`, and `production-release-archive.json`.
 - The publication record is followed only by documentation changes; the release marker retains the tested application-source SHA. Do not redeploy documentation.
+
+## December 10, 2026 — owner-directed email session requests
+
+Mike requested that visitors email mz@legacymusicgroup.com for sessions instead of calling. Public booking buttons now open a pre-addressed email; /book remains a useful email-booking landing for old links. Contact page no longer offers an unverified form delivery path. Phone prompts are removed from visitor navigation, homepage, footer, events and FAQ; email/contact schema and metadata agree. Session email intent records Contact, not InitiateCheckout. Backend bookings, existing records, confirmation lookup and admin tools are retained. No real booking, payment or email was created during QA.
+
+Validation: full verify (21 backend tests), 18 installed-Chrome browser checks including all 36 routes, 320/390/768/1440 booking layouts, keyboard navigation, accessibility and consent passed. Production dependency audit is clean; full audit retains seven previously documented moderate build-only findings. Design review retains typography, composition, motion, color and detail above 8/10 with no new assets or design direction. Protected hashes retain previous values and record only the explicit owner-approved contact change.

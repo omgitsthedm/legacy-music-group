@@ -71,7 +71,7 @@ try {
   assert.match(component, /if \(eligible\) \{[\s\S]*?grantAnalytics\(\)[\s\S]*?loadTag\(eligible\)/, 'controller only grants transport after eligibility')
   assert.match(component, /VITE_META_PIXEL_ID/, 'pixel ID must come from the environment, never hard-coded')
   assert.match(component, /connect\.facebook\.net\/en_US\/fbevents\.js/, 'controller loads the Meta transport')
-  assert.match(component, /booking_start.*InitiateCheckout/s, 'native booking start translates to InitiateCheckout')
+  assert.match(component, /booking_start.*'Contact'/s, 'email booking intent translates to Contact')
   assert.match(component, /writeStoredAdsConsent\(storage, 'denied'\)/, 'declining analytics also withdraws stored ads measurement')
   const quickbook = await readFile('src/components/Quickbook.tsx', 'utf8')
   assert.match(quickbook, /data-legacy-event="booking_start"/, 'native booking entry carries the consent-gated measurement hook')

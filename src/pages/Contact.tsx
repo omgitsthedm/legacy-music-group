@@ -1,5 +1,4 @@
-import { MapPin, Phone, Mail, CalendarDays } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { MapPin, Mail } from 'lucide-react'
 import PageOpener from '../components/PageOpener'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
@@ -7,7 +6,6 @@ import { pageColors, usePageColor } from '../lib/page-theme'
 import { contact } from '../lib/data'
 import { studioImages } from '../lib/studio-images'
 import { buildBreadcrumbSchema } from '../lib/schemas'
-import ContactForm from '../components/ContactForm'
 
 const termClass = 'eyebrow flex items-center gap-2 text-[#F2B11F]'
 const valueClass = 'mt-2 font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#F5F0E8] [overflow-wrap:anywhere]'
@@ -56,18 +54,6 @@ export default function Contact() {
           </div>
           <div className="border-b border-[rgba(245,240,232,0.14)] py-5">
             <dt className={termClass}>
-              <Phone size={13} aria-hidden="true" />
-              Phone
-            </dt>
-            <dd>
-              <a href={`tel:${contact.phoneE164}`} className={`${valueClass} inline-flex items-center transition-colors duration-300 hover:text-[#F2B11F]`}>
-                {contact.phone}
-              </a>
-              <p className={noteClass}>Call the studio directly.</p>
-            </dd>
-          </div>
-          <div className="border-b border-[rgba(245,240,232,0.14)] py-5">
-            <dt className={termClass}>
               <Mail size={13} aria-hidden="true" />
               Email
             </dt>
@@ -75,7 +61,7 @@ export default function Contact() {
               <a href={`mailto:${contact.email}`} className={`${valueClass} inline-flex items-center text-[1.05rem] sm:text-[1.15rem] transition-colors duration-300 hover:text-[#F2B11F]`}>
                 {contact.email}
               </a>
-              <p className={noteClass}>Email the studio directly.</p>
+              <p className={noteClass}>Email Mike to arrange your session.</p>
             </dd>
           </div>
         </dl>
@@ -90,18 +76,11 @@ export default function Contact() {
               <br />
               in writing.
             </h2>
-            <p className="mt-5 max-w-[26rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(245,240,232,0.72)]">Four fields. The studio reads every message and replies with the next step.</p>
-            <div className="mt-9 border-t border-[rgba(245,240,232,0.14)] pt-7">
-              <h3 className="font-display text-[1.5rem] font-bold leading-[1.1] tracking-[-0.02em] text-[#F5F0E8]">Ready to choose a time?</h3>
-              <p className="mt-2 font-body text-[0.95rem] leading-relaxed text-[rgba(245,240,232,0.66)]">See live studio openings in Dallas local time.</p>
-              <Link to="/book" className="btn-gold btn-press mt-5 font-body" data-legacy-event="booking_start">
-                <CalendarDays size={17} aria-hidden="true" />
-                Book a session
-              </Link>
-            </div>
+            <p className="mt-5 max-w-[26rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(245,240,232,0.72)]">Send your session type, preferred dates and a little about your project directly to Mike.</p>
+
           </div>
           <div className="reveal">
-            <ContactForm />
+            <a href={`mailto:${contact.email}?subject=Studio%20session%20request`} className="btn-gold btn-press font-body" data-legacy-event="contact">Email Mike</a>
           </div>
         </div>
       </section>
