@@ -1,5 +1,12 @@
 # Legacy Music Group — current approved release
 
+## Published December 10, 2026, 4:02 a.m. Phoenix
+
+- Exact site d04515bf-0eb2-45ae-b71b-2a08dc92391a; production deploy 6b1a86d0f36463e5542195a1; source master 055beccf3dbe9e9a42558e3b4de6d71c9b0c710e; artifact b0c1fdefe8fb6dff4c59821dd40b89ec6e453380ade00395b90cdedf52923c43. One production deploy, no hosted preview.
+- Production verify and 27 browser tests passed; 18 live route/device views passed; live release marker matches the local artifact. Public pages and metadata refer to the studio and link to mz@legacymusicgroup.com.
+- Registrar check: Porkbun still reports “pending transfer from losing registrar (001)” submitted December 8 at 06:54:09 UTC. The registry still lists GoDaddy and ns41/ns42.domaincontrol.com. The main domain currently forwards through the old host to Netlify; this is not a direct-domain cutover. Porkbun is configured to move DNS after the transfer. Do not create a reciprocal Netlify redirect.
+- Receipt: ../evidence/production-release-2026-12-10-brand-film.json. No DNS, account, booking, payment or outgoing email mutation was made for this design release.
+
 ## December 10, 2026 brand-film candidate
 
 David approved the working local version and explicitly authorized publication. Current design: black vinyl and amber label drawn from LegacyHD_h264.mov, warm white DM Serif Display with Bricolage Grotesque, real studio imagery and reviewed source-photo retouches, one shared header/photo/button/footer system, native scroll, dimensional record, functional Music/Voice dial and reduced-motion alternatives. All public session requests go to mz@legacymusicgroup.com.
