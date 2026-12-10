@@ -1,3 +1,15 @@
+# Legacy Music Group — current approved release
+
+## December 10, 2026 brand-film candidate
+
+David approved the working local version and explicitly authorized publication. Current design: black vinyl and amber label drawn from LegacyHD_h264.mov, warm white DM Serif Display with Bricolage Grotesque, real studio imagery and reviewed source-photo retouches, one shared header/photo/button/footer system, native scroll, dimensional record, functional Music/Voice dial and reduced-motion alternatives. All public session requests go to mz@legacymusicgroup.com.
+
+Canonical code and property identity resolve through agency `project-context`: omgitsthedm/legacy-music-group, production branch master, Netlify site d04515bf-0eb2-45ae-b71b-2a08dc92391a, public https://legacymusicgroup.com. Netlify Git builds stay ignored; upload the verified exact-site production artifact once. Existing source/media/CSS hashes and previous design histories are preserved in scripts/design-baseline.json. The release receipt records the resulting deploy and artifact identity.
+
+Validation before production: full verify passed (21 backend tests), 27 installed-Chrome browser checks passed across all 38 routes, four affected theme/dial checks passed after the final synchronization fix, native Safari visual and Voice-route checks passed. Full and production dependency audits report zero findings. No real email, booking or charge was created during testing.
+
+Everything below is historical evidence and may contain superseded design or domain status.
+
 # Legacy Music Group — original design restored, real-studio refresh and premium overhaul approved
 
 ## December 8, 2026 premium "lit rooms" overhaul (branch `redesign/real-studio-2026-12-08`, not yet committed or released)

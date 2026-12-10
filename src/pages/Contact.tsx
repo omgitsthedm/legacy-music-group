@@ -7,9 +7,9 @@ import { contact } from '../lib/data'
 import { studioImages } from '../lib/studio-images'
 import { buildBreadcrumbSchema } from '../lib/schemas'
 
-const termClass = 'eyebrow flex items-center gap-2 text-[#F2B11F]'
-const valueClass = 'mt-2 font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#F5F0E8] [overflow-wrap:anywhere]'
-const noteClass = 'mt-1 font-body text-[0.9rem] text-[rgba(245,240,232,0.66)]'
+const termClass = 'eyebrow flex items-center gap-2 text-[#c99b58]'
+const valueClass = 'mt-2 font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#f1eadf] [overflow-wrap:anywhere]'
+const noteClass = 'mt-1 font-body text-[0.9rem] text-[rgba(241,234,223,0.66)]'
 
 export default function Contact() {
   usePageColor(pageColors.plum)
@@ -25,24 +25,16 @@ export default function Contact() {
 
       <PageOpener
         eyebrow="Get in touch"
-        title={
-          <>
-            Let&apos;s talk about
-            <br />
-            your project.
-          </>
-        }
-        voice="Tell us what you’re making. We’ll say what comes next."
-        body="Where the project stands, when you hope to work, and what you need from the room. The studio follows up with the right next step."
+        title="Contact"
+        voice="Studio address and session inquiries."
+
         image={studioImages.frontDoor}
         shape="arch"
         focus="object-[50%_40%]"
-        object={studioImages.cutMic}
-        objectClass="w-[44%] -right-[8%] -bottom-[5%]"
         cta={null}
       >
-        <dl className="mt-10 grid max-w-[36rem] grid-cols-1 gap-x-10 border-t border-[rgba(245,240,232,0.14)] sm:grid-cols-2">
-          <div className="border-b border-[rgba(245,240,232,0.14)] py-5 sm:col-span-2">
+        <dl className="mt-10 grid max-w-[36rem] grid-cols-1 gap-x-10 border-t border-[rgba(241,234,223,0.14)] sm:grid-cols-2">
+          <div className="border-b border-[rgba(241,234,223,0.14)] py-5 sm:col-span-2">
             <dt className={termClass}>
               <MapPin size={13} aria-hidden="true" />
               Studio
@@ -52,38 +44,21 @@ export default function Contact() {
               <p className={noteClass}>{contact.addressLine2}</p>
             </dd>
           </div>
-          <div className="border-b border-[rgba(245,240,232,0.14)] py-5">
+          <div className="border-b border-[rgba(241,234,223,0.14)] py-5">
             <dt className={termClass}>
               <Mail size={13} aria-hidden="true" />
               Email
             </dt>
             <dd>
-              <a href={`mailto:${contact.email}`} className={`${valueClass} inline-flex items-center text-[1.05rem] sm:text-[1.15rem] transition-colors duration-300 hover:text-[#F2B11F]`}>
+              <a href={`mailto:${contact.email}`} className={`${valueClass} inline-flex items-center text-[1.05rem] sm:text-[1.15rem] transition-colors duration-300 hover:text-[#c99b58]`}>
                 {contact.email}
               </a>
-              <p className={noteClass}>Email Mike to arrange your session.</p>
+              <p className={noteClass}>Mike Ziemer · Studio bookings</p>
             </dd>
           </div>
         </dl>
       </PageOpener>
 
-      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(5rem,10vw,9rem)]">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 border-t border-[rgba(245,240,232,0.14)] pt-[clamp(3rem,6vw,5rem)] lg:grid-cols-[5fr_7fr]">
-          <div className="reveal lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow text-[#F2B11F]">Write to the studio</p>
-            <h2 className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-[#F5F0E8]">
-              Or send it
-              <br />
-              in writing.
-            </h2>
-            <p className="mt-5 max-w-[26rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(245,240,232,0.72)]">Send your session type, preferred dates and a little about your project directly to Mike.</p>
-
-          </div>
-          <div className="reveal">
-            <a href={`mailto:${contact.email}?subject=Studio%20session%20request`} className="btn-gold btn-press font-body" data-legacy-event="contact">Email Mike</a>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

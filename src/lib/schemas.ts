@@ -2,7 +2,7 @@ import { SITE } from './seo'
 
 const BUSINESS = {
   legalName: 'Legacy Music Group',
-  description: 'Recording and music production at 2815 Main St, Suite A, in Deep Ellum, Dallas. Vocals, mixing, mastering, and music business consultation.',
+  description: 'Recording and music production at 2815 Main St, Suite A, in Deep Ellum, Dallas. Music, narration, voiceover, podcasts, mixing and mastering.',
   address: {
     street: '2815 Main St, Suite A',
     city: 'Dallas',
@@ -127,7 +127,7 @@ export const buildPersonSchema = (engineer: {
   '@id': `${SITE.url}/engineers/${engineer.id}#person`,
   name: engineer.name,
   jobTitle: engineer.specialty,
-  worksFor: { '@id': ORG_REF },
+  ...(engineer.id === 'matthew' ? {} : { worksFor: { '@id': ORG_REF } }),
   description: engineer.bio,
   url: `${SITE.url}/engineers/${engineer.id}`,
   ...(engineer.credits && engineer.credits.length > 0

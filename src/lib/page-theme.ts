@@ -1,24 +1,32 @@
 import { useEffect, type RefObject } from 'react'
 
 export const pageColors = {
-  ink: '#0c0a12',
-  ink2: '#15111c',
-  violet: '#2a1657',
-  violetDeep: '#170b32',
-  red: '#4a0d13',
-  plum: '#3a1540',
-  cream: '#f2e9da',
+  ink: '#0b0a08',
+  ink2: '#181410',
+  violet: '#21192b',
+  violetDeep: '#19131d',
+  red: '#2b1518',
+  plum: '#21192b',
+  umber: '#23180f',
+  brass: '#c99b58',
+  cream: '#ebe4d8',
 } as const
 
 export type PageColor = (typeof pageColors)[keyof typeof pageColors]
 
 let current = ''
 
-/** Paint the page and the browser chrome one colour. */
+/** Synchronize the surfaces sampled by Safari and the suggestion used by Chrome. */
 export function setPageColor(color: string) {
   if (color === current) return
   current = color
   document.documentElement.style.setProperty('--page', color)
+  document.documentElement.style.backgroundColor = color
+  document.body.style.backgroundColor = color
+  const light = color === pageColors.cream || color === pageColors.brass
+  document.documentElement.style.setProperty('--nav-ink', light ? pageColors.ink : '#f1eadf')
+  document.documentElement.style.setProperty('--nav-rule', light ? 'rgba(12,10,18,.18)' : 'rgba(241,234,223,.18)')
+  document.documentElement.dataset.pageTone = light ? 'light' : 'dark'
   let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
   if (!meta) {
     meta = document.createElement('meta')

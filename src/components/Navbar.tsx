@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { LEGACY_LOGO } from '../lib/studio-images'
+import Wordmark from './Wordmark'
 import { contact } from '../lib/data'
 
 export default function Navbar() {
@@ -68,27 +68,25 @@ export default function Navbar() {
   }, [])
 
   const navLinks = [
-    { label: 'Studio', href: '/studio' },
-    { label: 'Services', href: '/services' },
-    { label: 'Engineers', href: '/engineers' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Journal', href: '/blog' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Music', href: '/music' },
+    { label: 'Spoken word', href: '/spoken-word' },
+    { label: 'The studio', href: '/studio' },
+    { label: 'Session rates', href: '/pricing' },
   ]
 
   const isActive = (href: string) =>
     location.pathname === href || location.pathname.startsWith(href + '/')
 
   // The bar turns solid once the page moves or the menu opens. Over the home photograph it stays clear.
-  const solid = scrolled || menuOpen
+  const solid = scrolled || menuOpen || location.pathname !== '/'
 
   return (
     <>
       <nav
         aria-label="Primary"
-        className={`fixed top-0 left-0 right-0 z-50 h-20 border-b px-[clamp(1.25rem,5vw,4rem)] transition-colors duration-300 ${
+        className={`studio-navigation fixed top-0 left-0 right-0 z-50 h-20 border-b px-[clamp(1.25rem,5vw,4rem)] transition-colors duration-300 ${
           solid
-            ? 'bg-[var(--page)] border-[rgba(245,240,232,0.1)]'
+            ? 'bg-[var(--page)] border-[rgba(241,234,223,0.1)]'
             : 'bg-transparent border-transparent'
         }`}
       >
@@ -99,14 +97,7 @@ export default function Navbar() {
             className="flex items-center shrink-0"
             aria-label="Legacy Music Group home"
           >
-            <img
-              src={LEGACY_LOGO.src}
-              alt=""
-              width={LEGACY_LOGO.width}
-              height={LEGACY_LOGO.height}
-              className="h-11 w-auto sm:h-12"
-              decoding="async"
-            />
+            <Wordmark />
           </Link>
 
           <div className="hidden lg:flex items-center gap-7">
@@ -115,10 +106,10 @@ export default function Navbar() {
                 key={link.href}
                 to={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
-                className={`relative font-body text-[0.78rem] uppercase tracking-[2px] py-2 transition-colors duration-300 ${
+                className={`relative font-body text-[0.95rem] tracking-normal py-2 transition-colors duration-300 ${
                   isActive(link.href)
-                    ? 'text-[#F5F0E8] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:bg-[#F2B11F]'
-                    : 'text-[rgba(245,240,232,0.78)] hover:text-[#F5F0E8]'
+                    ? 'text-[#f1eadf] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:bg-[#c99b58]'
+                    : 'text-[rgba(241,234,223,0.78)] hover:text-[#f1eadf]'
                 }`}
               >
                 {link.label}
@@ -129,14 +120,14 @@ export default function Navbar() {
           <div className="flex items-center gap-3 sm:gap-4">
             <Link
               to="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request"
-              className="btn-press hidden sm:inline-flex items-center justify-center bg-[#F2B11F] text-[#0C0A12] font-body text-[0.85rem] font-semibold px-6 py-2.5 rounded-full hover:bg-[#D9940A] transition-colors duration-300"
+              className="studio-nav-cta btn-press hidden sm:inline-flex items-center justify-center bg-[#c99b58] text-[#0b0a08] font-body text-[0.85rem] font-semibold px-6 py-2.5 rounded-full hover:bg-[#a87638] transition-colors duration-300"
             >
-              Book a session
+              Email the studio
             </Link>
             <button
               ref={menuButton}
               type="button"
-              className="lg:hidden text-[#F5F0E8] p-2 -mr-2"
+              className="lg:hidden text-[#f1eadf] p-2 -mr-2"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
@@ -152,21 +143,21 @@ export default function Navbar() {
         ref={menuPanel}
         id="legacy-mobile-navigation"
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 bg-[var(--page)] transition-opacity duration-300 lg:hidden overflow-y-auto ${
+        className={`studio-mobile-menu fixed inset-0 z-40 bg-[var(--page)] transition-opacity duration-300 lg:hidden overflow-y-auto ${
           menuOpen ? 'menu-open opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
       >
         <div className="flex min-h-full flex-col px-[clamp(1.25rem,5vw,4rem)] pb-[max(2rem,env(safe-area-inset-bottom))] pt-28">
-          <ol className="menu-list flex flex-col border-t border-[rgba(245,240,232,0.14)]">
+          <ol className="menu-list flex flex-col border-t border-[rgba(241,234,223,0.14)]">
             {navLinks.map((link, i) => (
               <li key={link.href} style={{ '--i': i } as CSSProperties}>
                 <Link
                   to={link.href}
                   onClick={() => setMenuOpen(false)}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  className="flex min-h-[68px] items-baseline gap-5 border-b border-[rgba(245,240,232,0.14)] font-display text-[clamp(2.4rem,9vw,3.4rem)] font-extrabold leading-none tracking-[-0.03em] text-[#F5F0E8] transition-colors duration-300 hover:text-[#F2B11F] aria-[current=page]:text-[#F2B11F]"
+                  className="flex min-h-[68px] items-baseline gap-5 border-b border-[rgba(241,234,223,0.14)] font-display text-[clamp(2.4rem,9vw,3.4rem)] font-extrabold leading-none tracking-[-0.03em] text-[#f1eadf] transition-colors duration-300 hover:text-[#c99b58] aria-[current=page]:text-[#c99b58]"
                 >
-                  <span className="font-voice text-[1rem] font-normal tracking-normal text-[#F2B11F]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-voice text-[1rem] font-normal tracking-normal text-[#c99b58]">{String(i + 1).padStart(2, '0')}</span>
                   {link.label}
                 </Link>
               </li>
@@ -183,7 +174,7 @@ export default function Navbar() {
                 key={link.href}
                 to={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="eyebrow inline-flex min-h-[36px] items-center text-[rgba(245,240,232,0.66)] transition-colors duration-300 hover:text-[#F5F0E8]"
+                className="eyebrow inline-flex min-h-[36px] items-center text-[rgba(241,234,223,0.66)] transition-colors duration-300 hover:text-[#f1eadf]"
               >
                 {link.label}
               </Link>
@@ -191,11 +182,11 @@ export default function Navbar() {
           </div>
           <div className="menu-list mt-auto grid grid-cols-1 gap-x-8 gap-y-6 pt-10 sm:grid-cols-2 sm:items-end" style={{ '--i': navLinks.length + 1 } as CSSProperties}>
             <div>
-              <p className="font-voice text-[1.25rem] leading-[1.3] text-[rgba(245,240,232,0.86)]">
+              <p className="font-voice text-[1.25rem] leading-[1.3] text-[rgba(241,234,223,0.86)]">
                 {contact.addressLine1}, {contact.addressLine2}.
               </p>
-              <a href={`mailto:${contact.email}`} className="link-live mt-3 inline-flex font-body text-[1rem] font-medium text-[#F5F0E8]">
-                Email Mike
+              <a href={`mailto:${contact.email}`} className="link-live mt-3 inline-flex font-body text-[1rem] font-medium text-[#f1eadf]">
+                Session inquiries
               </a>
             </div>
             <Link
@@ -204,7 +195,7 @@ export default function Navbar() {
               data-legacy-event="booking_start"
               className="btn-gold btn-press font-body sm:justify-self-end"
             >
-              Book a session
+              Email the studio
             </Link>
           </div>
         </div>

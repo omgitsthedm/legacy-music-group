@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "scope": "Local design review. AI-assisted retouches of actual studio photographs; originals preserved. Do not use regenerated equipment detail as documentary evidence.",
+  "library": "/Users/davidmarsh/Desktop/LiFi NYC/Clients/Legacy Music Group/Brand Development/Photo Library 2026-12-10/library.json",
+  "images": [
+    "control-room-day",
+    "control-room-night",
+    "headphones",
+    "vocal-mic-portrait",
+    "vocal-booth-red",
+    "vocal-booth-door",
+    "vocal-mic-violet",
+    "b-room-wide",
+    "b-room-entry",
+    "b-room-instruments",
+    "stone-acoustics",
+    "lounge-wide"
+  ],
+  "excluded": [
+    "outboard-close",
+    "keyboard-controller",
+    "portrait-corridor",
+    "portrait-gallery"
+  ]
+}

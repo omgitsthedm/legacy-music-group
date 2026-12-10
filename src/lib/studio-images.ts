@@ -3,7 +3,7 @@
  *
  * Every file comes from the studio's own published material: stills from the
  * two studio videos on the previous website, plus the photographs, team photos
- * and logo published there. Nothing here is generated or staged elsewhere.
+ * and logo published there. The editorial subfolder contains owner-authorized AI-assisted photo retouches of these rooms; source provenance is in scripts/editorial-asset-provenance.json.
  * Alt text describes what is in the frame and nothing more.
  */
 export interface StudioImage {
@@ -50,19 +50,19 @@ export const studioImages = {
     'Control Room A with the lights down: console, studio monitors and the window into the next room.',
   ),
   controlRoomDoor: image(
-    'control-room-door.webp', 1280, 720,
-    'The Legacy Control Room sign on the glass door, under violet light.',
+    'editorial/control-room-day-1280.webp', 1280, 853,
+    'The mixing desk in Control Room A.',
   ),
   outboardRack: image(
     'outboard-rack.webp', 1600, 900,
     'Outboard gear at the Control Room A desk: a tube channel strip, a compressor and a patchbay.',
   ),
   isoBooth: image(
-    'iso-booth.webp', 1200, 1799,
+    'editorial/vocal-booth-door-1280.webp', 1280, 853,
     'The Legacy ISO booth: a red-lit vocal booth with a microphone, seen through its sliding glass door.',
   ),
   isoBoothWide: image(
-    'iso-booth-wide.webp', 1600, 1067,
+    'editorial/vocal-booth-door-1280.webp', 1280, 853,
     'The Legacy ISO booth: a red-lit vocal booth with a microphone, seen through its sliding glass door.',
   ),
   isoBoothMic: image(
@@ -78,16 +78,16 @@ export const studioImages = {
     'The lounge at Legacy under violet light, with a leather couch and framed plaques on the wall.',
   ),
   loungeMural: image(
-    'lounge-mural.webp', 1600, 1067,
-    'The lounge at Legacy: leather couches, artist portraits and the Legacy Music Group mural.',
+    'editorial/lounge-wide-1280.webp', 1280, 853,
+    'Leather couches and a table in the studio lounge.',
   ),
   muralHallway: image(
-    'mural-hallway.webp', 1600, 900,
-    'The hallway at Legacy: the Legacy Music Group mural lit violet, beside rows of artist portraits.',
+    'editorial/b-room-entry-1280.webp', 1280, 853,
+    'The B Room with its production desk, piano and seating.',
   ),
   frontDoor: image(
-    'front-door.webp', 1280, 720,
-    'The Legacy Music Group sign above the studio doors.',
+    'editorial/control-room-day-1280.webp', 1280, 853,
+    'Control Room A at Legacy Music Group in Deep Ellum.',
   ),
   portraitsWall: image(
     'portraits-wall.webp', 1600, 900,
@@ -125,7 +125,7 @@ export const studioImages = {
 } as const satisfies Record<string, StudioImage>
 
 export const LEGACY_LOGO = {
-  src: '/images/legacy-music-group-logo.webp',
+  src: '/images/legacy-wordmark.webp',
   width: 720,
   height: 283,
 } as const

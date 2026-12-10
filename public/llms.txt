@@ -13,11 +13,12 @@ Confirm scope, room, engineer, fees, payment terms, revisions, and delivery with
 
 ## Team
 
-Matthew Medlock: owner and manager. Ray Dallas: head engineer. Wayne: studio engineer and producer. Terry: maintenance engineer.
-Profile portraits in this review site are illustrations, not verified team photographs.
+Booking contact: Mike Ziemer. Ray Dallas: head engineer. Wayne: studio engineer and producer. Terry: maintenance engineer.
 
 ## Useful pages
 
+- Music: __SITE_ORIGIN__/music
+- Spoken word: __SITE_ORIGIN__/spoken-word
 - Services: __SITE_ORIGIN__/services
 - Rates: __SITE_ORIGIN__/pricing
 - Gear: __SITE_ORIGIN__/gear

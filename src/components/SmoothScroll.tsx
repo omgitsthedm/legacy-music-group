@@ -1,53 +1,39 @@
 import { useEffect } from 'react'
-import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLocation } from 'react-router-dom'
 import { onMotionChange, reducedMotion } from '../lib/motion'
 import { setLenis } from '../lib/scroll'
 
-gsap.registerPlugin(ScrollTrigger)
-
-
-/**
- * Weighted scroll shared with GSAP's ticker, so pinned chapters and the
- * scroll position move on one clock. Off when the visitor prefers reduced
- * motion, pressed "Pause motion", or is on a touch device (native scroll is
- * better there).
- */
+/** Desktop-only enhancement: GSAP and Lenis share one ticker. Touch, narrow
+ * screens and reduced motion keep native scrolling and download no engine. */
 export default function SmoothScroll() {
+  const { pathname } = useLocation()
   useEffect(() => {
-    let lenis: Lenis | null = null
-    let tick: ((time: number) => void) | null = null
-
-    const start = () => {
-      if (lenis) return
-      lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true })
-      lenis.on('scroll', ScrollTrigger.update)
-      tick = (time: number) => lenis?.raf(time * 1000)
-      gsap.ticker.add(tick)
-      gsap.ticker.lagSmoothing(0)
-      setLenis(lenis)
-    }
-    const stop = () => {
-      if (!lenis) return
-      if (tick) gsap.ticker.remove(tick)
-      lenis.destroy()
-      lenis = null
-      tick = null
-      setLenis(null)
-    }
+    // The analog experience uses native scroll + CSS sticky/view timelines.
+    // A second scroll driver fights browser focus scrolling and section links.
+    if (pathname === '/') return
+    let cleanup: (() => void) | undefined
+    let generation = 0
+    const media = window.matchMedia('(min-width: 900px) and (pointer: fine)')
     const sync = () => {
-      const finePointer = window.matchMedia('(pointer: fine)').matches
-      if (!reducedMotion() && finePointer) start()
-      else stop()
+      const ticket = ++generation
+      cleanup?.()
+      cleanup = undefined
+      if (reducedMotion() || !media.matches) return
+      void import('../lib/desktop-motion').then(({ Lenis, gsap, ScrollTrigger }) => {
+        if (ticket !== generation || reducedMotion() || !media.matches) return
+        const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true })
+        lenis.on('scroll', ScrollTrigger.update)
+        const tick = (time: number) => lenis.raf(time * 1000)
+        gsap.ticker.add(tick)
+        gsap.ticker.lagSmoothing(0)
+        setLenis(lenis)
+        cleanup = () => { gsap.ticker.remove(tick); lenis.destroy(); setLenis(null) }
+      }).catch(() => { /* Native scroll remains available if an enhancement fails. */ })
     }
     sync()
     const off = onMotionChange(sync)
-    return () => {
-      off()
-      stop()
-    }
-  }, [])
-
+    media.addEventListener('change', sync)
+    return () => { generation++; off(); media.removeEventListener('change', sync); cleanup?.() }
+  }, [pathname])
   return null
 }

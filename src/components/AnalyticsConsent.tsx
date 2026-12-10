@@ -240,15 +240,15 @@ export default function AnalyticsConsent() {
   return (
     <>
       {open && (
-        <section role="region" aria-label="Analytics preferences" className="fixed bottom-[calc(1rem+var(--dock-h))] right-4 z-[100] max-w-[calc(100vw-2rem)] rounded-xl bg-[#15111C] px-3 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.36)]">
-          <p id="analytics-consent-label" className="font-body text-[1rem] leading-5 text-[#F5F0E8]">Allow analytics &amp; cookies?</p>
-          <div className="mt-3 flex gap-2" role="group" aria-labelledby="analytics-consent-label">
-            <button type="button" onClick={() => choose('granted')} className="min-h-[40px] min-w-[48px] rounded-full bg-[#F2B11F] px-3 font-body text-[1rem] font-medium text-[#0C0A12] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#D9940A]">Yes</button>
-            <button type="button" onClick={() => choose('denied')} className="min-h-[40px] min-w-[48px] rounded-full bg-[#1F1928] px-3 font-body text-[1rem] text-[#F5F0E8] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#2A2335]">No</button>
+        <section role="region" aria-label="Analytics preferences" className="fixed bottom-[calc(1rem+var(--dock-h))] right-4 z-[100] max-w-[calc(100vw-2rem)] flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[#15120f] px-3 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.36)]">
+          <p id="analytics-consent-label" className="font-body text-[1rem] leading-5 text-[#f1eadf]">Allow analytics &amp; cookies?</p>
+          <div className="flex gap-1" role="group" aria-labelledby="analytics-consent-label">
+            <button type="button" onClick={() => choose('granted')} className="min-h-[44px] min-w-[44px] rounded-full bg-[#c99b58] px-3 font-body text-[1rem] font-medium text-[#0b0a08] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#a87638]">Yes</button>
+            <button type="button" onClick={() => choose('denied')} className="min-h-[44px] min-w-[44px] rounded-full bg-[#1b1714] px-3 font-body text-[1rem] text-[#f1eadf] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#2A2335]">No</button>
           </div>
         </section>
       )}
-      {!open && <button type="button" onClick={() => setOpen(true)} className="consent-chip fixed bottom-[calc(1rem+var(--dock-h))] right-4 z-[99] min-h-[40px] rounded-full bg-[#15111C] px-3 font-body text-[1rem] text-[#A9A3B8] shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-colors duration-200 motion-reduce:transition-none hover:text-[#F5F0E8]">Analytics</button>}
+      {!open && <button type="button" onClick={() => setOpen(true)} className="consent-chip fixed bottom-[calc(1rem+var(--dock-h))] right-4 z-[99] min-h-[40px] rounded-full bg-[#15120f] px-3 font-body text-[1rem] text-[#b8aea0] shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-colors duration-200 motion-reduce:transition-none hover:text-[#f1eadf]">Analytics</button>}
     </>
   )
 }

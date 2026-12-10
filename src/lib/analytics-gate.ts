@@ -8,7 +8,7 @@ export type SessionQaRead = { available: boolean; active: boolean }
 
 const FUTURE_HOSTS = new Set(['legacymusicgroup.com', 'www.legacymusicgroup.com'])
 const PUBLIC_PATHS = new Set([
-  '/', '/studio', '/services', '/pricing', '/contact', '/faq', '/reviews', '/events', '/policies', '/privacy', '/terms',
+  '/', '/music', '/spoken-word', '/studio', '/services', '/pricing', '/contact', '/faq', '/reviews', '/events', '/policies', '/privacy', '/terms',
 ])
 
 export function readStoredConsent(storage: Storage | null): StorageRead {

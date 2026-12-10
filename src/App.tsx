@@ -3,7 +3,6 @@ import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import AnalyticsConsent from './components/AnalyticsConsent'
-import SmoothScroll from './components/SmoothScroll'
 import { scrollToTop } from './lib/scroll'
 import { applyMotionAttribute } from './lib/motion'
 import Dock from './components/Dock'
@@ -15,6 +14,7 @@ const Engineers = lazy(() => import('./pages/Engineers'))
 const EngineerProfile = lazy(() => import('./pages/EngineerProfile'))
 const Services = lazy(() => import('./pages/Services'))
 const ServicePage = lazy(() => import('./pages/ServicePage'))
+const Sessions = lazy(() => import('./pages/Sessions'))
 const Studio = lazy(() => import('./pages/Studio'))
 const Gear = lazy(() => import('./pages/Gear'))
 const Pricing = lazy(() => import('./pages/Pricing'))
@@ -39,7 +39,7 @@ function PageLoader() {
 
 function App() {
   const location = useLocation()
-  useEffect(() => { scrollToTop() }, [location.pathname])
+  useEffect(() => { scrollToTop() }, [location.key])
   useEffect(() => { applyMotionAttribute() }, [])
   const openBooking = () => window.location.assign(BOOKING_HANDOFF_URL)
   const openSessionBooking = (_sessionType: SessionType) => { void _sessionType; openBooking() }
@@ -47,10 +47,9 @@ function App() {
   return (
     <BookingContext.Provider value={{ openBooking, openSessionBooking }}>
       <a href="#main-content" className="skip-link">Skip to main content</a>
-      <SmoothScroll />
       <AnalyticsConsent />
       <Dock />
-      <div className="min-h-screen text-[#F5F0E8]">
+      <div className="legacy-site min-h-screen text-[#f1eadf]">
         <Navbar />
         <main id="main-content" tabIndex={-1}>
           <Suspense fallback={<PageLoader />}>
@@ -61,6 +60,8 @@ function App() {
               <Route path="/engineers/:id" element={<EngineerProfile />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:slug" element={<ServicePage />} />
+              <Route path="/music" element={<Sessions type="music" />} />
+              <Route path="/spoken-word" element={<Sessions type="speech" />} />
               <Route path="/studio" element={<Studio />} />
               <Route path="/gear" element={<Gear />} />
               <Route path="/pricing" element={<Pricing />} />

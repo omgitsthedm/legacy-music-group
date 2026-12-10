@@ -11,6 +11,8 @@ const dist = path.resolve('dist')
 const source = await readFile(path.join(dist, 'index.html'), 'utf8')
 
 const fixedRoutes = [
+  ['music', 'Music Recording in Dallas', 'Vocal tracking, instrument recording, production and mixing in Deep Ellum, Dallas.'],
+  ['spoken-word', 'Spoken Word Recording in Dallas', 'Narration, voiceover and podcast recording in Dallas. Session inquiries for audiobooks, commercials and voice for film and television.'],
   ['studio', 'The Studio', 'Inside Legacy Music Group: Control Room A, the B Room, the ISO booth and the lounge at 2815 Main St in Deep Ellum, Dallas.'],
   ['services', 'Recording Studio Services', 'Recording, mixing, mastering, podcasts, voiceover and artist development services in Deep Ellum, Dallas.'],
   ['engineers', 'Studio Engineers', 'Meet the engineers and studio team behind recording, mixing and production at Legacy Music Group.'],
@@ -27,7 +29,7 @@ const fixedRoutes = [
   ['terms', 'Terms', 'Read the Legacy Music Group website terms.'],
 ]
 
-const engineerRoutes = data.engineers.map(e => [`engineers/${e.id}`, `${e.name} — ${e.specialty}`, `${e.name}, ${e.specialty} at Legacy Music Group in Deep Ellum, Dallas. Read the profile and contact the studio.`])
+const engineerRoutes = data.engineers.map(e => [`engineers/${e.id}`, `${e.name} — ${e.specialty}`, e.bio])
 const serviceRoutes = data.services.map(s => [`services/${s.slug}`, s.name, `${s.name} at Legacy Music Group in Deep Ellum. ${s.oneLiner}`])
 const neighborhoodRoutes = data.neighborhoods.map(p => [`neighborhoods/${p.slug}`, `Recording Studio Near ${p.name}`, `Recording for artists from ${p.fullName} at Legacy Music Group in Deep Ellum, Dallas. Plan your session at 2815 Main St, Suite A.`])
 const blogRoutes = data.blogPosts.map(b => [`blog/${b.slug}`, b.title, b.excerpt])
@@ -37,23 +39,29 @@ const blogRoutes = data.blogPosts.map(b => [`blog/${b.slug}`, b.title, b.excerpt
 const assetFiles = await readdir(path.join(dist, 'assets'))
 const chunkFor = (name) => assetFiles.find((f) => f.startsWith(`${name}-`) && f.endsWith('.js'))
 const openerImage = {
-  studio: 'control-room-a.webp',
+  music: 'editorial/b-room-instruments-1280.webp',
+  'spoken-word': 'editorial/vocal-mic-portrait-1280.webp',
+  studio: 'editorial/control-room-day-1280.webp',
   services: 'iso-booth-mic.webp',
   engineers: 'team-ray.webp',
   gear: 'detail-faders.webp',
   pricing: 'detail-faders.webp',
   blog: 'control-room-night.webp',
   reviews: 'portraits-wall.webp',
-  events: 'lounge-mural.webp',
-  contact: 'front-door.webp',
+  events: 'editorial/lounge-wide-1280.webp',
+  contact: 'editorial/control-room-day-1280.webp',
   policies: 'control-room-a.webp',
 }
-const chunkName = { studio: 'Studio', services: 'Services', engineers: 'Engineers', gear: 'Gear', pricing: 'Pricing', blog: 'Blog', reviews: 'Reviews', events: 'Events', contact: 'Contact', book: 'Booking', faq: 'FAQ', policies: 'Policies', privacy: 'Privacy', terms: 'Terms' }
+const chunkName = { music: 'Sessions', 'spoken-word': 'Sessions', studio: 'Studio', services: 'Services', engineers: 'Engineers', gear: 'Gear', pricing: 'Pricing', blog: 'Blog', reviews: 'Reviews', events: 'Events', contact: 'Contact', book: 'Booking', faq: 'FAQ', policies: 'Policies', privacy: 'Privacy', terms: 'Terms' }
 function routeHints(route) {
   const hints = []
   const chunk = chunkName[route] && chunkFor(chunkName[route])
   if (chunk) hints.push(`<link rel="modulepreload" href="/assets/${chunk}" />`)
-  if (openerImage[route]) hints.push(`<link rel="preload" as="image" href="/images/${openerImage[route]}" fetchpriority="high" />`)
+  if (openerImage[route]) {
+    const photo = openerImage[route]
+    const responsive = ['music','spoken-word'].includes(route) ? ` imagesrcset="/images/${photo.replace('-1280','-640')} 640w, /images/${photo} 1280w, /images/${photo.replace('-1280','-1920')} 1920w" imagesizes="(min-width: 900px) 56vw, 100vw"` : ''
+    hints.push(`<link rel="preload" as="image" href="/images/${photo}"${responsive} fetchpriority="high" />`)
+  }
   return hints.map((h) => `    ${h}\n`).join('')
 }
 
@@ -92,11 +100,14 @@ async function setMeta(html, route, title, description, noindex = true) {
   const url = `${site}/${route}`
   const safeTitle = escapeHtml(fullTitle)
   const safeDescription = escapeHtml(description)
+  const openingColor = route === 'spoken-word' ? '#23180f' : '#0b0a08'
   const robots = noindex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
   const output = html
+    .replace(/(<html[^>]*\sstyle=")[^"]*(")/, `$1--page:${openingColor};background-color:${openingColor}$2`)
+    .replace(/(<meta\s+name="theme-color"\s+content=")[^"]*(")/, `$1${openingColor}$2`)
     // Vite's `base: './'` is correct for the root document but breaks static
     // metadata documents served from deep routes such as `/events/`.
     .replaceAll('./assets/', '/assets/')

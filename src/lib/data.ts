@@ -59,12 +59,12 @@ export const engineers: Engineer[] = [
   {
     "id": "matthew",
     "name": "Matthew Medlock",
-    "specialty": "Studio Owner & Manager",
+    "specialty": "Former studio owner",
     "image": "/images/team-matthew.webp",
-    "bio": "Matthew owns and manages Legacy Music Group. Raised near Memphis, he studied Music Business and took part in GRAMMY U while in college. His work at Legacy includes music business consultation. Bring your music and the questions behind your next release.",
+    "bio": "Matthew Medlock previously owned Legacy Music Group. Raised near Memphis, he studied music business and participated in GRAMMY U.",
     "stats": {
       "experience": "Music",
-      "projects": "Owner",
+      "projects": "Former owner",
       "highlight": "Advice"
     },
     "genres": [
@@ -83,7 +83,7 @@ export const engineers: Engineer[] = [
     "name": "Ray Dallas",
     "specialty": "Head Engineer",
     "image": "/images/team-ray.webp",
-    "bio": "Ray is Legacy’s head engineer. He works in tracking, mixing, editing, and Melodyne. His published client credits include Mac Miller, B.o.B, Dorrough, and Young Jeezy. His listed interests include rap, pop, and singer-songwriter music.",
+    "bio": "Ray is Legacy’s head engineer. He tracks, edits and mixes across rap, pop and singer-songwriter sessions. His engineering credits include Mac Miller, B.o.B, Dorrough and Young Jeezy.",
     "stats": {
       "experience": "Tracking",
       "projects": "Mixing",
@@ -191,12 +191,12 @@ export const services: Service[] = [
     "name": "Rap Recording in Dallas",
     "shortName": "Rap Recording",
     "category": "recording",
-    "oneLiner": "Bring the verse. Make room for the details.",
+    "oneLiner": "Vocal tracking, doubles and ad-libs.",
     "hero": "/images/iso-booth-mic.webp",
-    "intro": "The line is written. The beat is right. Now comes the work you hear between the words: a breath, a double, an ad-lib that lands just behind the lead. Record rap vocals at Legacy in Deep Ellum.",
+    "intro": "Record a lead, build the doubles and place ad-libs against the beat in Legacy’s vocal booth. Control Room A handles tracking, editing and mixing.",
     "body": [
-      "Bring the current beat, your lyrics, and one or two tracks that show the sound you want. Tell the team whether you need to record, edit, mix, or finish a song. Each is a different part of the job.",
-      "Head engineer Ray Dallas works in tracking, mixing, editing, and Melodyne. His published client credits include Mac Miller, B.o.B, Dorrough, and Young Jeezy. Read his profile before you choose a session.",
+      "A stereo beat is enough for tracking vocals. Individual stems give the engineer more control at mixdown. Bring lyrics and a rough bounce of the arrangement.",
+      "Head engineer Ray Dallas works in tracking, mixing and vocal editing. His engineering credits include Mac Miller, B.o.B, Dorrough and Young Jeezy.",
       "Recording is listed at $75 an hour with a two-hour minimum. Mixing starts at $150; mastering is listed at $30. Ask for the scope and total for your song before you book."
     ],
     "whatsIncluded": [
@@ -224,7 +224,7 @@ export const services: Service[] = [
       },
       {
         "question": "Can I bring my producer?",
-        "answer": "Tell the studio who is coming and who will run the session. Confirm the room, engineer, and guest arrangements before booking."
+        "answer": "Include your producer and guest count in the session inquiry so the studio can arrange space."
       }
     ],
     "image": "/images/iso-booth-mic.webp",
@@ -238,9 +238,9 @@ export const services: Service[] = [
     "name": "R&B Recording in Dallas",
     "shortName": "R&B Recording",
     "category": "recording",
-    "oneLiner": "A lead vocal worth listening to twice.",
+    "oneLiner": "Lead vocals, harmonies and overdubs.",
     "hero": "/images/vocal-mic.webp",
-    "intro": "R&B can put a lot into a small space: one quiet lead, a stack of harmonies, a hook that opens up. Bring the song to Legacy and plan time for the parts that give it shape.",
+    "intro": "R&B sessions can include a lead vocal, stacked harmonies, doubles and overdubs. A rough arrangement helps the engineer plan the order of takes.",
     "body": [
       "Start with the lead melody and lyrics. Mark where you want harmonies, doubles, or a spoken line. A rough phone demo can help explain the idea before the session.",
       "Legacy records vocals across genres. Its published equipment list includes a Neumann U 87, an AKG C414, and an Avalon 737. Talk through your voice and the sound you want with the engineer.",
@@ -262,7 +262,7 @@ export const services: Service[] = [
     "faqs": [
       {
         "question": "Can I record harmonies and backing vocals?",
-        "answer": "Yes, vocal recording is part of Legacy’s work. Tell the studio how many parts and singers you plan to record so the session can be scoped."
+        "answer": "Yes. The number of singers and vocal parts helps determine the length of the session."
       },
       {
         "question": "Is mixing included in the hourly recording rate?",
@@ -270,7 +270,7 @@ export const services: Service[] = [
       },
       {
         "question": "Can I book a package for several songs?",
-        "answer": "Legacy publishes packages with studio time, mixes, masters, and artwork. The $999 package lists five studio hours, three mixes, three masters, a consultation, and a photoshoot."
+        "answer": "Studio packages combine recording time, mixes, masters and artwork. The $999 package includes five studio hours, three mixes, three masters, a consultation and a photoshoot."
       }
     ],
     "image": "/images/vocal-mic.webp",
@@ -284,9 +284,9 @@ export const services: Service[] = [
     "name": "Podcast Recording in Dallas",
     "shortName": "Podcasts",
     "category": "creative",
-    "oneLiner": "Keep the conversation. Plan the recording.",
+    "oneLiner": "In-studio interviews and conversation.",
     "hero": "/images/control-room-night.webp",
-    "intro": "A good guest can take a conversation somewhere you did not expect. The recording plan should be clear before anyone sits down. Legacy offers podcast recording at its Deep Ellum studio.",
+    "intro": "Legacy records interviews and podcasts in Deep Ellum. Studio time depends on episode length, the number of voices and whether editing is part of the project.",
     "body": [
       "Send the team your show format, guest count, planned episode length, and a sample if you have one. Say whether you need audio only or want to discuss video as well.",
       "Recording an episode and editing it are separate tasks. Ask what the quote covers: room time, engineer, edit, music, final files, and any clips you want to share.",
@@ -330,9 +330,9 @@ export const services: Service[] = [
     "name": "Voiceover Recording in Dallas",
     "shortName": "Voiceover",
     "category": "creative",
-    "oneLiner": "A clear read starts with a clear brief.",
-    "hero": "/images/iso-booth-wide.webp",
-    "intro": "A voiceover may be thirty seconds long and still need several reads. Bring the final script, the audience, and the file requirements. Legacy records voiceovers and advertisements in Deep Ellum.",
+    "oneLiner": "Narration, advertising and voice for picture.",
+    "hero": "/images/editorial/vocal-booth-door-1280.webp",
+    "intro": "Legacy records commercial reads and narration in Deep Ellum. A timed script and pronunciation notes help the engineer and talent work to the brief.",
     "body": [
       "Mark names, pronunciations, and any lines that must fit a time limit. A reference read helps show the pace and tone you want without asking the engineer to guess.",
       "For client work, agree on who will approve the take. If a director needs to listen remotely, ask about the connection and test plan before the session.",
@@ -359,14 +359,14 @@ export const services: Service[] = [
       },
       {
         "question": "Can my client direct the session remotely?",
-        "answer": "Ask the studio before booking. Share the client’s connection requirements and arrange a test; no specific remote platform is promised here."
+        "answer": "Send the director’s connection requirements with the booking inquiry. The studio will confirm compatibility before the session."
       },
       {
         "question": "Can you meet my platform’s audio requirements?",
         "answer": "Send the current requirements with your brief. The studio must confirm the recording, editing, and delivery scope before you rely on a deadline or format."
       }
     ],
-    "image": "/images/iso-booth-wide.webp",
+    "image": "/images/editorial/vocal-booth-door-1280.webp",
     "recommendedEngineerIds": [
       "ray"
     ]
@@ -376,11 +376,11 @@ export const services: Service[] = [
     "name": "Artist Development in Dallas",
     "shortName": "Artist Development",
     "category": "creative",
-    "oneLiner": "Bring the music. Talk through the next move.",
-    "hero": "/images/lounge-mural.webp",
-    "intro": "You may have a finished song and still have a page of questions. Which work comes next? What needs a budget? What can wait? A music business consultation gives those questions a place to start.",
+    "oneLiner": "Release planning and music business consultation.",
+    "hero": "/images/editorial/lounge-wide-1280.webp",
+    "intro": "A music business consultation covers the decisions around a release, from studio costs to artwork and timing.",
     "body": [
-      "Legacy is owned and operated by Matthew Medlock, whose background includes a Music Business degree. The studio publishes a $99 music business consultation.",
+      "Music business consultations are available at the studio. Topics can include release planning, budgeting and production.",
       "Bring your music, a short account of what you have released, and the questions you want to cover. Set a budget and a near-term goal before the conversation.",
       "Need artwork, production, or photos as well? Legacy lists those services and packages. Ask for a written scope so you can compare a consultation with a wider project."
     ],
@@ -412,10 +412,8 @@ export const services: Service[] = [
         "answer": "Bring your music, release plans, budget, and a short list of questions. Pick the decisions you most need help making."
       }
     ],
-    "image": "/images/lounge-mural.webp",
-    "recommendedEngineerIds": [
-      "matthew"
-    ]
+    "image": "/images/editorial/lounge-wide-1280.webp",
+    "recommendedEngineerIds": []
   }
 ]
 
@@ -515,12 +513,12 @@ export const alaCarteServices: AlaCarteService[] = [
   {
     "name": "Freelance Rate, Room A",
     "price": "$55/hour",
-    "description": "Published freelance studio rate. Confirm room access and engineer arrangements."
+    "description": "For freelance engineers. Room access and staffing are confirmed at booking."
   },
   {
     "name": "Freelance Rate, Room B",
     "price": "$45/hour",
-    "description": "Published freelance studio rate. Confirm room access and engineer arrangements."
+    "description": "For freelance engineers. Room access and staffing are confirmed at booking."
   },
   {
     "name": "Major Label Rate",
@@ -810,7 +808,7 @@ export const neighborhoods: Neighborhood[] = [
     "slug": "bishop-arts",
     "name": "Bishop Arts",
     "fullName": "Bishop Arts District, Dallas",
-    "oneLiner": "An Oak Cliff project. A Deep Ellum session.",
+    "oneLiner": "Studio sessions for Oak Cliff artists and producers.",
     "driveTime": "Studio in Deep Ellum, Dallas",
     "intro": "For artists coming from Bishop Arts, Legacy offers recording and production across town at its Deep Ellum studio. There is one studio address: 2815 Main St, Suite A, Dallas.",
     "body": [
@@ -840,7 +838,7 @@ export const neighborhoods: Neighborhood[] = [
     "slug": "plano",
     "name": "Plano",
     "fullName": "Plano, TX",
-    "oneLiner": "Plan the music and the trip from Plano.",
+    "oneLiner": "Recording sessions for musicians and narrators from Plano.",
     "driveTime": "Studio in Deep Ellum, Dallas",
     "intro": "If you are weighing a Dallas session from Plano, start with the work you need done. Legacy offers recording, mixing, mastering, and production at its Deep Ellum address.",
     "body": [
@@ -870,12 +868,12 @@ export const neighborhoods: Neighborhood[] = [
     "slug": "frisco",
     "name": "Frisco",
     "fullName": "Frisco, TX",
-    "oneLiner": "Make the Dallas session worth the trip.",
+    "oneLiner": "Studio sessions for artists from Frisco.",
     "driveTime": "Studio in Deep Ellum, Dallas",
     "intro": "Coming from Frisco? Give the studio your song list, demos, and priorities before you choose a block of time. Legacy is in Deep Ellum, Dallas, at 2815 Main St, Suite A.",
     "body": [
       "A longer trip can make it tempting to fit everything into one day. Separate the work you need to record from the mixing and mastering that may follow.",
-      "Legacy publishes a two-hour recording minimum and discounts starting at five-hour blocks. Ask for the available dates and a quote for your plan; a longer booking does not guarantee a fixed number of finished songs."
+      "Recording has a two-hour minimum. Discounts start at five-hour blocks. The studio quotes the time needed for the arrangement and personnel."
     ],
     "highlights": [
       {
@@ -900,7 +898,7 @@ export const neighborhoods: Neighborhood[] = [
     "slug": "richardson",
     "name": "Richardson",
     "fullName": "Richardson, TX",
-    "oneLiner": "A recording plan before the drive from Richardson.",
+    "oneLiner": "Studio sessions for musicians and producers from Richardson.",
     "driveTime": "Studio in Deep Ellum, Dallas",
     "intro": "Legacy welcomes project enquiries from Richardson at its Deep Ellum recording studio. Share your music, voiceover script, or podcast plan before you reserve time.",
     "body": [
@@ -1025,7 +1023,7 @@ export const studioEvents: StudioEvent[] = nextMondaysCentral(6).map((d) => {
     endDate: end.toISOString(),
     description:
       "One mic. One song. Dallas, show us what you got. Legacy Live is our weekly open mic for the Dallas artist community at TX Tea Room in Deep Ellum. Sign-ups at 8:30 PM, show starts at 9:00 PM. One song per artist, limited performance slots. Free event for rappers, singers, musicians, and poets — pull up, perform, and connect. Hosted by Legacy Music Group with sound by Kyle Cannon.",
-    image: '/images/mural-hallway.webp',
+    image: '/images/editorial/b-room-entry-1280.webp',
   }
 })
 
@@ -1121,7 +1119,7 @@ export const blogPosts: BlogPost[] = [
         "heading": "Make a useful shortlist",
         "paragraphs": [
           "Compare the engineer, room, available time, and full project cost. Listen to work that fits what you are making. A name on a gear list cannot tell you how your session will feel.",
-          "Legacy publishes rates and packages. Use those to start the conversation, then confirm the scope of your own session."
+          "The rate sheet covers studio time and production services. The booking estimate sets out the work for each session."
         ]
       }
     ],
@@ -1158,7 +1156,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Getting Started",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/iso-booth-wide.webp",
+    "image": "/images/editorial/vocal-booth-door-1280.webp",
     "sections": [
       {
         "heading": "Pick one clear goal",
@@ -1192,7 +1190,7 @@ export const blogPosts: BlogPost[] = [
     "faqs": [
       {
         "question": "How much is the minimum recording time?",
-        "answer": "Legacy publishes a two-hour minimum at $75 an hour. That is $150 of recording time before any other agreed work or charges."
+        "answer": "The minimum is two hours at $75 per hour, or $150 of recording time. Additional production is quoted separately."
       },
       {
         "question": "Will I leave with a finished song?",
@@ -1332,7 +1330,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Artist Development",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/lounge-mural.webp",
+    "image": "/images/editorial/lounge-wide-1280.webp",
     "sections": [
       {
         "heading": "Bring a decision, not just a dream",
@@ -1351,7 +1349,7 @@ export const blogPosts: BlogPost[] = [
       {
         "heading": "Start at Legacy",
         "paragraphs": [
-          "Legacy lists a $99 music business consultation. Owner Matthew Medlock has a Music Business background and runs the studio.",
+          "Legacy lists a $99 music business consultation. The studio confirms the scope and availability by email.",
           "Ask about the topics, duration, and next steps before booking. A consultation can help you consider a plan; it cannot promise an audience or a career outcome."
         ]
       }

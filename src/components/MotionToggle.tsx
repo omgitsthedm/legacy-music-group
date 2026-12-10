@@ -13,7 +13,7 @@ export default function MotionToggle({ className = '' }: { className?: string })
       type="button"
       aria-pressed={paused}
       onClick={() => setPaused(!paused)}
-      className={`inline-flex min-h-[36px] items-center gap-2 font-body text-[0.85rem] text-[rgba(245,240,232,0.66)] transition-colors duration-300 hover:text-[#F5F0E8] ${className}`}
+      className={`inline-flex min-h-[36px] items-center gap-2 font-body text-[0.85rem] text-[rgba(241,234,223,0.66)] transition-colors duration-300 hover:text-[#f1eadf] ${className}`}
     >
       {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
       {paused ? 'Resume motion' : 'Pause motion'}

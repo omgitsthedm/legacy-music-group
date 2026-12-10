@@ -22,7 +22,7 @@ interface Offering {
 const services: Offering[] = [
   {
     title: 'Recording',
-    body: 'Record the parts your project needs: a lead vocal, a band, a voiceover, or a podcast. Tell the team what you want to capture so you can plan the room and session.',
+    body: 'Studio sessions range from close-miked narration and solo vocals to instrument tracking and full-band recording.',
     features: ['Vocal tracking', 'Instrument recording', 'Full band sessions', 'Pro Tools & Logic Pro'],
     image: studioImages.controlRoomConsole,
   },
@@ -83,14 +83,16 @@ export default function ServicesPage() {
       <PageOpener
         eyebrow="What we do"
         title="Studio Services"
-        voice="Record the song, finish the mix, or plan what comes next."
-        body="Recording, mixing, mastering, production and music business support, each priced on the published rate sheet."
+        voice="Music, narration and sound for picture."
+        body="Tracking, mixing and mastering for artists. Voice recording for authors, producers and directors."
         image={studioImages.isoBoothMic}
         shape="pill"
-        object={studioImages.cutMic}
-        objectClass="w-[46%] -right-[8%] -bottom-[4%]"
         secondary={{ to: '/pricing', label: 'See every rate' }}
       />
+      <nav aria-label="Recording disciplines" className="studio-shell mb-12 flex flex-wrap gap-x-8">
+        <Link className="studio-inline-link" to="/music">Music recording</Link>
+        <Link className="studio-inline-link" to="/spoken-word">Spoken-word recording</Link>
+      </nav>
 
       {/* The three kinds of work, each beside a room it happens in */}
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(5rem,11vw,9rem)]">
@@ -102,17 +104,17 @@ export default function ServicesPage() {
                   <Frame image={service.image} shape={i % 2 === 1 ? 'pill' : 'arch'} ring={i === 0} className="aspect-[4/3] w-full sm:aspect-[3/2]" imgClassName={service.focus ?? ''} sizes="(min-width: 1024px) 55vw, 90vw" />
                 </figure>
                 <div className="lg:col-span-5">
-                  <h2 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.04] tracking-[-0.02em] text-[#F5F0E8]">
+                  <h2 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.04] tracking-[-0.02em] text-[#f1eadf]">
                     {service.title}
                   </h2>
-                  <p className="mt-5 font-body text-[1rem] leading-[1.75] text-[rgba(245,240,232,0.72)]">
+                  <p className="mt-5 font-body text-[1rem] leading-[1.75] text-[rgba(241,234,223,0.72)]">
                     {service.body}
                   </p>
-                  <ul className="mt-7 border-t border-[rgba(245,240,232,0.14)]">
+                  <ul className="mt-7 border-t border-[rgba(241,234,223,0.14)]">
                     {service.features.map((feature) => (
                       <li
                         key={feature}
-                        className="border-b border-[rgba(245,240,232,0.14)] py-3 font-body text-[0.95rem] text-[#F5F0E8]"
+                        className="border-b border-[rgba(241,234,223,0.14)] py-3 font-body text-[0.95rem] text-[#f1eadf]"
                       >
                         {feature}
                       </li>
@@ -121,9 +123,9 @@ export default function ServicesPage() {
                   <button
                     type="button"
                     onClick={openBooking}
-                    className="link-underline mt-7 inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#F5F0E8]"
+                    className="link-underline mt-7 inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#f1eadf]"
                   >
-                    Book This Service
+                    Email about this service
                   </button>
                 </div>
               </article>
@@ -133,46 +135,46 @@ export default function ServicesPage() {
       </section>
 
       {/* Genre and format pages, listed like a rate card */}
-      <section className="bg-[#15111C] px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
+      <section className="bg-[#15120f] px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
         <div className="mx-auto max-w-[1400px]">
           <ScrollReveal>
-            <span className="eyebrow text-[#F2B11F]">
-              Specialized
+            <span className="eyebrow text-[#c99b58]">
+              Sessions
             </span>
-            <h2 className="mt-2 max-w-[20ch] font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
-              Genre &amp; format-specific recording
+            <h2 className="mt-2 max-w-[20ch] font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#f1eadf]">
+              Session formats
             </h2>
-            <p className="mt-5 max-w-[36rem] font-body text-[1rem] leading-[1.7] text-[#A9A3B8]">
+            <p className="mt-5 max-w-[36rem] font-body text-[1rem] leading-[1.7] text-[#b8aea0]">
               Plan a rap vocal, R&amp;B track, podcast, voiceover, or music business consultation.
             </p>
           </ScrollReveal>
 
           <ScrollReveal>
-            <ul className="mt-12 border-t border-[rgba(245,240,232,0.14)]">
+            <ul className="mt-12 border-t border-[rgba(241,234,223,0.14)]">
               {genreServices.map((s) => {
                 const photo = describeImage(s.image, s.name)
                 return (
-                  <li key={s.slug} className="border-b border-[rgba(245,240,232,0.14)]">
+                  <li key={s.slug} className="border-b border-[rgba(241,234,223,0.14)]">
                     <Link
                       to={`/services/${s.slug}`}
                       className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-5 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-8 md:grid-cols-[11rem_minmax(0,4fr)_minmax(0,5fr)_minmax(0,2fr)] md:py-6"
                     >
-                      <div className="frame frame-pill row-span-3 aspect-[4/3] self-start bg-[#1F1928] md:row-span-1 md:self-center">
+                      <div className="frame frame-pill row-span-3 aspect-[4/3] self-start bg-[#1b1714] md:row-span-1 md:self-center">
                         <img
                           src={photo.src}
                           alt=""
                           width={photo.width}
                           height={photo.height}
-                          className="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                          className="h-full w-full object-cover studio-image-hover group-hover:scale-[1.05]"
                           loading="lazy"
                           decoding="async"
                         />
                       </div>
-                      <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] text-[#F5F0E8] transition-colors duration-300 group-hover:text-[#F2B11F]">
+                      <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] text-[#f1eadf] transition-colors duration-300 group-hover:text-[#c99b58]">
                         {s.shortName}
                       </h3>
-                      <p className="font-body text-[0.95rem] leading-[1.6] text-[#A9A3B8]">{s.oneLiner}</p>
-                      <p className="font-body text-[0.95rem] font-medium tabular-nums text-[#F5F0E8] md:text-right">
+                      <p className="font-body text-[0.95rem] leading-[1.6] text-[#b8aea0]">{s.oneLiner}</p>
+                      <p className="font-body text-[0.95rem] font-medium tabular-nums text-[#f1eadf] md:text-right">
                         {s.startingPrice}
                       </p>
                     </Link>
@@ -188,11 +190,11 @@ export default function ServicesPage() {
       <section className="px-[clamp(1.25rem,5vw,4rem)] py-[clamp(5rem,11vw,9rem)]">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
           <ScrollReveal>
-            <h2 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
+            <h2 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#f1eadf]">
               Session Rates
             </h2>
-            <p className="mt-5 max-w-[26rem] font-body text-[1rem] leading-[1.7] text-[#A9A3B8]">
-              Published service prices. Confirm the full scope and total with the studio before booking.
+            <p className="mt-5 max-w-[26rem] font-body text-[1rem] leading-[1.7] text-[#b8aea0]">
+              Recording is booked by the hour. Mixing, mastering and production are quoted separately.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <button
@@ -200,11 +202,11 @@ export default function ServicesPage() {
                 onClick={openBooking}
                 className="btn-gold btn-press font-body"
               >
-                Book a session
+                Email the studio
               </button>
               <Link
                 to="/pricing"
-                className="link-underline inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#F5F0E8]"
+                className="link-underline inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#f1eadf]"
               >
                 See full pricing
               </Link>
@@ -214,28 +216,28 @@ export default function ServicesPage() {
           <ScrollReveal delay={60}>
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[rgba(245,240,232,0.28)]">
-                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#A9A3B8]">
+                <tr className="border-b border-[rgba(241,234,223,0.28)]">
+                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#b8aea0]">
                     Service
                   </th>
-                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#A9A3B8]">
+                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#b8aea0]">
                     Rate
                   </th>
-                  <th scope="col" className="pb-3 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#A9A3B8]">
+                  <th scope="col" className="pb-3 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#b8aea0]">
                     Details
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {pricing.map((row) => (
-                  <tr key={row.service} className="border-b border-[rgba(245,240,232,0.14)]">
-                    <th scope="row" className="py-4 pr-4 font-display text-[clamp(1.2rem,2vw,1.6rem)] font-normal leading-[1.15] text-[#F5F0E8]">
+                  <tr key={row.service} className="border-b border-[rgba(241,234,223,0.14)]">
+                    <th scope="row" className="py-4 pr-4 font-display text-[clamp(1.2rem,2vw,1.6rem)] font-normal leading-[1.15] text-[#f1eadf]">
                       {row.service}
                     </th>
-                    <td className="py-4 pr-4 font-body text-[1rem] font-medium tabular-nums text-[#F5F0E8]">
+                    <td className="py-4 pr-4 font-body text-[1rem] font-medium tabular-nums text-[#f1eadf]">
                       {row.withEngineer}
                     </td>
-                    <td className="py-4 font-body text-[0.95rem] text-[#A9A3B8]">{row.withoutEngineer}</td>
+                    <td className="py-4 font-body text-[0.95rem] text-[#b8aea0]">{row.withoutEngineer}</td>
                   </tr>
                 ))}
               </tbody>

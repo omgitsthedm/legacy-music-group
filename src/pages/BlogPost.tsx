@@ -30,8 +30,8 @@ export default function BlogPost() {
   if (!post) {
     return (
       <div className="pt-40 pb-20 text-center px-4">
-        <h1 className="font-display text-3xl text-[#F5F0E8]">Article not found</h1>
-        <Link to="/blog" className="mt-4 inline-block text-[#F2B11F] hover:underline">
+        <h1 className="font-display text-3xl text-[#f1eadf]">Article not found</h1>
+        <Link to="/blog" className="mt-4 inline-block text-[#c99b58] hover:underline">
           Back to journal
         </Link>
       </div>
@@ -70,18 +70,18 @@ export default function BlogPost() {
           <ScrollReveal>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 font-body text-[0.9rem] text-[#A9A3B8] hover:text-[#F5F0E8] transition-colors duration-300 mb-6"
+              className="inline-flex items-center gap-2 font-body text-[0.9rem] text-[#b8aea0] hover:text-[#f1eadf] transition-colors duration-300 mb-6"
             >
               <ChevronLeft size={16} /> All Articles
             </Link>
             <div className="flex items-center gap-3 mb-4">
-              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#F2B11F] font-medium">
+              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#c99b58] font-medium">
                 {post.category}
               </span>
-              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#A9A3B8] flex items-center gap-1">
+              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#b8aea0] flex items-center gap-1">
                 <Clock size={11} /> {post.readMins} min read
               </span>
-              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#A9A3B8]">
+              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#b8aea0]">
                 {new Date(post.datePublished).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
@@ -91,13 +91,13 @@ export default function BlogPost() {
             </div>
             <h1
               data-speakable
-              className="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.1] tracking-[-1.5px] text-[#F5F0E8]"
+              className="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.1] tracking-[-1.5px] text-[#f1eadf]"
             >
               {post.title}
             </h1>
             <p
               data-speakable
-              className="font-body text-[1.1rem] text-[#A9A3B8] mt-4 leading-[1.7]"
+              className="font-body text-[1.1rem] text-[#b8aea0] mt-4 leading-[1.7]"
             >
               {post.excerpt}
             </p>
@@ -108,7 +108,7 @@ export default function BlogPost() {
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-10">
         <div className="mx-auto max-w-[900px]">
           <ScrollReveal>
-            <div className="frame frame-soft aspect-[4/3] bg-[#15111C] sm:aspect-[16/9]">
+            <div className="frame frame-soft aspect-[4/3] bg-[#15120f] sm:aspect-[16/9]">
               <img
                 src={lead.src}
                 alt={lead.alt}
@@ -130,14 +130,14 @@ export default function BlogPost() {
               <section className="space-y-4">
                 <h2
                   data-speakable
-                  className="font-display text-[clamp(1.5rem,2.5vw,1.875rem)] leading-[1.2] text-[#F5F0E8]"
+                  className="font-display text-[clamp(1.5rem,2.5vw,1.875rem)] leading-[1.2] text-[#f1eadf]"
                 >
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((p, j) => (
                   <p
                     key={j}
-                    className="font-body text-[1.05rem] text-[#A9A3B8] leading-[1.8]"
+                    className="font-body text-[1.05rem] text-[#b8aea0] leading-[1.8]"
                   >
                     {p}
                   </p>
@@ -154,7 +154,7 @@ export default function BlogPost() {
             <ScrollReveal className="mb-6">
               <h2
                 data-speakable
-                className="font-display text-[clamp(1.5rem,2.5vw,1.875rem)] text-[#F5F0E8]"
+                className="font-display text-[clamp(1.5rem,2.5vw,1.875rem)] text-[#f1eadf]"
               >
                 FAQ
               </h2>
@@ -170,7 +170,7 @@ export default function BlogPost() {
         <section className="py-12 px-[clamp(1.25rem,5vw,4rem)]">
           <div className="mx-auto max-w-[760px]">
             <ScrollReveal>
-              <h2 className="eyebrow text-[#F2B11F] mb-4">
+              <h2 className="eyebrow text-[#c99b58] mb-4">
                 Related
               </h2>
               <ul className="space-y-2">
@@ -178,7 +178,7 @@ export default function BlogPost() {
                   <li key={r.href}>
                     <Link
                       to={r.href}
-                      className="link-underline inline-flex items-center pb-1 font-body text-[1rem] text-[#F5F0E8]"
+                      className="link-underline inline-flex items-center pb-1 font-body text-[1rem] text-[#f1eadf]"
                     >
                       {r.label}
                     </Link>
@@ -191,13 +191,8 @@ export default function BlogPost() {
       )}
 
       <CloseCall
-        eyebrow="Ready to make your record?"
-        title={<>Choose a service.<br />Book the room.</>}
-        voice="Check the session details, then book with Legacy."
         image={studioImages.bRoomViolet}
         shape="arch"
-        object={studioImages.cutPiano}
-        objectClass="w-[56%] -left-[6%] -bottom-[5%]"
         secondary={{ to: '/blog', label: 'Back to the journal' }}
       />
     </div>

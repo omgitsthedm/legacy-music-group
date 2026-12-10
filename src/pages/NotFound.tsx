@@ -10,14 +10,12 @@ export default function NotFound() {
     <div className="pt-20">
       <PageOpener
         eyebrow="404"
-        title="That room doesn’t exist."
-        voice="The booth does. Try the front door."
-        body="The link may be old or mistyped. Everything on the site is one click from the home page."
+        title="Page unavailable"
+
+        body="This link no longer leads to a page. Visit the homepage or explore the recording rooms."
         image={studioImages.isoBoothWide}
         shape="round"
         focus="object-[50%_50%]"
-        object={studioImages.cutMic}
-        objectClass="w-[44%] -right-[6%] -bottom-[4%]"
         cta="Back to home"
         ctaHref="/"
         secondary={{ to: '/studio', label: 'See the studio' }}

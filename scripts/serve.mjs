@@ -19,7 +19,12 @@ const matches = (pattern, pathname) => pattern.endsWith('*') ? pathname.startsWi
 const server = http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    for (const group of headerGroups) if (matches(group.route, pathname)) for (const [name, value] of Object.entries(group.values)) res.setHeader(name, value);
+    for (const group of headerGroups) if (matches(group.route, pathname)) for (const [name, value] of Object.entries(group.values)) {
+      // This server binds only to 127.0.0.1 over HTTP. Safari otherwise upgrades
+      // local assets to nonexistent HTTPS. Production _headers stay intact.
+      if (name.toLowerCase() === 'strict-transport-security') continue;
+      res.setHeader(name, name.toLowerCase() === 'content-security-policy' ? value.replace(/;?\s*upgrade-insecure-requests/g, '') : value);
+    }
     const redirect = rules.find(([from, , code]) => code.startsWith('3') && matches(from, pathname));
     if (redirect) {
       const [from, to, code] = redirect;

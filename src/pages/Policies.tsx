@@ -21,44 +21,32 @@ export default function Policies() {
       <JsonLd id="policies-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Booking Information', path: '/policies' }])} />
       <PageOpener
         eyebrow="Booking information"
-        title="Confirm details with the studio."
-        voice="Four things to check before you pay."
-        body="Before you pay, confirm the service, session time, amount due, and rules for changes or cancellation. Read Legacy’s published booking terms and ask the team how they apply to your booking."
+        title="Booking information"
+        voice="Session times, payments and changes."
+        body="Review the session details and the studio’s terms before payment. All session times are local to Dallas."
         image={studioImages.controlRoomA}
         shape="soft"
         focus="object-[50%_60%]"
-        object={studioImages.cutOutboard}
-        objectClass="w-[58%] -left-[8%] -bottom-[6%]"
         secondary={{ to: '/terms', label: 'Read booking terms' }}
       />
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
         <div className="mx-auto max-w-[1400px]">
-          <ol className="grid grid-cols-1 border-t border-[rgba(245,240,232,0.14)] sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid grid-cols-1 border-t border-[rgba(241,234,223,0.14)] sm:grid-cols-2 lg:grid-cols-4">
             {checks.map((c, i) => (
-              <li key={c.label} className="reveal border-b border-[rgba(245,240,232,0.14)] py-8 sm:pr-8">
-                <span className="font-voice text-[1.1rem] text-[#F2B11F]">{String(i + 1).padStart(2, '0')}</span>
-                <h2 className="mt-3 font-display text-[1.5rem] font-bold leading-[1.1] tracking-[-0.02em] text-[#F5F0E8]">{c.label}</h2>
-                <p className="mt-3 font-body text-[0.95rem] leading-[1.65] text-[rgba(245,240,232,0.66)]">{c.detail}</p>
+              <li key={c.label} className="reveal border-b border-[rgba(241,234,223,0.14)] py-8 sm:pr-8">
+                <span className="font-voice text-[1.1rem] text-[#c99b58]">{String(i + 1).padStart(2, '0')}</span>
+                <h2 className="mt-3 font-display text-[1.5rem] font-bold leading-[1.1] tracking-[-0.02em] text-[#f1eadf]">{c.label}</h2>
+                <p className="mt-3 font-body text-[0.95rem] leading-[1.65] text-[rgba(241,234,223,0.66)]">{c.detail}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
       <CloseCall
-        eyebrow="Checked?"
-        title={
-          <>
-            Then pick
-            <br />
-            your time.
-          </>
-        }
-        voice="Live openings, Dallas local time."
         image={studioImages.detailFaders}
         shape="pill"
         focus="object-[50%_60%]"
-        object={null}
-        secondary={{ to: '/contact', label: 'Ask the studio first' }}
+        secondary={{ to: '/contact', label: 'Contact details' }}
       />
     </div>
   )
