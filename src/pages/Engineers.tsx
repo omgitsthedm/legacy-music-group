@@ -11,7 +11,7 @@ import { pageColors, usePageColor } from '../lib/page-theme'
 const shapes = ['arch', 'pill', 'pill', 'arch'] as const
 
 export default function Engineers() {
-  usePageColor(pageColors.violet)
+  usePageColor(pageColors.sage)
   useSeo({
     title: 'Engineers',
     description:
@@ -55,13 +55,13 @@ export default function Engineers() {
                       sizes="(min-width: 640px) 45vw, 90vw"
                     />
                     <div className="mt-6 flex items-baseline justify-between gap-6">
-                      <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-[#f1eadf] transition-colors duration-300 group-hover:text-[#c99b58]">
+                      <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-[#342b24] transition-colors duration-300 group-hover:text-[#85452f]">
                         {eng.name}
                       </h2>
-                      <span className="link-live shrink-0 font-body text-[0.95rem] font-medium text-[#f1eadf]">Profile</span>
+                      <span className="link-live shrink-0 font-body text-[0.95rem] font-medium text-[#342b24]">Profile</span>
                     </div>
-                    <p className="eyebrow mt-2 text-[#c99b58]">{eng.specialty}</p>
-                    <p className="mt-3 max-w-[34rem] font-body text-[1rem] leading-[1.65] text-[rgba(241,234,223,0.72)] line-clamp-2">
+                    <p className="eyebrow mt-2 text-[#85452f]">{eng.specialty}</p>
+                    <p className="mt-3 max-w-[34rem] font-body text-[1rem] leading-[1.65] text-[rgba(52,43,36,0.72)] line-clamp-2">
                       {eng.bio}
                     </p>
                   </Link>

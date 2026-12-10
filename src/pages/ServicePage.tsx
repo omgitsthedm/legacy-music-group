@@ -13,7 +13,7 @@ import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../li
 import { describeImage, studioImages } from '../lib/studio-images'
 
 export default function ServicePage() {
-  usePageColor(pageColors.ink2)
+  usePageColor(pageColors.oat)
   const { slug } = useParams()
   const { openBooking } = useContext(BookingContext)
   const service = services.find((s) => s.slug === slug)
@@ -30,8 +30,8 @@ export default function ServicePage() {
   if (!service) {
     return (
       <div className="pt-40 pb-20 text-center px-4">
-        <h1 className="font-display text-3xl text-[#f1eadf]">Service not found</h1>
-        <Link to="/services" className="mt-4 inline-block text-[#c99b58] hover:underline">
+        <h1 className="font-display text-3xl text-[#342b24]">Service not found</h1>
+        <Link to="/services" className="mt-4 inline-block text-[#85452f] hover:underline">
           Back to services
         </Link>
       </div>
@@ -70,20 +70,20 @@ export default function ServicePage() {
           <ScrollReveal>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 font-body text-[0.9rem] text-[#b8aea0] hover:text-[#f1eadf] transition-colors duration-300 mb-6"
+              className="inline-flex items-center gap-2 font-body text-[0.9rem] text-[#655442] hover:text-[#342b24] transition-colors duration-300 mb-6"
             >
               <ChevronLeft size={16} aria-hidden="true" /> All Services
             </Link>
-            <span className="block eyebrow text-[#c99b58]">
+            <span className="block eyebrow text-[#85452f]">
               {service.category === 'recording' ? 'Recording' : service.category === 'production' ? 'Production' : 'Creative Services'}
             </span>
             <h1
               data-speakable
-              className="mt-4 font-display text-[clamp(2.75rem,6vw,5.5rem)] font-extrabold leading-[0.92] text-[#f1eadf]"
+              className="mt-4 font-display text-[clamp(2.75rem,6vw,5.5rem)] font-extrabold leading-[0.92] text-[#342b24]"
             >
               {service.name}
             </h1>
-            <p className="font-voice mt-5 max-w-[32rem] text-[clamp(1.4rem,2.3vw,1.95rem)] leading-[1.22] text-[rgba(241,234,223,0.92)]">
+            <p className="font-voice mt-5 max-w-[32rem] text-[clamp(1.4rem,2.3vw,1.95rem)] leading-[1.22] text-[rgba(52,43,36,0.92)]">
               {service.oneLiner}
             </p>
             <div className="mt-7 flex items-center gap-4 flex-wrap">
@@ -93,8 +93,8 @@ export default function ServicePage() {
               >
                 Email the studio
               </button>
-              <span className="font-body text-[0.9rem] text-[#b8aea0]">
-                Studio rate: <span className="text-[#f1eadf] font-medium">{service.startingPrice}</span>
+              <span className="font-body text-[0.9rem] text-[#655442]">
+                Studio rate: <span className="text-[#342b24] font-medium">{service.startingPrice}</span>
               </span>
             </div>
           </ScrollReveal>
@@ -104,7 +104,7 @@ export default function ServicePage() {
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-12">
         <div className="mx-auto max-w-[900px]">
           <ScrollReveal>
-            <div className="frame frame-arch frame-ring aspect-[4/3] bg-[#15120f] sm:aspect-[16/9]">
+            <div className="frame frame-arch frame-ring aspect-[4/3] bg-[#e8dcc5] sm:aspect-[16/9]">
               <img
                 src={heroImage.src}
                 alt={heroImage.alt}
@@ -122,28 +122,28 @@ export default function ServicePage() {
       <section className="pb-12 px-[clamp(1.25rem,5vw,4rem)]">
         <div className="mx-auto max-w-[800px] space-y-6">
           <ScrollReveal>
-            <p data-speakable className="font-body text-[1.1rem] text-[#f1eadf] leading-[1.7]">
+            <p data-speakable className="font-body text-[1.1rem] text-[#342b24] leading-[1.7]">
               {service.intro}
             </p>
           </ScrollReveal>
           {service.body.map((p, i) => (
             <ScrollReveal key={i} delay={i * 60}>
-              <p className="font-body text-[1rem] text-[#b8aea0] leading-[1.7]">{p}</p>
+              <p className="font-body text-[1rem] text-[#655442] leading-[1.7]">{p}</p>
             </ScrollReveal>
           ))}
         </div>
       </section>
 
       <section className="px-[clamp(1.25rem,5vw,4rem)] py-12">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-6 border-t border-[rgba(241,234,223,0.14)] pt-12 lg:grid-cols-[4fr_8fr]">
-          <h2 data-speakable className="reveal font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#f1eadf]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-6 border-t border-[rgba(52,43,36,0.14)] pt-12 lg:grid-cols-[4fr_8fr]">
+          <h2 data-speakable className="reveal font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#342b24]">
             Plan your session
           </h2>
-          <ul className="reveal max-w-[44rem] divide-y divide-[rgba(241,234,223,0.1)]">
+          <ul className="reveal max-w-[44rem] divide-y divide-[rgba(52,43,36,0.1)]">
             {service.whatsIncluded.map((f) => (
               <li key={f} className="flex items-start gap-4 py-4">
-                <Check size={18} className="mt-1 shrink-0 text-[#c99b58]" aria-hidden="true" />
-                <span className="font-body text-[1.05rem] leading-[1.6] text-[#f1eadf]">{f}</span>
+                <Check size={18} className="mt-1 shrink-0 text-[#85452f]" aria-hidden="true" />
+                <span className="font-body text-[1.05rem] leading-[1.6] text-[#342b24]">{f}</span>
               </li>
             ))}
           </ul>
@@ -156,17 +156,17 @@ export default function ServicePage() {
             <ScrollReveal>
               <h2
                 data-speakable
-                className="eyebrow text-[#c99b58] mb-6"
+                className="eyebrow text-[#85452f] mb-6"
               >
                 Meet the Team
               </h2>
-              <ul className="border-t border-[rgba(241,234,223,0.14)]">
+              <ul className="border-t border-[rgba(52,43,36,0.14)]">
                 {recommendedEngineers.map((eng) => {
                   const photo = describeImage(eng.image, `${eng.name} at Legacy Music Group`)
                   return (
-                    <li key={eng.id} className="border-b border-[rgba(241,234,223,0.14)]">
+                    <li key={eng.id} className="border-b border-[rgba(52,43,36,0.14)]">
                       <Link to={`/engineers/${eng.id}`} className="group flex items-center gap-5 py-4">
-                        <div className="aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-md bg-[#15120f] sm:w-36">
+                        <div className="aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-md bg-[#e8dcc5] sm:w-36">
                           <img
                             src={photo.src}
                             alt={photo.alt}
@@ -178,10 +178,10 @@ export default function ServicePage() {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="font-display text-[1.5rem] leading-[1.1] text-[#f1eadf] transition-colors duration-300 group-hover:text-[#c99b58]">
+                          <h3 className="font-display text-[1.5rem] leading-[1.1] text-[#342b24] transition-colors duration-300 group-hover:text-[#85452f]">
                             {eng.name}
                           </h3>
-                          <p className="mt-1 font-body text-[0.8rem] uppercase tracking-[1px] text-[#b8aea0]">
+                          <p className="mt-1 font-body text-[0.8rem] uppercase tracking-[1px] text-[#655442]">
                             {eng.specialty}
                           </p>
                         </div>
@@ -196,8 +196,8 @@ export default function ServicePage() {
       )}
 
       <section className="px-[clamp(1.25rem,5vw,4rem)] py-12">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-6 border-t border-[rgba(241,234,223,0.14)] pt-12 lg:grid-cols-[4fr_8fr]">
-          <h2 data-speakable className="reveal font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#f1eadf]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-6 border-t border-[rgba(52,43,36,0.14)] pt-12 lg:grid-cols-[4fr_8fr]">
+          <h2 data-speakable className="reveal font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#342b24]">
             Session questions
           </h2>
           <div className="reveal">

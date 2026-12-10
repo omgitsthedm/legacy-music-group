@@ -10,7 +10,7 @@ import { useSeo } from '../lib/seo'
 
 const sessions = {
   music: {
-    heading: 'Music', label: 'Recording & production', path: '/music', color: pageColors.ink,
+    heading: 'Music', label: 'Recording & production', path: '/music', color: pageColors.linen,
     description: 'Vocal tracking, instrument recording, production and mixing in Deep Ellum, Dallas.',
     lead: 'For the song you can’t leave alone.',
     body: 'From the first vocal to the mix you take home. Recording, production and engineering for artists, bands and songwriters in Dallas.',
@@ -24,7 +24,7 @@ const sessions = {
     related: { path: '/spoken-word', label: 'Explore spoken-word recording' },
   },
   speech: {
-    heading: 'Spoken word', label: 'Narration & voice recording', path: '/spoken-word', color: pageColors.umber,
+    heading: 'Spoken word', label: 'Narration & voice recording', path: '/spoken-word', color: pageColors.biscuit,
     description: 'Narration, voiceover and podcast recording in Dallas. Session inquiries for audiobooks, commercials and voice for film and television.',
     lead: 'The story is in the telling.',
     body: 'For the words you’ve written and the voice that brings them to life. Audiobooks, podcasts and voice for picture, recorded in Deep Ellum.',
@@ -51,7 +51,7 @@ export default function Sessions({ type }: { type: keyof typeof sessions }) {
       <div className="journey-shell session-title"><p className="journey-eyebrow">{s.label} · Dallas</p><h1>{s.heading}</h1></div>
       <div className="journey-shell session-opening-grid"><figure className="session-hero-photo"><StudioPhoto name={s.photo} alt={s.caption} priority sizes="(min-width: 900px) 56vw, 100vw" /><figcaption>{s.caption}</figcaption></figure><div className="session-lead"><h2><em>{s.lead}</em></h2><p>{s.body}</p><a className="journey-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a></div></div>
     </section>
-    <section className="session-services" data-scene-color={pageColors.ink2}><div className="journey-shell">{s.notes.map(note => <article key={note.title}><h2>{note.title}</h2><div><p>{note.body}</p>{'link' in note && <Link className="journey-link" to={note.link}>{note.text}</Link>}</div></article>)}</div></section>
-    <section className="session-close" data-scene-color={pageColors.ink}><StudioPhoto name={s.detail} alt={type === 'music' ? 'Control Room A console in evening light.' : 'Microphone and recording screen inside the red vocal booth.'} className="session-detail-photo" sizes="100vw" /><div className="journey-shell session-close-copy"><h2>Plan your<br /><em>session.</em></h2><div><p>{s.inquiry}</p><a className="journey-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a><Link className="journey-link" to={s.related.path}>{s.related.label}</Link></div></div></section>
+    <section className="session-services" data-scene-color={pageColors.oat}><div className="journey-shell">{s.notes.map(note => <article key={note.title}><h2>{note.title}</h2><div><p>{note.body}</p>{'link' in note && <Link className="journey-link" to={note.link}>{note.text}</Link>}</div></article>)}</div></section>
+    <section className="session-close" data-scene-color={pageColors.linen}><StudioPhoto name={s.detail} alt={type === 'music' ? 'Control Room A console in evening light.' : 'Microphone and recording screen inside the red vocal booth.'} className="session-detail-photo" sizes="100vw" /><div className="journey-shell session-close-copy"><h2>Plan your<br /><em>session.</em></h2><div><p>{s.inquiry}</p><a className="journey-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a><Link className="journey-link" to={s.related.path}>{s.related.label}</Link></div></div></section>
   </div>
 }

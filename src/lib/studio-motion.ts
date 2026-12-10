@@ -2,6 +2,49 @@ import { useEffect, type RefObject } from 'react'
 import { onMotionChange, reducedMotion } from './motion'
 import { pageColors, setPageColor } from './page-theme'
 
+/** Scroll and pointer depth for the two real photographic planes; no continuous loop. */
+export function useWarmArrival(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const hero = ref.current?.querySelector<HTMLElement>('.warm-arrival')
+    if (!hero) return
+    let frame = 0, x = 0, y = 0
+    const paint = () => {
+      frame = 0
+      const box = hero.getBoundingClientRect()
+      const still = reducedMotion() || innerWidth < 761
+      const progress = still ? 0 : Math.min(1, Math.max(0, -box.top / Math.max(1, hero.offsetHeight - innerHeight)))
+      hero.style.setProperty('--arrival-p', progress.toFixed(4))
+      hero.style.setProperty('--arrival-x', still ? '0' : x.toFixed(3))
+      hero.style.setProperty('--arrival-y', still ? '0' : y.toFixed(3))
+      hero.dataset.motion = still ? 'still' : 'active'
+      hero.dataset.depth = progress.toFixed(4)
+    }
+    const request = () => { if (!frame) frame = requestAnimationFrame(paint) }
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || reducedMotion()) return
+      const box = hero.getBoundingClientRect()
+      x = (event.clientX - box.left) / box.width - .5
+      y = (event.clientY - box.top) / box.height - .5
+      request()
+    }
+    const leave = () => { x = 0; y = 0; request() }
+    hero.addEventListener('pointermove', move)
+    hero.addEventListener('pointerleave', leave)
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request, { passive: true })
+    const off = onMotionChange(request)
+    paint()
+    return () => {
+      cancelAnimationFrame(frame)
+      off()
+      hero.removeEventListener('pointermove', move)
+      hero.removeEventListener('pointerleave', leave)
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+    }
+  }, [ref])
+}
+
 
 /** Themes follow the section immediately below the header, including reverse scrolling. */
 export function useStudioScenes(ref: RefObject<HTMLElement | null>) {
@@ -17,7 +60,7 @@ export function useStudioScenes(ref: RefObject<HTMLElement | null>) {
         const box = scene.getBoundingClientRect()
         if (box.top <= 82 && box.bottom > 82) active = scene
       }
-      setPageColor(active?.dataset.sceneColor || pageColors.ink)
+      setPageColor(active?.dataset.sceneColor || pageColors.linen)
     }
     const request = () => { if (!frame) frame = requestAnimationFrame(paint) }
     const changes = new MutationObserver(request)
@@ -30,7 +73,7 @@ export function useStudioScenes(ref: RefObject<HTMLElement | null>) {
       changes.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
-      setPageColor(pageColors.ink)
+      setPageColor(pageColors.linen)
     }
   }, [ref])
 }

@@ -9,11 +9,11 @@ import { contact } from '../lib/data'
 import { studioImages } from '../lib/studio-images'
 
 const rowClass =
-  'group flex items-center justify-between gap-6 border-b border-[rgba(241,234,223,0.14)] py-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] font-bold tracking-[-0.02em] text-[#f1eadf] transition-colors duration-300 hover:text-[#c99b58]'
-const iconClass = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgba(241,234,223,0.24)] text-[#c99b58] transition-colors duration-300 group-hover:border-[#c99b58] group-hover:bg-[#c99b58] group-hover:text-[#0b0a08]'
+  'group flex items-center justify-between gap-6 border-b border-[rgba(52,43,36,0.14)] py-6 font-display text-[clamp(1.4rem,2.4vw,2rem)] font-bold tracking-[-0.02em] text-[#342b24] transition-colors duration-300 hover:text-[#85452f]'
+const iconClass = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgba(52,43,36,0.24)] text-[#85452f] transition-colors duration-300 group-hover:border-[#c99b58] group-hover:bg-[#c99b58] group-hover:text-[#0b0a08]'
 
 export default function Events() {
-  usePageColor(pageColors.violetDeep)
+  usePageColor(pageColors.sage)
   useSeo({ title: 'Studio Updates', description: 'Follow Legacy Music Group for current studio updates and event announcements.', path: '/events' })
   return (
     <div className="pt-20">
@@ -27,7 +27,7 @@ export default function Events() {
         shape="soft"
         cta={null}
       >
-        <ul className="mt-10 max-w-[32rem] border-t border-[rgba(241,234,223,0.14)]">
+        <ul className="mt-10 max-w-[32rem] border-t border-[rgba(52,43,36,0.14)]">
           <li>
             <a href={contact.social.instagram} target="_blank" rel="noopener noreferrer" className={rowClass}>
               Follow Instagram <span className={iconClass}><Instagram size={18} aria-hidden="true" /></span>

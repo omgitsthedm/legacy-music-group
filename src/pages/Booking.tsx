@@ -6,7 +6,7 @@ import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 import { contact } from '../lib/data'
 
 export default function Booking() {
-  usePageColor(pageColors.ink)
+  usePageColor(pageColors.linen)
   useSeo({ title: 'Book a Session', description: 'Email the studio at mz@legacymusicgroup.com to arrange a recording session at Legacy Music Group in Dallas.', path: '/book' })
   return (
     <div className="studio-edition">

@@ -49,7 +49,7 @@ function App() {
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <AnalyticsConsent />
       <Dock />
-      <div className="legacy-site min-h-screen text-[#f1eadf]">
+      <div className="legacy-site min-h-screen text-[#342b24]">
         <Navbar />
         <main id="main-content" tabIndex={-1}>
           <Suspense fallback={<PageLoader />}>

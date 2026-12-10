@@ -10,7 +10,7 @@ import { buildBreadcrumbSchema, buildPlaceSchema } from '../lib/schemas'
 import { describeImage, studioImages } from '../lib/studio-images'
 
 export default function NeighborhoodPage() {
-  usePageColor(pageColors.ink2)
+  usePageColor(pageColors.oat)
   const { slug } = useParams()
   const place = neighborhoods.find((n) => n.slug === slug)
 
@@ -67,43 +67,43 @@ export default function NeighborhoodPage() {
       />
 
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(3rem,6vw,5rem)]">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 border-t border-[rgba(241,234,223,0.14)] pt-[clamp(3rem,6vw,5rem)] lg:grid-cols-[4fr_8fr]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-10 border-t border-[rgba(52,43,36,0.14)] pt-[clamp(3rem,6vw,5rem)] lg:grid-cols-[4fr_8fr]">
           <div className="reveal lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow flex items-center gap-2 text-[#c99b58]">
+            <p className="eyebrow flex items-center gap-2 text-[#85452f]">
               <MapPin size={13} aria-hidden="true" />
               From {place.name}
             </p>
-            <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-[#f1eadf]">
+            <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-[#342b24]">
               Visiting from {place.name}
             </h2>
           </div>
           <div className="max-w-[44rem] space-y-6">
-            <p data-speakable className="reveal font-voice text-[clamp(1.35rem,2vw,1.7rem)] leading-[1.3] text-[#f1eadf]">
+            <p data-speakable className="reveal font-voice text-[clamp(1.35rem,2vw,1.7rem)] leading-[1.3] text-[#342b24]">
               {place.intro}
             </p>
             {place.body.map((p, i) => (
-              <p key={i} className="reveal font-body text-[1.05rem] leading-[1.75] text-[rgba(241,234,223,0.72)]">{p}</p>
+              <p key={i} className="reveal font-body text-[1.05rem] leading-[1.75] text-[rgba(52,43,36,0.72)]">{p}</p>
             ))}
           </div>
         </div>
       </section>
 
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
-        <div className="mx-auto max-w-[1400px] border-t border-[rgba(241,234,223,0.14)] pt-10">
-          <h2 data-speakable className="eyebrow reveal text-[#c99b58]">
+        <div className="mx-auto max-w-[1400px] border-t border-[rgba(52,43,36,0.14)] pt-10">
+          <h2 data-speakable className="eyebrow reveal text-[#85452f]">
             Quick reference
           </h2>
           <dl className="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {place.highlights.map((h) => (
-              <div key={h.label} className="reveal border-b border-[rgba(241,234,223,0.14)] py-6 sm:pr-8">
-                <dt className="font-body text-[0.9rem] text-[rgba(241,234,223,0.66)]">{h.label}</dt>
-                <dd className="mt-2 font-display text-[1.2rem] font-bold leading-[1.2] tracking-[-0.015em] text-[#f1eadf]">{h.detail}</dd>
+              <div key={h.label} className="reveal border-b border-[rgba(52,43,36,0.14)] py-6 sm:pr-8">
+                <dt className="font-body text-[0.9rem] text-[#655442]">{h.label}</dt>
+                <dd className="mt-2 font-display text-[1.2rem] font-bold leading-[1.2] tracking-[-0.015em] text-[#342b24]">{h.detail}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-            <Link to="/services" className="link-live font-body text-[0.95rem] font-medium text-[#f1eadf]">See services</Link>
-            <Link to="/pricing" className="link-live font-body text-[0.95rem] font-medium text-[#f1eadf]">See pricing</Link>
+            <Link to="/services" className="link-live font-body text-[0.95rem] font-medium text-[#342b24]">See services</Link>
+            <Link to="/pricing" className="link-live font-body text-[0.95rem] font-medium text-[#342b24]">See pricing</Link>
           </div>
         </div>
       </section>

@@ -31,7 +31,7 @@ const CATEGORY_LABEL: Record<typeof gearList[number]['category'], string> = {
 }
 
 export default function Gear() {
-  usePageColor(pageColors.ink)
+  usePageColor(pageColors.linen)
 
   useSeo({
     title: 'Studio Gear — Console, Microphones, Outboard',
@@ -99,28 +99,28 @@ export default function Gear() {
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
         <div className="mx-auto max-w-[1400px]">
           {grouped.map(({ category, label, items }, gi) => (
-            <div key={category} className="reveal grid grid-cols-1 gap-x-16 gap-y-5 border-t border-[rgba(241,234,223,0.14)] py-10 lg:grid-cols-[5fr_7fr]">
+            <div key={category} className="reveal grid grid-cols-1 gap-x-16 gap-y-5 border-t border-[rgba(52,43,36,0.14)] py-10 lg:grid-cols-[5fr_7fr]">
               <div className="flex items-baseline gap-4">
-                <span className="font-voice text-[1.1rem] text-[#c99b58]">{String(gi + 1).padStart(2, '0')}</span>
-                <h2 data-speakable className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#f1eadf]">
+                <span className="font-voice text-[1.1rem] text-[#85452f]">{String(gi + 1).padStart(2, '0')}</span>
+                <h2 data-speakable className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#342b24]">
                   {label}
                 </h2>
               </div>
-              <ul className="divide-y divide-[rgba(241,234,223,0.1)]">
+              <ul className="divide-y divide-[rgba(52,43,36,0.1)]">
                 {items.map((item) => (
                   <li key={item.name} className="grid grid-cols-1 gap-x-8 gap-y-1 py-4 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
                     <div>
-                      <h3 className="font-display text-[1.15rem] font-bold tracking-[-0.01em] text-[#f1eadf]">{item.name}</h3>
-                      {item.brand && <p className="eyebrow mt-1 text-[#c99b58]">{item.brand}</p>}
+                      <h3 className="font-display text-[1.15rem] font-bold tracking-[-0.01em] text-[#342b24]">{item.name}</h3>
+                      {item.brand && <p className="eyebrow mt-1 text-[#85452f]">{item.brand}</p>}
                     </div>
-                    {item.description && <p className="font-body text-[0.95rem] leading-[1.6] text-[rgba(241,234,223,0.66)]">{item.description}</p>}
+                    {item.description && <p className="font-body text-[0.95rem] leading-[1.6] text-[#655442]">{item.description}</p>}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-          <p className="reveal max-w-[40rem] border-t border-[rgba(241,234,223,0.14)] pt-8 font-body text-[0.95rem] leading-[1.7] text-[rgba(241,234,223,0.66)] lg:ml-auto lg:w-[58%]">
-            <strong className="font-medium text-[#f1eadf]">Availability.</strong> For a particular microphone, plug-in or software version, check availability when arranging the session.
+          <p className="reveal max-w-[40rem] border-t border-[rgba(52,43,36,0.14)] pt-8 font-body text-[0.95rem] leading-[1.7] text-[#655442] lg:ml-auto lg:w-[58%]">
+            <strong className="font-medium text-[#342b24]">Availability.</strong> For a particular microphone, plug-in or software version, check availability when arranging the session.
           </p>
         </div>
       </section>

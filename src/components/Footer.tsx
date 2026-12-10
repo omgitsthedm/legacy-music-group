@@ -5,8 +5,8 @@ import LifiCredit from './LifiCredit'
 import MotionToggle from './MotionToggle'
 import Wordmark from './Wordmark'
 
-const colHeading = 'eyebrow text-[rgba(241,234,223,0.55)]'
-const colLink = 'flex min-h-[36px] items-center font-body text-[0.95rem] text-[rgba(241,234,223,0.78)] transition-colors duration-300 hover:text-[#c99b58]'
+const colHeading = 'eyebrow text-[#655442]'
+const colLink = 'flex min-h-[36px] items-center font-body text-[0.95rem] text-[rgba(52,43,36,0.78)] transition-colors duration-300 hover:text-[#85452f]'
 
 /**
  * The last screen on every page: the studio's line and the booking call,
@@ -16,15 +16,15 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="brand-footer border-t border-[rgba(241,234,223,0.1)] px-[clamp(1.25rem,5vw,4rem)]">
+    <footer className="brand-footer border-t border-[rgba(52,43,36,0.1)] px-[clamp(1.25rem,5vw,4rem)]">
       <div className="mx-auto max-w-[1400px]">
         {/* The map of the site */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[rgba(241,234,223,0.1)] py-12 md:grid-cols-4 lg:grid-cols-[1.3fr_0.8fr_1fr_0.9fr_1.5fr]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[rgba(52,43,36,0.1)] py-12 md:grid-cols-4 lg:grid-cols-[1.3fr_0.8fr_1fr_0.9fr_1.5fr]">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Link to="/" className="inline-flex" aria-label="Back to the home page">
               <Wordmark />
             </Link>
-            <p className="mt-5 max-w-[20rem] font-body text-[0.95rem] leading-[1.65] text-[rgba(241,234,223,0.66)]">
+            <p className="mt-5 max-w-[20rem] font-body text-[0.95rem] leading-[1.65] text-[#655442]">
               Recording, mixing and voice production in Deep Ellum, Dallas.
             </p>
             <div className="mt-6 flex items-center gap-3">
@@ -33,7 +33,7 @@ export default function Footer() {
                 aria-label="Instagram"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(241,234,223,0.2)] text-[rgba(241,234,223,0.78)] transition-colors duration-300 hover:border-[#c99b58] hover:bg-[#c99b58] hover:text-[#0b0a08]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(52,43,36,0.2)] text-[rgba(52,43,36,0.78)] transition-colors duration-300 hover:border-[#c99b58] hover:bg-[#c99b58] hover:text-[#0b0a08]"
               >
                 <Instagram size={16} />
               </a>
@@ -42,7 +42,7 @@ export default function Footer() {
                 aria-label="YouTube"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(241,234,223,0.2)] text-[rgba(241,234,223,0.78)] transition-colors duration-300 hover:border-[#c99b58] hover:bg-[#c99b58] hover:text-[#0b0a08]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(52,43,36,0.2)] text-[rgba(52,43,36,0.78)] transition-colors duration-300 hover:border-[#c99b58] hover:bg-[#c99b58] hover:text-[#0b0a08]"
               >
                 <Youtube size={16} />
               </a>
@@ -103,7 +103,7 @@ export default function Footer() {
           <div>
             <h3 className={colHeading}>Connect</h3>
             <ul className="mt-4">
-              <li className="flex min-h-[36px] items-center font-body text-[0.95rem] leading-[1.4] text-[rgba(241,234,223,0.78)]">
+              <li className="flex min-h-[36px] items-center font-body text-[0.95rem] leading-[1.4] text-[rgba(52,43,36,0.78)]">
                 <span>
                   {contact.addressLine1}
                   <br />
@@ -122,11 +122,11 @@ export default function Footer() {
         </div>
 
         {/* Neighborhoods */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-[rgba(241,234,223,0.1)] py-8 lg:grid-cols-[1.4fr_4fr]">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-[rgba(52,43,36,0.1)] py-8 lg:grid-cols-[1.4fr_4fr]">
           <p className={colHeading}>Serving Dallas–Fort Worth</p>
           <div className="flex flex-wrap gap-x-6 gap-y-1">
             {neighborhoods.map((n) => (
-              <Link key={n.slug} to={`/neighborhoods/${n.slug}`} className="inline-flex min-h-[36px] items-center font-body text-[0.9rem] text-[rgba(241,234,223,0.66)] transition-colors duration-300 hover:text-[#c99b58]">
+              <Link key={n.slug} to={`/neighborhoods/${n.slug}`} className="inline-flex min-h-[36px] items-center font-body text-[0.9rem] text-[#655442] transition-colors duration-300 hover:text-[#85452f]">
                 {n.name}
               </Link>
             ))}
@@ -134,8 +134,8 @@ export default function Footer() {
         </div>
 
         {/* Small print */}
-        <div className="flex flex-col gap-4 border-t border-[rgba(241,234,223,0.1)] py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-body text-[0.85rem] text-[rgba(241,234,223,0.55)]">© {year} Legacy Music Group. All rights reserved.</p>
+        <div className="flex flex-col gap-4 border-t border-[rgba(52,43,36,0.1)] py-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-body text-[0.85rem] text-[#655442]">© {year} Legacy Music Group. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             {[
               { label: 'Policies', href: '/policies' },
@@ -143,7 +143,7 @@ export default function Footer() {
               { label: 'Terms', href: '/terms' },
               { label: 'Studio access', href: '/studio-admin' },
             ].map((link) => (
-              <Link key={link.href} to={link.href} className="inline-flex min-h-[36px] items-center font-body text-[0.85rem] text-[rgba(241,234,223,0.55)] transition-colors duration-300 hover:text-[#f1eadf]">
+              <Link key={link.href} to={link.href} className="inline-flex min-h-[36px] items-center font-body text-[0.85rem] text-[#655442] transition-colors duration-300 hover:text-[#342b24]">
                 {link.label}
               </Link>
             ))}
@@ -152,7 +152,7 @@ export default function Footer() {
         </div>
 
         <div className="flex justify-center pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:justify-start">
-          <LifiCredit size="11px" className="text-[rgba(241,234,223,0.55)] transition-colors duration-300 hover:text-[#c99b58]" />
+          <LifiCredit size="11px" className="text-[#655442] transition-colors duration-300 hover:text-[#85452f]" />
         </div>
       </div>
     </footer>

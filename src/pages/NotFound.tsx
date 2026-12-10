@@ -4,7 +4,7 @@ import { pageColors, usePageColor } from '../lib/page-theme'
 import { studioImages } from '../lib/studio-images'
 
 export default function NotFound() {
-  usePageColor(pageColors.red)
+  usePageColor(pageColors.clay)
   useSeo({ title: 'Page not found', description: 'That page does not exist at Legacy Music Group.', path: '/404', noindex: true })
   return (
     <div className="pt-20">

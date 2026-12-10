@@ -100,7 +100,7 @@ async function setMeta(html, route, title, description, noindex = true) {
   const url = `${site}/${route}`
   const safeTitle = escapeHtml(fullTitle)
   const safeDescription = escapeHtml(description)
-  const openingColor = route === 'spoken-word' ? '#23180f' : '#0b0a08'
+  const openingColor = route === 'spoken-word' ? '#e8d8bc' : '#f1e5cd'
   const robots = noindex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'

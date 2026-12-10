@@ -86,7 +86,7 @@ export default function Navbar() {
         aria-label="Primary"
         className={`studio-navigation fixed top-0 left-0 right-0 z-50 h-20 border-b px-[clamp(1.25rem,5vw,4rem)] transition-colors duration-300 ${
           solid
-            ? 'bg-[var(--page)] border-[rgba(241,234,223,0.1)]'
+            ? 'bg-[var(--page)] border-[rgba(52,43,36,0.1)]'
             : 'bg-transparent border-transparent'
         }`}
       >
@@ -108,8 +108,8 @@ export default function Navbar() {
                 aria-current={isActive(link.href) ? 'page' : undefined}
                 className={`relative font-body text-[0.95rem] tracking-normal py-2 transition-colors duration-300 ${
                   isActive(link.href)
-                    ? 'text-[#f1eadf] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:bg-[#c99b58]'
-                    : 'text-[rgba(241,234,223,0.78)] hover:text-[#f1eadf]'
+                    ? 'text-[#342b24] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:bg-[#c99b58]'
+                    : 'text-[rgba(52,43,36,0.78)] hover:text-[#342b24]'
                 }`}
               >
                 {link.label}
@@ -127,7 +127,7 @@ export default function Navbar() {
             <button
               ref={menuButton}
               type="button"
-              className="lg:hidden text-[#f1eadf] p-2 -mr-2"
+              className="lg:hidden text-[#342b24] p-2 -mr-2"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
@@ -148,16 +148,16 @@ export default function Navbar() {
         }`}
       >
         <div className="flex min-h-full flex-col px-[clamp(1.25rem,5vw,4rem)] pb-[max(2rem,env(safe-area-inset-bottom))] pt-28">
-          <ol className="menu-list flex flex-col border-t border-[rgba(241,234,223,0.14)]">
+          <ol className="menu-list flex flex-col border-t border-[rgba(52,43,36,0.14)]">
             {navLinks.map((link, i) => (
               <li key={link.href} style={{ '--i': i } as CSSProperties}>
                 <Link
                   to={link.href}
                   onClick={() => setMenuOpen(false)}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  className="flex min-h-[68px] items-baseline gap-5 border-b border-[rgba(241,234,223,0.14)] font-display text-[clamp(2.4rem,9vw,3.4rem)] font-extrabold leading-none tracking-[-0.03em] text-[#f1eadf] transition-colors duration-300 hover:text-[#c99b58] aria-[current=page]:text-[#c99b58]"
+                  className="flex min-h-[68px] items-baseline gap-5 border-b border-[rgba(52,43,36,0.14)] font-display text-[clamp(2.4rem,9vw,3.4rem)] font-extrabold leading-none tracking-[-0.03em] text-[#342b24] transition-colors duration-300 hover:text-[#85452f] aria-[current=page]:text-[#85452f]"
                 >
-                  <span className="font-voice text-[1rem] font-normal tracking-normal text-[#c99b58]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-voice text-[1rem] font-normal tracking-normal text-[#85452f]">{String(i + 1).padStart(2, '0')}</span>
                   {link.label}
                 </Link>
               </li>
@@ -174,7 +174,7 @@ export default function Navbar() {
                 key={link.href}
                 to={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="eyebrow inline-flex min-h-[36px] items-center text-[rgba(241,234,223,0.66)] transition-colors duration-300 hover:text-[#f1eadf]"
+                className="eyebrow inline-flex min-h-[36px] items-center text-[#655442] transition-colors duration-300 hover:text-[#342b24]"
               >
                 {link.label}
               </Link>
@@ -182,10 +182,10 @@ export default function Navbar() {
           </div>
           <div className="menu-list mt-auto grid grid-cols-1 gap-x-8 gap-y-6 pt-10 sm:grid-cols-2 sm:items-end" style={{ '--i': navLinks.length + 1 } as CSSProperties}>
             <div>
-              <p className="font-voice text-[1.25rem] leading-[1.3] text-[rgba(241,234,223,0.86)]">
+              <p className="font-voice text-[1.25rem] leading-[1.3] text-[rgba(52,43,36,0.86)]">
                 {contact.addressLine1}, {contact.addressLine2}.
               </p>
-              <a href={`mailto:${contact.email}`} className="link-live mt-3 inline-flex font-body text-[1rem] font-medium text-[#f1eadf]">
+              <a href={`mailto:${contact.email}`} className="link-live mt-3 inline-flex font-body text-[1rem] font-medium text-[#342b24]">
                 Session inquiries
               </a>
             </div>
