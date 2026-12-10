@@ -1,3 +1,17 @@
+# Legacy Music Group — warm studio-material release
+
+## Published December 10, 2026, 3:39 p.m. Phoenix
+
+- Owner-approved warm preview published once to exact site `d04515bf-0eb2-45ae-b71b-2a08dc92391a`.
+- Deploy `6b1b2a0285b9527f0835ce2b`; application source `8a8e41bd66840646546326a22eb26279376813bb`; artifact `11612d5be464b8642ceb9a5ff1ab81395eed5e1255f5c8f39dad1a6a39cce502`.
+- Current visual contract: linen, sage and clay; walnut ink; amplifier grille and microphone mesh; DM Serif Display and Bricolage; layered studio photographs; native scroll and functional Music/Voice selector. The rotating-record version below is historical.
+- Production validation: 21 backend tests and 27 local browser checks passed; 139 protected design/media files match; both dependency audits found zero vulnerabilities. Eight affected live browser checks passed at phone, tablet and desktop widths, including theme synchronization, scroll depth, keyboard dial, gallery, pause motion and no canvas/WebGL load.
+- All 326 static-file comparisons across the live alias and immutable release match. Native installed Chrome verified the homepage, Music, Spoken Word and email-only session page from the public domain. Links use `mz@legacymusicgroup.com`; public copy does not name the individual.
+- Existing public-domain forwarding still ends at the Netlify alias. This design publication is not a direct-domain DNS cutover. No account/DNS change, real booking, charge or outgoing email was made.
+- Source is preserved on GitHub `master` and the release worktree; unrelated canonical working changes remain untouched. One production deployment; zero hosted previews. Receipt: `../evidence/production-release-2026-12-10-warm-materials.json`.
+
+Everything below is retained release history; use the current warm design and the exact release identity above.
+
 # Legacy Music Group — current approved release
 
 ## Published December 10, 2026, 4:02 a.m. Phoenix
