@@ -88,7 +88,7 @@ async function inquiries(request: Request) {
 async function cancelBooking(request: Request, bookingId: string) {
   const active = await session(request, true)
   const result = await withTransaction(async (client) => {
-    const booking = await client.query<{ id: string; status: string; payment_status: string | null }>('SELECT reservation.id,reservation.status,session.payment_status FROM booking_reservations reservation LEFT JOIN stripe_checkout_sessions session ON session.booking_id=reservation.id WHERE reservation.id=$1 FOR UPDATE', [bookingId])
+    const booking = await client.query<{ id: string; status: string; payment_status: string | null }>('SELECT reservation.id,reservation.status,session.payment_status FROM booking_reservations reservation LEFT JOIN stripe_checkout_sessions session ON session.booking_id=reservation.id WHERE reservation.id=$1 FOR UPDATE OF reservation', [bookingId])
     if (!booking.rows[0]) throw new ApiError(404, 'booking_not_found', 'Booking not found.')
     if (booking.rows[0].status === 'cancelled') return booking.rows[0]
     await client.query("UPDATE booking_reservations SET status='cancelled',hold_expires_at=NULL,updated_at=NOW() WHERE id=$1", [bookingId])

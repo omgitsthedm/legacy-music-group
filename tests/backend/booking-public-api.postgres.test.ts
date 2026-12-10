@@ -7,6 +7,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { Pool } from 'pg'
+import { postgresBinaries } from '../support/postgres-binaries.ts'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const migrations = join(root, 'netlify/database/migrations')
@@ -19,11 +20,12 @@ const run = (cmd: string, args: string[]) => new Promise<void>((resolve, reject)
 })
 
 async function postgres() {
+  const binaries = postgresBinaries()
   const directory = await mkdtemp(join(tmpdir(), 'legacy-public-api-'))
   const port = 55_000 + Math.floor(Math.random() * 400)
   const data = join(directory, 'data')
-  await run('/opt/homebrew/bin/initdb', ['-D', data, '-A', 'trust', '-U', 'legacy_test', '--no-locale'])
-  const server = spawn('/opt/homebrew/bin/postgres', ['-D', data, '-h', '127.0.0.1', '-p', String(port)], { stdio: 'ignore' })
+  await run(binaries.initdb, ['-D', data, '-A', 'trust', '-U', 'legacy_test', '--no-locale'])
+  const server = spawn(binaries.postgres, ['-D', data, '-h', '127.0.0.1', '-k', directory, '-p', String(port)], { stdio: 'ignore' })
   const connectionString = `postgres://legacy_test@127.0.0.1:${port}/postgres`
   const pool = new Pool({ connectionString })
   for (let attempt = 0; attempt < 50; attempt += 1) {
