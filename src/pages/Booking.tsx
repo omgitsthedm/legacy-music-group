@@ -12,8 +12,8 @@ export default function Booking() {
     <div className="studio-edition">
       <JsonLd id="booking-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Session inquiries', path: '/book' }])} />
       <section className="studio-shell studio-enquiries">
-        <h1 className="font-display text-[clamp(2.6rem,6vw,6rem)] leading-none">Session inquiries</h1>
-        <p className="mt-6">For availability and an estimate, include your preferred dates, recording format and delivery deadline.</p>
+        <h1 className="font-display text-[clamp(2.6rem,6vw,6rem)] leading-none">Book a session</h1>
+        <p className="mt-6">For a quote or an open date, email us what you want to record, when you can come in and when you need the files.</p>
         <a className="studio-inline-link" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">{contact.email}</a>
       </section>
     </div>

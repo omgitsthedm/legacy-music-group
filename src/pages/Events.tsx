@@ -19,10 +19,9 @@ export default function Events() {
     <div className="pt-20">
       <JsonLd id="events-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Studio Updates', path: '/events' }])} />
       <PageOpener
-        eyebrow="Studio updates"
         title="Studio updates"
 
-        body="Legacy publishes studio news and event announcements on Instagram."
+        body="We post studio news and upcoming events on Instagram."
         image={studioImages.loungeMural}
         shape="soft"
         cta={null}
@@ -30,7 +29,7 @@ export default function Events() {
         <ul className="mt-10 max-w-[32rem] border-t border-[rgba(52,43,36,0.14)]">
           <li>
             <a href={contact.social.instagram} target="_blank" rel="noopener noreferrer" className={rowClass}>
-              Follow Instagram <span className={iconClass}><Instagram size={18} aria-hidden="true" /></span>
+              Legacy on Instagram <span className={iconClass}><Instagram size={18} aria-hidden="true" /></span>
             </a>
           </li>
           <li>

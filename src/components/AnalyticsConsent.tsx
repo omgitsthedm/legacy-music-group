@@ -170,8 +170,8 @@ function currentAdsChoice() {
 }
 
 export default function AnalyticsConsent() {
-  const [initial] = useState(() => currentChoice())
-  const [open, setOpen] = useState(() => !initial.available || initial.value === null)
+  // The first client render matches static HTML. Read saved choices after hydration.
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || []
@@ -179,6 +179,9 @@ export default function AnalyticsConsent() {
     denyAnalytics()
 
     const stored = currentChoice()
+    // Synchronize browser storage after the hydration paint, keeping the server
+    // and initial client trees identical without blocking the opening content.
+    const preferenceFrame = requestAnimationFrame(() => setOpen(!stored.available || stored.value === null))
     if (stored.value === 'granted') {
       const eligible = eligibility(stored.value, stored.available)
       if (eligible) {
@@ -193,7 +196,10 @@ export default function AnalyticsConsent() {
         loadPixel(adsEligibility(storedAds.value, storedAds.available))
       }
       document.addEventListener('click', trackAdsClick)
-      return () => document.removeEventListener('click', trackAdsClick)
+    }
+    return () => {
+      cancelAnimationFrame(preferenceFrame)
+      if (adsOffered) document.removeEventListener('click', trackAdsClick)
     }
   }, [])
 

@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -6,6 +6,10 @@ import path from 'node:path';
 if (process.env.RELEASE_MODE === 'production' && process.env.APPROVED_SITE_ID !== 'd04515bf-0eb2-45ae-b71b-2a08dc92391a') {
   throw new Error('Production requires the exact approved Legacy site ID');
 }
+// Source art remains archived. The flat edition uses inline vectors; do not
+// distribute its retired multi-frame render sheets with the static build.
+for (const name of ['open-large','open-phone','poses-large','poses-phone','seated-large','seated-phone'])
+  await rm(path.join('dist/materials/patch-lead',name+'.webp'),{force:true});
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {

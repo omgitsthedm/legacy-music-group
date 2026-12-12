@@ -1,0 +1,205 @@
+.cord-story { position:relative; isolation:isolate; }
+.legacy-site .cord-story h1 em,.legacy-site .cord-story h2 em { font-family:Fraunces,Georgia,serif; font-weight:440; font-style:italic; letter-spacing:-.055em; }
+.cord-story .print-legend { display:flex; align-items:center; gap:1rem; padding:.65rem .35rem .4rem; font:italic 450 1.03rem/1.35 Fraunces,Georgia,serif; }
+.studio-keys { display:flex; align-items:flex-end; gap:.75rem; flex-wrap:wrap; max-width:22rem; }
+.keys-legend { display:flex; flex-direction:row-reverse; align-items:center; gap:.55rem; color:#f6d8b4; font:italic 450 1rem/1.3 Fraunces,Georgia,serif; padding-bottom:.3rem; }
+.key-lamp { width:6px; height:6px; border-radius:50%; background:#e4a36f; }
+.keybed { position:relative; display:flex; width:clamp(15rem,20vw,18rem); height:96px; padding:0 1px 2px; background:#30252b; border:1px solid #b99479; border-radius:3px 3px 5px 5px; box-shadow:2px 4px 0 #30232b; }
+.keybed button { border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.key-natural { flex:1; border-radius:1px 1px 4px 4px; margin:0 1px; background:linear-gradient(#d5c4a4,#fbefd7 42%,#eadcbe 94%,#b39d7d); }
+.key-sharp { position:absolute; width:44px; height:47px; z-index:2; top:0; transform:translateX(-50%); padding-inline:8px; background:transparent; }
+.key-sharp span { display:block; width:100%; height:100%; background:linear-gradient(#30262a,#413237 69%,#251a20); border-radius:0 0 3px 3px; box-shadow:1px 2px 2px #24171a88; }
+.key-natural:active { background:#dbb786; transform:translateY(1px); }.key-sharp:active span { background:#69404b; transform:translateY(1px); }
+.keybed button:focus-visible { outline:2px solid #a65532; outline-offset:-3px; }
+.studio-keys small { font-size:.85rem; }
+.key-lamp { position:relative; }
+.key-lamp::after { content:""; position:absolute; inset:0; border-radius:inherit; background:#ffedbd; box-shadow:0 0 6px 1px #f7b852; opacity:0; transition:opacity .18s ease-out; }
+.studio-keys[data-ringing] .key-lamp::after { opacity:1; }
+.key-natural[data-note-on] { box-shadow:inset 0 -4px 0 #bd7d4d; }
+.key-sharp[data-note-on] span { box-shadow:inset 0 -3px 0 #be9365; }
+
+/* The photo mounts carry through the session pages and gallery. */
+.session-journey .session-opening { padding-bottom:0; }
+.session-journey .session-opening-grid,.session-journey .session-close-copy,.rooms-journey .rooms-opening,.rooms-journey .rooms-notes .journey-shell { position:relative; z-index:3; }
+.session-journey .session-hero-photo .print-legend { margin-top:.3rem; background:transparent; }
+.session-music .session-hero-photo img { border-radius:4px clamp(3rem,7vw,9rem) 4px 4px; }
+.session-speech .session-hero-photo img { border-radius:clamp(4rem,9vw,10rem) 4px 4px 4px; }
+.session-journey .session-services { padding-bottom:0; }
+.rooms-journey .rooms-gallery-photo button { box-shadow:3px 4px 0 #ae765a; border-radius:3px; }
+.rooms-journey .rooms-gallery-photo-0 button { border-top-right-radius:clamp(2.6rem,5vw,6rem); }
+.rooms-journey .rooms-gallery-photo figcaption { font:italic 450 1.08rem/1.3 Fraunces,Georgia,serif; }
+.legacy-site .brand-opener-photo { border:0; padding:0; background:transparent; box-shadow:none; }
+.legacy-site .brand-opener-photo .frame { border-radius:3px clamp(2.5rem,5.5vw,7rem) 3px 3px; box-shadow:3px 3px 0 #b87653,6px 5px 0 #795267; }
+.legacy-site .brand-opener-photo::after { content:none; }
+
+/* The introductory photos on the inner pages keep their original jump links. */
+.session-journey .session-opening { padding-bottom:clamp(2rem,5vw,5rem); }
+.session-journey .session-services { padding-bottom:clamp(2rem,4vw,4rem); }
+.session-lead .session-contents-link { margin-left:1.15rem; }
+.rooms-journey .rooms-intro a { margin-right:1.15rem; }
+.rooms-intro a,.session-contents-link { display:inline-flex; align-items:center; min-height:44px; }
+.cord-story #session-services,.cord-story #studio-photos { scroll-margin-top:5.25rem; }
+
+/* B Room. Leave the doorway and the piano visible together in the opening print. */
+.recording-walk { --gutter:clamp(1.3rem,5.4vw,6.4rem); --print-width:1560px; }
+.recording-walk .warm-arrival { height:auto; min-height:0; background:var(--studio-linen); }
+.recording-walk .warm-arrival-stage { position:relative; top:auto; display:grid; grid-template-columns:minmax(0,.79fr) minmax(0,1.22fr); grid-template-areas:"heading photograph" "welcome photograph"; grid-template-rows:auto auto; align-content:center; gap:1.2rem clamp(1.5rem,4vw,4rem); width:100%; max-width:var(--print-width); height:auto; min-height:clamp(36rem,86svh,60rem); margin:auto; padding:clamp(6.8rem,9vw,10rem) var(--gutter) clamp(3.2rem,6vw,6.8rem); overflow:visible; }
+.recording-walk .warm-arrival-stage::before { content:none; }
+.recording-walk .warm-arrival-copy { grid-area:heading; position:relative; inset:auto; width:auto; align-self:end; transform:none; }
+.recording-walk .warm-eyebrow { margin:0 0 clamp(.85rem,1.5vw,1.5rem); max-width:none; color:#735947; font-size:.72rem; letter-spacing:.14em; }
+.legacy-site .recording-walk .warm-arrival h1 { font:400 clamp(4.4rem,7.4vw,8.2rem)/.92 'DM Serif Display',Georgia,serif; letter-spacing:-.055em; max-width:none; text-wrap:initial; }
+.legacy-site .recording-walk .warm-arrival h1 span { white-space:nowrap; font-size:.78em; color:var(--studio-copper); }
+.recording-walk .arrival-invite { grid-area:welcome; align-self:start; }
+.recording-walk .warm-arrival-intro { margin:.1rem 0 1.2rem; max-width:37ch; font-size:clamp(1rem,1.4vw,1.21rem); line-height:1.55; color:#574535; }
+.recording-walk .warm-arrival-art { grid-area:photograph; position:relative; inset:auto; align-self:center; width:100%; margin:0; padding:0; height:auto; perspective:none; }
+.arrival-room-window,.mic-window { width:100%; overflow:hidden; background:var(--studio-walnut); }
+.arrival-room-window { aspect-ratio:1.39; border-radius:2px clamp(2.5rem,6vw,6.1rem) 2px 2px; }
+.arrival-room-window img { width:100%; height:100%; object-fit:cover; object-position:54% 55%; transform:scale(1.035) translate3d(calc(var(--arrival-x)*-3px),calc(var(--arrival-p)*-7px),0); }
+.take-caption { display:flex; align-items:baseline; justify-content:space-between; gap:.65rem 1.1rem; padding:0; min-height:46px; border-bottom:1px solid #765a433d; color:#604a38; }
+.take-caption>span { font:italic 450 clamp(.96rem,1.2vw,1.14rem)/1.35 Fraunces,Georgia,serif; }
+.print-link { display:inline-flex; align-items:center; min-height:44px; color:inherit; font:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.25em; }
+.take-caption .print-link { font-size:.95rem; }
+.recording-walk :focus-visible,.desk-chapter :focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.recording-walk .key-space { margin:clamp(1.1rem,2.2vw,2rem) 0 0; min-height:100px; }
+.recording-walk .studio-keys { display:flex; flex-flow:column; align-items:flex-start; gap:.38rem; }
+.recording-walk .keys-legend { justify-content:flex-end; padding:0; color:#745039; font-size:.97rem; }
+.recording-walk .keybed { width:clamp(15rem,17vw,16.5rem); height:94px; box-shadow:1px 2px 0 #604033; }
+.recording-walk .key-sharp { height:45px; }
+.recording-walk .key-lamp { background:#845034; }
+
+/* Booth. The microphone is the big picture. The dial only chooses what you're recording. */
+.recording-walk .mic-chapter { background:var(--studio-plum,#523444); color:#fcf1dd; padding:clamp(3.6rem,7vw,7.5rem) var(--gutter); }
+.mic-spread { max-width:calc(var(--print-width) - 2 * var(--gutter)); margin:auto; display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,.82fr); grid-template-areas:"photo title" "photo controls"; grid-template-rows:min-content min-content; align-content:center; gap:.4rem clamp(2.5rem,7vw,7.2rem); }
+.mic-title { grid-area:title; align-self:end; }
+.recording-walk .mic-title h2,.desk-intro h2,.recording-walk .listen-chapter h2 { font:400 clamp(3.6rem,6.2vw,7rem)/.96 'DM Serif Display',Georgia,serif; letter-spacing:-.045em; margin:0; }
+.mic-title h2 em { display:block; color:#f1c297; }
+.mic-controls { grid-area:controls; align-self:start; }
+.mic-spread .warm-session-photo { grid-area:photo; align-self:center; width:100%; padding:0; height:auto; aspect-ratio:auto; overflow:visible; margin:0; border-radius:0; }
+.mic-window { aspect-ratio:1.51; border-radius:clamp(2.25rem,5vw,5.2rem) 2px 2px 2px; }
+.mic-window img { display:block; position:static; height:100%; width:100%; object-fit:cover; object-position:53% 54%; }
+.mic-spread .take-caption { color:#f4d8bb; border-color:#f4d8bb48; }
+.mic-controls .warm-session-selector { margin:1.2rem 0 .65rem; gap:.9rem; }
+.mic-controls .warm-control { width:72px; height:72px; }
+.mic-controls .warm-dial { inset:10px; }
+.mic-controls .warm-dial span { top:5px; height:11px; }
+.mic-controls .warm-dial-ticks i { transform-origin:50% 36px; height:3px; background:#e6bd9c; }
+.mic-controls .warm-control:focus-within { outline-color:#ffe2b0; }
+.mic-controls .warm-session-options { gap:1.25rem; }
+.mic-controls .warm-session-options button { color:#e5cfc0; min-height:46px; }
+.mic-controls .warm-session-options button[aria-pressed=true] { color:#fff0d9; border-color:#f6bc84; }
+.mic-controls .warm-session-copy h3 { font:500 clamp(1.3rem,2vw,1.85rem)/1.25 'Bricolage Grotesque',Arial,sans-serif; letter-spacing:-.025em; margin:.65rem 0 .45rem; max-width:none; }
+.mic-controls .warm-session-copy p { font-size:clamp(1rem,1.25vw,1.14rem); color:#f3dfd4; max-width:35ch; line-height:1.58; margin:0 0 .4rem; }
+.mic-controls .print-link { color:#ffe4b9; }
+
+/* Desk. The real rack, the wide shot and the close-up share one continuous mount. */
+.desk-chapter { background:var(--studio-oat); color:var(--studio-walnut); padding:clamp(3.4rem,6.2vw,7.2rem) var(--gutter); }
+.desk-intro,.desk-chapter .rack-photo { max-width:calc(var(--print-width) - 2 * var(--gutter)); margin-inline:auto; }
+.desk-intro { display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:clamp(1.4rem,2.8vw,2.9rem); }
+.desk-intro h2 em { color:var(--studio-copper); }
+.desk-intro p { max-width:36ch; font-size:clamp(1rem,1.3vw,1.18rem); line-height:1.54; margin:0; }
+.desk-chapter .rack-photo { margin-block:0; padding:0; background:none; scroll-margin-top:5.7rem; }
+.desk-print { --rack-shadow:#29262a; display:grid; grid-template-columns:minmax(0,2.45fr) minmax(0,1fr); gap:3px; padding:4px; background:var(--rack-shadow); border-radius:3px; }
+.desk-print .rack-window { width:100%; height:100%; min-width:0; margin:0; aspect-ratio:auto; }
+.desk-print .rack-plane { width:100%; height:auto; aspect-ratio:16/9; }
+.desk-side { display:grid; grid-template-rows:minmax(0,1fr) auto; gap:3px; min-width:0; }
+.desk-wide { overflow:hidden; min-height:0; position:relative; }
+.desk-wide img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:55% 58%; }
+.rack-detail { display:flex; flex-direction:column; align-items:start; justify-content:center; gap:0; position:relative; isolation:isolate; overflow:hidden; background:#343033; color:#ddc5a2; padding:clamp(.7rem,1.1vw,1.1rem) 7% .3rem; scroll-margin-top:clamp(10rem,56svh,32rem); }
+.rack-detail::before { content:''; position:absolute; z-index:-1; inset:0; background:url('/materials/grille-cloth.svg') repeat; background-size:10px 10px; opacity:.075; pointer-events:none; }
+.patch-detail-label { font:500 .67rem/1.2 'Bricolage Grotesque',Arial,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+.patch-art { display:block; position:relative; width:100%; aspect-ratio:832/440; pointer-events:none; }
+.patch-art picture,.patch-art img,.patch-film { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.patch-art img { object-fit:contain; }
+.patch-film { visibility:hidden; overflow:hidden; }
+.patch-sprite { display:block; width:400%; height:400%; background-repeat:no-repeat; background-size:100% 100%; }
+.patch-art[data-art="frames"] .patch-film { visibility:visible; }
+.patch-art[data-art="frames"] picture { visibility:hidden; }
+.rack-legend { color:#594634; }
+.rack-legend i { padding-inline:.3rem; font-style:normal; }
+.desk-print .rack-meter-shade,.desk-print .rack-pilot-shade { opacity:0; }
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion-paused]) .desk-print[data-signal="open"] .rack-meter-shade { opacity:.59; }
+ html:not([data-motion-paused]) .desk-print[data-signal="open"] .rack-pilot-shade { opacity:.58; }
+ html:not([data-motion-paused]) .desk-print[data-signal="seated"] .rack-meter-shade { transition:opacity .58s cubic-bezier(.12,.72,.24,1); }
+ html:not([data-motion-paused]) .desk-print[data-signal="seated"] .rack-pilot-shade { transition:opacity .18s ease-out; }
+}
+/* Headphones. A full stop and one direct invitation. */
+.recording-walk .listen-chapter { grid-template-columns:minmax(0,1fr) minmax(0,.94fr); align-items:center; gap:clamp(2rem,8vw,8.5rem); min-height:0; padding:clamp(3.4rem,6.5vw,7.3rem) max(var(--gutter),calc((100% - var(--print-width)) / 2 + var(--gutter))); }
+.recording-walk .listen-chapter h2 { font-size:clamp(4rem,7.1vw,7.8rem); }
+.recording-walk .listen-chapter h2 em { color:#643b2f; }
+.listen-chapter .warm-close-copy>p { max-width:36ch; line-height:1.58; margin:1.1rem 0 1.25rem; }
+.listen-chapter .warm-close-copy>.listen-dates { margin:-.6rem 0 1.25rem; }
+.listen-chapter .last-listen { width:100%; margin:0; }
+.listen-chapter .last-listen img { width:100%; aspect-ratio:1.48; object-fit:cover; object-position:46% 55%; border-radius:2px 2px clamp(2.5rem,6vw,6.4rem) 2px; }
+.booking-terminal { width:fit-content; }
+@media(min-width:761px) and (max-width:1020px){
+ .recording-walk .warm-arrival-stage { column-gap:1.7rem; grid-template-columns:minmax(0,.92fr) minmax(0,1.05fr); }
+ .legacy-site .recording-walk .warm-arrival h1 { font-size:7.8vw; }
+ .arrival-room-window { aspect-ratio:1.02; }
+ .mic-spread { column-gap:2.5rem; }
+ .mic-window { aspect-ratio:1.06; }
+}
+@media(max-width:760px) {
+ .recording-walk { --gutter:clamp(1.18rem,6.4vw,2.75rem); }
+ .recording-walk .warm-arrival-stage { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; grid-template-areas:"heading" "photograph" "welcome"; min-height:0; gap:1.08rem; padding:clamp(5.75rem,14vw,7rem) var(--gutter) clamp(2.5rem,7.8vw,4.3rem); }
+ .recording-walk .warm-arrival-copy>.warm-eyebrow { margin:0 0 .7rem; font-size:.68rem; }
+ .legacy-site .recording-walk .warm-arrival h1 { font-size:clamp(3.2rem,13.5vw,6rem); }
+ .legacy-site .recording-walk .warm-arrival h1 span { font-size:.85em; }
+ .arrival-room-window { aspect-ratio:1.66; border-top-right-radius:clamp(2rem,9vw,3rem); }
+ .recording-walk .warm-arrival-intro { font-size:1.02rem; max-width:40ch; margin:.05rem 0 .9rem; }
+ .recording-walk .key-space { margin:1rem 0 0; min-height:78px; }
+ .recording-walk .studio-keys { flex-flow:row; align-items:center; gap:.85rem; flex-wrap:wrap; }
+ .recording-walk .keys-legend { order:1; }
+ .recording-walk .keybed { width:min(15.1rem,100%); height:94px; }
+ .recording-walk .key-sharp { height:45px; }
+ .mic-spread { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"title" "photo" "controls"; gap:1rem; }
+ .mic-title h2 em { display:inline; }
+ .recording-walk .mic-title h2,.desk-intro h2,.recording-walk .listen-chapter h2 { font-size:clamp(2.95rem,10.2vw,5rem); }
+ .mic-spread .warm-session-photo { width:100%; }
+ .mic-window { aspect-ratio:1.65; }
+ .mic-controls .warm-session-selector { margin:0; }
+ .mic-controls .warm-session-copy h3 { margin:.45rem 0 .25rem; }
+ .mic-controls .warm-session-copy p { max-width:40ch; }
+ .desk-intro { display:block; }
+ .desk-intro p { margin:.85rem 0 0; max-width:40ch; }
+ .recording-walk .listen-chapter { grid-template-columns:1fr; gap:1.45rem; }
+ .listen-chapter .last-listen { width:83%; justify-self:end; grid-row:1; }
+ .listen-chapter .last-listen img { aspect-ratio:1.75; }
+ .listen-chapter .warm-close-copy p { margin:.8rem 0 1rem; }
+ .rooms-journey .rooms-opening { padding-bottom:1.5rem; }
+ .session-lead .session-contents-link { margin-left:.8rem; }
+}
+@media(max-width:680px){
+ .desk-print { display:block; padding:3px; }
+ .desk-print .rack-window { aspect-ratio:1.52; height:auto; }
+ .desk-print .rack-plane { width:auto; height:100%; aspect-ratio:16/9; }
+ .desk-side { grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr); grid-template-rows:auto; margin-top:3px; }
+ .rack-detail { padding:.55rem 6% .2rem; }
+ .patch-detail-label { font-size:.6rem; }
+ .rack-legend { gap:.25rem .6rem; }
+ .rack-legend>span,.rack-legend .print-link { font-size:.88rem; }
+}
+@media(prefers-reduced-motion:reduce){.arrival-room-window img { transform:none; }}
+html[data-motion-paused] .arrival-room-window img { transform:none; }
+@media(scripting:none){.key-space,.mic-controls .warm-session-selector{display:none!important;}}
+
+.recording-walk .entrance-caption { align-items:center; flex-wrap:wrap; gap:0 .85rem; }
+.room-caption-link { display:inline-flex; align-items:center; min-height:44px; color:inherit; font:italic 450 1.06rem/1.3 Fraunces,Georgia,serif; text-decoration:none; }
+.room-caption-link:hover,.room-caption-link:focus-visible { text-decoration:underline; text-underline-offset:.25em; }
+.take-caption>.take-paths { display:inline-flex; gap:clamp(.6rem,2vw,1.55rem); align-items:center; font:400 1rem/1.4 'Bricolage Grotesque',Arial,sans-serif; }
+.take-paths .print-link { color:#70412e; }
+.mic-chapter { scroll-margin-top:3.9rem; }
+.mic-chapter:focus { outline:none; }
+.mic-chapter:focus-visible { outline:2px solid #f5cc91; outline-offset:-4px; }
+.phrase-replay { color:#563322; margin-top:.6rem; padding:0 .2rem 0 0; }
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()) {
+   html:not([data-motion-paused]) .mic-window img { animation:mic-focus linear both; animation-timeline:view(); animation-range:entry 0% cover 70%; }
+   @keyframes mic-focus { from {transform:scale(1.045) translateY(1%);} to {transform:scale(1);} }
+ }
+}
+
+@media(max-width:500px){
+ .recording-walk .studio-keys { flex-flow:column; align-items:flex-start; gap:.28rem; }
+ .recording-walk .keys-legend { order:0; }
+}

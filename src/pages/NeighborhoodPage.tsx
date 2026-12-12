@@ -55,8 +55,7 @@ export default function NeighborhoodPage() {
 
       <PageOpener
         eyebrow={place.driveTime}
-        title={<>Recording for {place.fullName}</>}
-        voice={place.oneLiner}
+        title={place.slug === 'deep-ellum' ? 'The studio on Main Street' : <>Getting here from {place.name}</>}
         image={photo}
         shape="arch"
         focus="object-[50%_40%]"
@@ -71,10 +70,10 @@ export default function NeighborhoodPage() {
           <div className="reveal lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow flex items-center gap-2 text-[#85452f]">
               <MapPin size={13} aria-hidden="true" />
-              From {place.name}
+              Studio location
             </p>
             <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-[#342b24]">
-              Visiting from {place.name}
+              {place.slug === 'deep-ellum' ? 'Finding the entrance' : 'Visiting the studio'}
             </h2>
           </div>
           <div className="max-w-[44rem] space-y-6">

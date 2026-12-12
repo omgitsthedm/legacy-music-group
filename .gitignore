@@ -48,3 +48,5 @@ yarn-error.log*
 # Browser verification artifacts
 test-results/
 playwright-report/
+_qa/
+.legacy-ssr/

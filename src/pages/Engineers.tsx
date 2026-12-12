@@ -1,14 +1,11 @@
 import { Link } from 'react-router-dom'
 import JsonLd from '../components/JsonLd'
-import Frame from '../components/Frame'
 import PageOpener from '../components/PageOpener'
 import { useSeo } from '../lib/seo'
 import { engineers } from '../lib/data'
 import { buildBreadcrumbSchema } from '../lib/schemas'
-import { describeImage, studioImages } from '../lib/studio-images'
+import { studioImages } from '../lib/studio-images'
 import { pageColors, usePageColor } from '../lib/page-theme'
-
-const shapes = ['arch', 'pill', 'pill', 'arch'] as const
 
 export default function Engineers() {
   usePageColor(pageColors.sage)
@@ -30,31 +27,21 @@ export default function Engineers() {
       />
 
       <PageOpener
-        eyebrow="The team"
         title="Meet the Engineers"
-        voice="Tracking, production and technical staff."
         body="Ray Dallas leads tracking and mixing. Wayne works in production and editing. Terry maintains the studio’s recording systems."
-        image={studioImages.teamRay}
+        image={studioImages.controlRoomConsole}
         shape="pill"
         secondary={{ to: '/contact', label: 'Ask who is available' }}
       />
 
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(6rem,12vw,10rem)]">
         <div className="mx-auto max-w-[1400px]">
-          <ul className="grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:gap-x-16">
-            {engineers.filter(e => e.id !== 'matthew').map((eng, i) => {
-              const photo = describeImage(eng.image, `${eng.name} at Legacy Music Group`)
+          <ul className="mx-auto max-w-[900px] border-y border-[#a89b82] divide-y divide-[#a89b82]">
+            {engineers.filter(e => e.id !== 'matthew').map((eng) => {
               return (
-                <li key={eng.id} className={`reveal ${i % 2 === 1 ? 'sm:mt-20' : ''}`}>
-                  <Link to={`/engineers/${eng.id}`} className="group block">
-                    <Frame
-                      image={photo}
-                      shape={shapes[i % shapes.length]}
-                      className="aspect-[4/5] w-full"
-                      imgClassName={`studio-image-hover group-hover:scale-[1.04]`}
-                      sizes="(min-width: 640px) 45vw, 90vw"
-                    />
-                    <div className="mt-6 flex items-baseline justify-between gap-6">
+                <li key={eng.id} className="reveal">
+                  <Link to={`/engineers/${eng.id}`} className="group block py-7 sm:py-9">
+                    <div className="flex items-baseline justify-between gap-6">
                       <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-[#342b24] transition-colors duration-300 group-hover:text-[#85452f]">
                         {eng.name}
                       </h2>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 
 const SITE = {
   name: 'Legacy Music Group',
@@ -16,6 +16,17 @@ export interface SeoOptions {
   ogImage?: string
   ogType?: 'website' | 'article' | 'profile'
   noindex?: boolean
+}
+
+// Each server render owns its capture; no global page state leaks between routes.
+export const SeoCaptureContext = createContext<{ current?: SeoOptions } | null>(null)
+
+export function webpageSchema(options: SeoOptions) {
+  const url = `${SITE.url}${options.path || '/'}`
+  return { '@context': 'https://schema.org', '@type': options.path === '/contact' ? 'ContactPage' : 'WebPage',
+    '@id': `${url}#webpage`, url, name: options.title,
+    description: options.description || SITE.defaultDescription,
+    isPartOf: { '@id': `${SITE.url}/#website` }, about: { '@id': `${SITE.url}/#localbusiness` } }
 }
 
 const setOrCreateMeta = (
@@ -87,9 +98,19 @@ export function applySeo({
   setOrCreateMeta('meta[name="twitter:image"]', 'name', 'twitter:image', fullOgImage)
 
   setOrCreateLink('canonical', url)
+  let page = document.getElementById('jsonld-page')
+  if (!page) {
+    page = document.createElement('script')
+    page.id = 'jsonld-page'
+    page.setAttribute('type', 'application/ld+json')
+    document.head.appendChild(page)
+  }
+  page.textContent = JSON.stringify(webpageSchema({ title, description, path }))
 }
 
 export function useSeo(options: SeoOptions) {
+  const capture = useContext(SeoCaptureContext)
+  if (capture) capture.current = options
   useEffect(() => {
     applySeo(options)
     // eslint-disable-next-line react-hooks/exhaustive-deps

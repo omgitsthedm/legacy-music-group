@@ -3,6 +3,7 @@ import { useEffect, type RefObject } from 'react'
 /** Colors drawn from cloth, wood and metal rather than the studio's colored lights. */
 export const pageColors = {
   linen: '#f1e5cd',
+  plum: '#523444',
   oat: '#e1d5bd',
   sage: '#d5d6bd',
   sand: '#e7d4b1',

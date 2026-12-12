@@ -33,7 +33,7 @@ test('Bookly private payload persists through the import endpoint and remains id
       .replace(/ALTER TABLE booking_reservations ADD CONSTRAINT booking_reservations_no_overlap[\s\S]*?;\n\n/, '')
     await writeFile(join(migrations, '20261208100000_legacy_booking_core.sql'), pgliteCore)
     await writeFile(join(migrations, '20261208110000_import_booking_history.sql'), await readFile(join(root, 'netlify/database/migrations/20261208110000_import_booking_history.sql'), 'utf8'))
-    await run('npx', ['tsx', 'scripts/normalize-bookly-import.mts', '--input-dir', privateDir, '--output', payloadPath])
+    await run(process.execPath, ['--import', 'tsx', 'scripts/normalize-bookly-import.mts', '--input-dir', privateDir, '--output', payloadPath])
     assert.equal((await stat(payloadPath)).mode & 0o777, 0o600)
     const payload = JSON.parse(await readFile(payloadPath, 'utf8')) as Record<string, unknown>
     const bookly = JSON.parse(await readFile(join(privateDir, 'bookly-migration-private.json'), 'utf8')) as { services: Array<{ id: string; title: string; units_min: string; units_max: string }>; staff_services: Array<{ service_id: string }> }
@@ -58,7 +58,7 @@ test('Bookly private payload persists through the import endpoint and remains id
     await db.applyMigrations(migrations)
     process.env.NETLIFY_DB_URL = url
     process.env.BOOKLY_IMPORT_TOKEN = 'local-import-test-token'
-    await run('npx', ['tsx', 'tests/backend/bookly-import-child.mts', url, payloadPath])
+    await run(process.execPath, ['--import', 'tsx', 'tests/backend/bookly-import-child.mts', url, payloadPath])
     const counts = await db.query<{ name: string; count: number }>(`
       SELECT 'staff' AS name, count(*)::int AS count FROM studio_staff UNION ALL
       SELECT 'services', count(*)::int FROM studio_services UNION ALL

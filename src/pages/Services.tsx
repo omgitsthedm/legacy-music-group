@@ -81,10 +81,8 @@ export default function ServicesPage() {
       ))}
 
       <PageOpener
-        eyebrow="What we do"
-        title="Studio Services"
-        voice="Music, narration and sound for picture."
-        body="Tracking, mixing and mastering for artists. Voice recording for authors, producers and directors."
+        title="Studio services"
+        body="We record bands, solo artists and spoken-word sessions. Bring us a finished recording for mixing or mastering."
         image={studioImages.isoBoothMic}
         shape="pill"
         secondary={{ to: '/pricing', label: 'See every rate' }}

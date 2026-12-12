@@ -40,14 +40,14 @@ const assetFiles = await readdir(path.join(dist, 'assets'))
 const chunkFor = (name) => assetFiles.find((f) => f.startsWith(`${name}-`) && f.endsWith('.js'))
 const openerImage = {
   music: 'editorial/b-room-instruments-1280.webp',
-  'spoken-word': 'editorial/vocal-mic-portrait-1280.webp',
+  'spoken-word': 'editorial/vocal-booth-door-1280.webp',
   studio: 'editorial/control-room-day-1280.webp',
   services: 'iso-booth-mic.webp',
-  engineers: 'team-ray.webp',
+  engineers: 'control-room-console.webp',
   gear: 'detail-faders.webp',
   pricing: 'detail-faders.webp',
   blog: 'control-room-night.webp',
-  reviews: 'portraits-wall.webp',
+  reviews: 'editorial/lounge-wide-1280.webp',
   events: 'editorial/lounge-wide-1280.webp',
   contact: 'editorial/control-room-day-1280.webp',
   policies: 'control-room-a.webp',

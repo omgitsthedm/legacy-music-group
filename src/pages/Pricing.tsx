@@ -58,7 +58,6 @@ export default function Pricing() {
       <JsonLd id="pricing-faq" data={buildFaqSchema(pricingFaqs)} />
 
       <PageOpener
-        eyebrow="Published rates"
         title="Pricing"
         voice="Hourly recording, project packages and individual services."
         body="Recording is $75 an hour with a two-hour minimum. Mixing starts at $150, mastering is listed at $30, and the packages below bundle time, mixes, masters and artwork."

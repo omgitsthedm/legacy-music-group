@@ -15,6 +15,12 @@ export const contact = {
   "email": "mz@legacymusicgroup.com",
   "addressLine1": "2815 Main St, Suite A",
   "addressLine2": "Dallas, TX 75226",
+  "latitude": 32.784289,
+  "longitude": -96.782844,
+  "maps": {
+    "google": "https://www.google.com/maps?cid=2313205089437190407",
+    "apple": "https://maps.apple.com/?daddr=2815%20Main%20St%20Suite%20A%2C%20Dallas%2C%20TX%2075226&dirflg=d"
+  },
   "ownerTagline": "Recording and music production at 2815 Main Street in Deep Ellum, Dallas. Vocals, mixing, mastering, and help with the business behind your music.",
   "social": {
     "instagram": "https://www.instagram.com/legacymusicgroup/",
@@ -193,7 +199,7 @@ export const services: Service[] = [
     "category": "recording",
     "oneLiner": "Vocal tracking, doubles and ad-libs.",
     "hero": "/images/iso-booth-mic.webp",
-    "intro": "Record a lead, build the doubles and place ad-libs against the beat in Legacy’s vocal booth. Control Room A handles tracking, editing and mixing.",
+    "intro": "Cut the lead and doubles in the vocal booth, then listen against the beat in Control Room A.",
     "body": [
       "A stereo beat is enough for tracking vocals. Individual stems give the engineer more control at mixdown. Bring lyrics and a rough bounce of the arrangement.",
       "Head engineer Ray Dallas works in tracking, mixing and vocal editing. His engineering credits include Mac Miller, B.o.B, Dorrough and Young Jeezy.",
@@ -240,7 +246,7 @@ export const services: Service[] = [
     "category": "recording",
     "oneLiner": "Lead vocals, harmonies and overdubs.",
     "hero": "/images/vocal-mic.webp",
-    "intro": "R&B sessions can include a lead vocal, stacked harmonies, doubles and overdubs. A rough arrangement helps the engineer plan the order of takes.",
+    "intro": "Bring your instrumental and any harmony ideas. We can track the lead first, then layer the backing vocals.",
     "body": [
       "Start with the lead melody and lyrics. Mark where you want harmonies, doubles, or a spoken line. A rough phone demo can help explain the idea before the session.",
       "Legacy records vocals across genres. Its published equipment list includes a Neumann U 87, an AKG C414, and an Avalon 737. Talk through your voice and the sound you want with the engineer.",
@@ -286,7 +292,7 @@ export const services: Service[] = [
     "category": "creative",
     "oneLiner": "In-studio interviews and conversation.",
     "hero": "/images/control-room-night.webp",
-    "intro": "Legacy records interviews and podcasts in Deep Ellum. Studio time depends on episode length, the number of voices and whether editing is part of the project.",
+    "intro": "We record interviews and podcasts in Deep Ellum. Tell us how many people need a mic and whether you want a raw recording or an edited episode.",
     "body": [
       "Send the team your show format, guest count, planned episode length, and a sample if you have one. Say whether you need audio only or want to discuss video as well.",
       "Recording an episode and editing it are separate tasks. Ask what the quote covers: room time, engineer, edit, music, final files, and any clips you want to share.",
@@ -332,7 +338,7 @@ export const services: Service[] = [
     "category": "creative",
     "oneLiner": "Narration, advertising and voice for picture.",
     "hero": "/images/editorial/vocal-booth-door-1280.webp",
-    "intro": "Legacy records commercial reads and narration in Deep Ellum. A timed script and pronunciation notes help the engineer and talent work to the brief.",
+    "intro": "Bring the script, any names we need to pronounce and the length of the spot. We record commercial voiceover and narration in the booth.",
     "body": [
       "Mark names, pronunciations, and any lines that must fit a time limit. A reference read helps show the pace and tone you want without asking the engineer to guess.",
       "For client work, agree on who will approve the take. If a director needs to listen remotely, ask about the connection and test plan before the session.",
@@ -378,7 +384,7 @@ export const services: Service[] = [
     "category": "creative",
     "oneLiner": "Release planning and music business consultation.",
     "hero": "/images/editorial/lounge-wide-1280.webp",
-    "intro": "A music business consultation covers the decisions around a release, from studio costs to artwork and timing.",
+    "intro": "Use a music business consultation to plan your release budget, artwork and timing.",
     "body": [
       "Music business consultations are available at the studio. Topics can include release planning, budgeting and production.",
       "Bring your music, a short account of what you have released, and the questions you want to cover. Set a budget and a near-term goal before the conversation.",
@@ -749,9 +755,9 @@ export const neighborhoods: Neighborhood[] = [
     "fullName": "Deep Ellum, Dallas",
     "oneLiner": "Record on Main Street.",
     "driveTime": "Studio in Deep Ellum, Dallas",
-    "intro": "Legacy is at 2815 Main St, Suite A, in Deep Ellum. Use this address for your session, whether you are coming to record a verse, finish a mix, or talk through a project.",
+    "intro": "Find us at 2815 Main St, Suite A, in Deep Ellum. If you’re bringing instruments, email ahead about loading in.",
     "body": [
-      "A studio visit has a few moving parts: your start time, the files, the people, and the way into the building. Email the studio to confirm the details before you set out.",
+      "Check the start time in your confirmation and share it with anyone joining the session.",
       "Parking near the studio includes meters and paid lots. Check the posted rules where you park and leave time to reach Suite A. Ask the team about entry and loading gear."
     ],
     "highlights": [
@@ -772,7 +778,7 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Confirm the session, entry, and parking"
       }
     ],
-    "image": "/images/front-door.webp"
+    "image": "/images/editorial/control-room-day-1280.webp"
   },
   {
     "slug": "uptown",
@@ -780,7 +786,7 @@ export const neighborhoods: Neighborhood[] = [
     "fullName": "Uptown Dallas",
     "oneLiner": "From Uptown to a session in Deep Ellum.",
     "driveTime": "Studio in Deep Ellum, Dallas",
-    "intro": "Planning studio time from Uptown Dallas? Legacy records at 2815 Main St, Suite A, in Deep Ellum. Put the session time and address in your calendar before planning the rest of the evening.",
+    "intro": "From Uptown, head to 2815 Main St, Suite A, in Deep Ellum. Use the studio address below for directions on the day of your session.",
     "body": [
       "An after-work session needs a realistic start time. Check the route from your actual address and allow time for parking and arrival.",
       "Have the beat or session files ready before you leave. Send your goals to the studio so you can discuss the work and available times together."
@@ -810,7 +816,7 @@ export const neighborhoods: Neighborhood[] = [
     "fullName": "Bishop Arts District, Dallas",
     "oneLiner": "Studio sessions for Oak Cliff artists and producers.",
     "driveTime": "Studio in Deep Ellum, Dallas",
-    "intro": "For artists coming from Bishop Arts, Legacy offers recording and production across town at its Deep Ellum studio. There is one studio address: 2815 Main St, Suite A, Dallas.",
+    "intro": "Recording sessions take place across town from Bishop Arts at 2815 Main St, Suite A, in Deep Ellum.",
     "body": [
       "If a song brings several people into the room, sort out who needs to attend before you book. Share the guest count and any instruments with the studio.",
       "Bring a demo that shows the parts you want to keep and the ones you want to work on. That is more useful than trying to fit the song into a genre label."
@@ -840,7 +846,7 @@ export const neighborhoods: Neighborhood[] = [
     "fullName": "Plano, TX",
     "oneLiner": "Recording sessions for musicians and narrators from Plano.",
     "driveTime": "Studio in Deep Ellum, Dallas",
-    "intro": "If you are weighing a Dallas session from Plano, start with the work you need done. Legacy offers recording, mixing, mastering, and production at its Deep Ellum address.",
+    "intro": "If you’re coming from Plano, the recording address is 2815 Main St, Suite A, in Dallas. Confirm your session time before making the trip.",
     "body": [
       "Compare the full scope before comparing hourly rates. Does the quote include an engineer, editing, a mix, or just recording time? Ask for the same details from each studio.",
       "Once the session is confirmed, check travel time from your part of Plano. Back up your files and agree on what you will receive, so the trip has a clear purpose."
@@ -870,7 +876,7 @@ export const neighborhoods: Neighborhood[] = [
     "fullName": "Frisco, TX",
     "oneLiner": "Studio sessions for artists from Frisco.",
     "driveTime": "Studio in Deep Ellum, Dallas",
-    "intro": "Coming from Frisco? Give the studio your song list, demos, and priorities before you choose a block of time. Legacy is in Deep Ellum, Dallas, at 2815 Main St, Suite A.",
+    "intro": "Coming from Frisco with a band? Email the lineup and instruments before you book so we can plan setup time. The studio is at 2815 Main St, Suite A, in Deep Ellum.",
     "body": [
       "A longer trip can make it tempting to fit everything into one day. Separate the work you need to record from the mixing and mastering that may follow.",
       "Recording has a two-hour minimum. Discounts start at five-hour blocks. The studio quotes the time needed for the arrangement and personnel."
@@ -900,7 +906,7 @@ export const neighborhoods: Neighborhood[] = [
     "fullName": "Richardson, TX",
     "oneLiner": "Studio sessions for musicians and producers from Richardson.",
     "driveTime": "Studio in Deep Ellum, Dallas",
-    "intro": "Legacy welcomes project enquiries from Richardson at its Deep Ellum recording studio. Share your music, voiceover script, or podcast plan before you reserve time.",
+    "intro": "Your session is in Deep Ellum at 2815 Main St, Suite A. If several people are coming from Richardson, send everyone the same address and confirmed start time.",
     "body": [
       "For a project made partly at home, ask how to prepare the files. Include the software you used, any plugins the session needs, and a rough mix for reference.",
       "Book around the work you need next: a new vocal, a mix, a master, or a consultation. Check the route and parking before you leave Richardson."
@@ -1094,17 +1100,17 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     "slug": "recording-studios-in-deep-ellum-guide",
-    "title": "Recording in Deep Ellum: Plan Your Session",
-    "excerpt": "The address, the files, and the booking details to sort out before a Deep Ellum session.",
+    "title": "Recording in Deep Ellum",
+    "excerpt": "Where to go, what to bring and what to ask before booking.",
     "category": "Neighborhood",
     "datePublished": "2026-05-06",
     "readMins": 3,
-    "image": "/images/front-door.webp",
+    "image": "/images/editorial/control-room-day-1280.webp",
     "sections": [
       {
-        "heading": "Start with the room and the work",
+        "heading": "Choosing a studio",
         "paragraphs": [
-          "A studio name on a map is a starting point. Ask what the room can handle, who will run the session, and which parts of the project the quote covers.",
+          "Ask who will engineer your session, whether the room fits your lineup and which parts of the job the quote covers.",
           "For Legacy Music Group, the address is 2815 Main St, Suite A, Dallas, TX 75226. The studio records vocals, bands, voiceovers, and podcasts, and offers mixing and mastering."
         ]
       },
@@ -1116,9 +1122,9 @@ export const blogPosts: BlogPost[] = [
         ]
       },
       {
-        "heading": "Make a useful shortlist",
+        "heading": "Compare your options",
         "paragraphs": [
-          "Compare the engineer, room, available time, and full project cost. Listen to work that fits what you are making. A name on a gear list cannot tell you how your session will feel.",
+          "Compare the engineer, room, available time, and full project cost. Listen to work that fits what you are making.",
           "The rate sheet covers studio time and production services. The booking estimate sets out the work for each session."
         ]
       }
@@ -1152,7 +1158,7 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "first-studio-session-dallas",
     "title": "Your First Studio Session in Dallas",
-    "excerpt": "Bring the right files, make a short plan, and leave room to listen.",
+    "excerpt": "What to send your engineer before your first session and what to bring on the day.",
     "category": "Getting Started",
     "datePublished": "2026-05-06",
     "readMins": 3,
@@ -1161,12 +1167,12 @@ export const blogPosts: BlogPost[] = [
       {
         "heading": "Pick one clear goal",
         "paragraphs": [
-          "Finish a lead vocal. Record a demo. Capture an interview. A clear goal makes it easier to choose a service and talk about time.",
+          "Tell the engineer what you want to finish that day. Tracking one lead vocal takes a different setup than recording a three-person interview.",
           "Send a rough version or outline to the studio. List the parts you have and the parts you still need."
         ]
       },
       {
-        "heading": "Pack the files before the bag",
+        "heading": "Files to bring",
         "paragraphs": [
           "Bring the latest beat or audio files, lyrics or script, and a reference track. Keep a backup somewhere you can reach. Ask the engineer which format to use.",
           "For a song made in another app, name the app and any plugins. Do not assume every studio can open the original project."
@@ -1215,7 +1221,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     "slug": "rap-recording-dallas",
-    "title": "Rap Recording in Dallas: Choose the Right Session",
+    "title": "Booking a rap vocal session in Dallas",
     "excerpt": "What to ask about the engineer, vocal parts, session time, and final files.",
     "category": "Hip-Hop",
     "datePublished": "2026-05-06",
@@ -1223,7 +1229,7 @@ export const blogPosts: BlogPost[] = [
     "image": "/images/iso-booth-mic.webp",
     "sections": [
       {
-        "heading": "Listen for the work you need",
+        "heading": "How does the engineer mix vocals?",
         "paragraphs": [
           "Listen to an engineer’s examples with your own song in mind. Hear how the lead sits against the beat and how the doubles and ad-libs fit.",
           "Credits can start a conversation. Ask who will be in the room for your session and what that person will handle."
@@ -1272,7 +1278,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     "slug": "mixing-mastering-pricing-dallas",
-    "title": "Mixing and Mastering Prices: Read the Scope",
+    "title": "What a mixing or mastering quote covers",
     "excerpt": "A useful quote tells you what work, revisions, and files the price covers.",
     "category": "Mixing & Mastering",
     "datePublished": "2026-05-06",
@@ -1294,7 +1300,7 @@ export const blogPosts: BlogPost[] = [
         ]
       },
       {
-        "heading": "Agree on the finish line",
+        "heading": "Revisions and final files",
         "paragraphs": [
           "Ask how revisions work, which files you receive, and when they are due. Put a real release deadline in the brief before the work is booked.",
           "Some studios charge by the hour; others quote per song or project. The useful comparison is the full scope and total, not just the first number."
@@ -1325,15 +1331,15 @@ export const blogPosts: BlogPost[] = [
   },
   {
     "slug": "artist-development-dallas-choosing-studio",
-    "title": "Artist Development: Choose the Next Step",
-    "excerpt": "Use a music business consultation to work through a clear set of questions.",
+    "title": "Planning your first release",
+    "excerpt": "What to ask about budget, artwork and release dates in a music business consultation.",
     "category": "Artist Development",
     "datePublished": "2026-05-06",
     "readMins": 3,
     "image": "/images/editorial/lounge-wide-1280.webp",
     "sections": [
       {
-        "heading": "Bring a decision, not just a dream",
+        "heading": "What do you need to decide?",
         "paragraphs": [
           "A finished song can open a new set of questions. What should the next release cost? Which parts can you do yourself? What help do you need?",
           "Write down the decisions you want to make. Bring your music, budget, and any release plans."
@@ -1378,29 +1384,29 @@ export const blogPosts: BlogPost[] = [
   },
   {
     "slug": "inside-legacy-studio",
-    "title": "Inside Legacy: Rooms, Gear, and Session Planning",
-    "excerpt": "Use the published equipment list to ask better questions about your project.",
+    "title": "Inside the recording rooms at Legacy",
+    "excerpt": "The console in Control Room A, the piano in the B Room and the microphones in the vocal booth.",
     "category": "Studio",
     "datePublished": "2026-05-06",
     "readMins": 3,
     "image": "/images/control-room-a.webp",
     "sections": [
       {
-        "heading": "Match the room to the work",
+        "heading": "Choose a room",
         "paragraphs": [
-          "Legacy’s equipment page lists A Room, B Room, a vocal booth, and a lounge. Describe your setup before booking so the team can discuss the space you need.",
+          "The B Room has a piano and guitar, the vocal booth is isolated, and we mix in Control Room A. Tell us who is playing and what they’re bringing.",
           "A solo vocal and a band session need different plans. Share the number of people, instruments, and inputs before you arrive."
         ]
       },
       {
-        "heading": "Ask about the tools that matter",
+        "heading": "Microphones and outboard gear",
         "paragraphs": [
           "The published list includes a Neumann U 87 in the vocal booth, an AKG C414 in B Room, and an Avalon 737 and UA Apollo in A Room.",
           "If your session depends on a specific mic, plugin, or app version, confirm it in advance. A gear list is useful context, not a promise that every item is in every room."
         ]
       },
       {
-        "heading": "Plan the handoff",
+        "heading": "Sending session files",
         "paragraphs": [
           "Ask how to send your files and what the engineer needs to open them. Include a rough mix and a note about any missing parts.",
           "Before the session ends, agree on the files and delivery date. Keep your own backup rather than treating studio storage as your only copy."
@@ -1445,7 +1451,7 @@ export const faqs: FaqItem[] = [
   {
     "category": "Booking",
     "question": "How do I book a session?",
-    "answer": "Use Legacy’s booking page or call (214) 377-9729. Choose your service and check the session details before paying."
+    "answer": "Email mz@legacymusicgroup.com with the type of recording, preferred dates and any reference files. The studio will confirm availability, scope and the booking terms."
   },
   {
     "category": "Pricing",
@@ -1470,7 +1476,7 @@ export const faqs: FaqItem[] = [
   {
     "category": "Payment",
     "question": "Is a deposit or full payment required?",
-    "answer": "Check the payment terms for the booking option you choose. Ask the team to confirm the amount due and the cancellation terms before you pay."
+    "answer": "The studio will confirm the amount due and the payment and cancellation terms in your session arrangement. Email mz@legacymusicgroup.com before making a payment."
   },
   {
     "category": "Location",

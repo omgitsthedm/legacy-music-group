@@ -1,4 +1,5 @@
 import { SITE } from './seo'
+import { contact } from './data'
 
 const BUSINESS = {
   legalName: 'Legacy Music Group',
@@ -53,6 +54,9 @@ export const localBusinessSchema = {
   url: SITE.url,
 
   email: BUSINESS.email,
+  hasMap: contact.maps.google,
+  geo: { '@type': 'GeoCoordinates', latitude: contact.latitude, longitude: contact.longitude },
+  parentOrganization: { '@id': ORG_REF },
   priceRange: BUSINESS.priceRange,
   image: `${SITE.url}/images/og-legacy-studio.jpg`,
   sameAs: BUSINESS.sameAs,
@@ -88,7 +92,7 @@ export const websiteSchema = {
   inLanguage: 'en-US',
 }
 
-// --- FAQ + Speakable -----------------------------------------------------
+// --- FAQ ----------------------------------------------------------------
 
 export interface FaqEntry {
   question: string
@@ -96,8 +100,8 @@ export interface FaqEntry {
 }
 
 /**
- * FAQPage schema with `speakable` selectors so voice assistants can read
- * questions and answers aloud directly from the rendered DOM.
+ * FAQ markup mirrors the same questions and answers shown on the page.
+ * It does not imply eligibility for a Google FAQ rich result.
  */
 export const buildFaqSchema = (entries: FaqEntry[]) => ({
   '@context': 'https://schema.org',

@@ -1,0 +1,88 @@
+/* A session printed across six spreads. The binding is two physical patch leads. */
+.cable-edition { position:relative; --paper-ink:#352b28; --paper-umber:#93583b; }
+.cable-edition .session-folio { margin:0 0 1.15rem; display:flex; align-items:center; gap:.65rem; font:600 .72rem/1.45 'Bricolage Grotesque',sans-serif; letter-spacing:.11em; text-transform:uppercase; color:inherit; }
+.session-folio i { width:1.9rem; height:1px; background:currentColor; opacity:.5; }
+.journey-cables { position:absolute; z-index:3; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; }
+.journey-cables use,.journey-cables path { vector-effect:non-scaling-stroke; }
+.one-lead { --casing:#442d25; --rubber:#ae633b; --glint:#deb08a; }
+.lead-wine { --casing:#39272d; --rubber:#74454a; --glint:#ad7975; }
+.wire-shadow { stroke:#281e1c; stroke-opacity:.22; stroke-width:13; transform:translate(1.7px,3px); }
+.wire-edge { stroke:var(--casing); stroke-width:10.5; }
+.wire-jacket { stroke:var(--rubber); stroke-width:8.2; }
+.wire-sheen { stroke:var(--glint); stroke-width:1.7; opacity:.85; transform:translate(-1.2px,-1.8px); }
+.cable-edition .studio-entry { background:#f1e5cd; color:var(--paper-ink); position:relative; padding:clamp(7.2rem,12svh,11rem) var(--gutter) clamp(5.8rem,12vh,8.5rem); }
+.studio-entry-spread { margin:0 auto; max-width:calc(1560px - var(--gutter)*2); display:grid; grid-template-columns:minmax(0,.69fr) minmax(0,1.27fr); gap:clamp(1.5rem,3vw,4rem); align-items:center; min-height:clamp(26rem,65svh,47rem); }
+.studio-entry-copy { z-index:4; }
+.legacy-site .cable-edition h1 { font:400 clamp(4.2rem,7.25vw,8.7rem)/.91 'DM Serif Display',Georgia,serif; letter-spacing:-.056em; margin:0; }
+.legacy-site .cable-edition h1 em { font:italic 440 .8em/.99 Fraunces,Georgia,serif; letter-spacing:-.061em; color:#864b34; white-space:nowrap; }
+.studio-entry-copy .debut-intro { color:#574539; font-size:clamp(1.05rem,1.4vw,1.27rem); max-width:27ch; margin:1.5rem 0; line-height:1.48; }
+.studio-entry-plate { position:relative; margin:0; min-width:0; }
+.room-frame { position:relative; overflow:hidden; width:100%; aspect-ratio:2048/1365; background:#2e2828; }
+.room-camera { position:absolute; inset:0; transform:scale(var(--camera-scale,1)); transform-origin:72% 62%; }
+.room-camera img { display:block; width:100%; height:100%; object-fit:cover; }
+.room-frame--detail { --camera-scale:2.38; }
+.studio-entry-plate .room-frame { aspect-ratio:16/9; border-radius:2px 2px clamp(1.8rem,4.8vw,4.8rem) 2px; }
+.booth-spread { position:relative; isolation:isolate; padding:0 7.5% 5% 0; }
+.booth-door { width:100%; aspect-ratio:3/2; overflow:hidden; border-radius:clamp(2rem,5vw,4.5rem) 2px 2px 2px; }
+.booth-door img { display:block; width:100%; height:100%; object-fit:cover; }
+.cable-edition .booth-spread .mic-window { position:absolute; right:0; bottom:0; width:30%; aspect-ratio:1.1; border:clamp(3px,.4vw,6px) solid #533b49; border-radius:1px; }
+.cable-edition .warm-arrival-stage { padding-top:clamp(2.5rem,5vw,6rem); padding-bottom:clamp(6.4rem,9vw,9rem); min-height:clamp(31rem,76svh,51rem); }
+.cable-edition .story-b-room { box-shadow:inset 0 1px #71523727; }
+.legacy-site .cable-edition .b-room-heading,.legacy-site .glass-copy h2,.legacy-site .playback-head h2 { font:400 clamp(3.65rem,6.8vw,7.4rem)/.96 'DM Serif Display',Georgia,serif; letter-spacing:-.05em; margin:0; }
+.cable-edition .b-room-heading em,.glass-copy h2 em { color:#7c4d37; }
+.cable-edition .mic-chapter,.cable-edition .desk-chapter { padding-bottom:clamp(6.5rem,9vw,9rem); }
+.cable-edition .mic-title .session-folio { color:#f4dfc8; }
+.glass-chapter { background:#d5d6bd; color:#342f27; padding:clamp(3.6rem,7vw,8rem) var(--gutter) clamp(6.5rem,10vw,9rem); }
+.glass-spread { margin:auto; max-width:calc(1560px - var(--gutter)*2); display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,.8fr); align-items:center; gap:clamp(2.2rem,8vw,9rem); }
+.glass-image { margin:0; }.glass-image img { display:block; width:100%; aspect-ratio:1.45; object-fit:cover; object-position:center 51%; border-radius:clamp(2rem,6vw,5.8rem) 2px 2px 2px; }
+.glass-copy>p:not(.session-folio) { max-width:34ch; margin:1.4rem 0; font-size:clamp(1rem,1.4vw,1.2rem); line-height:1.55; }
+.glass-rule { display:flex; height:1.7rem; gap:4px; align-items:center; opacity:.62; }.glass-rule i { width:2px; height:50%; background:#725040; border-radius:1px; }
+.glass-rule i:nth-child(2n) { height:75%; }.glass-rule i:nth-child(3n) {height:30%}.glass-rule i:nth-child(5){height:100%}
+.cable-edition .desk-intro>.session-folio,.cable-edition .desk-intro .session-folio { margin:0 0 .9rem; font:600 .72rem/1.45 'Bricolage Grotesque',sans-serif; }
+.playback-track { position:relative; background:#342b24; color:#f6e8cd; padding:0 var(--gutter); }
+.playback-track[data-camera=scroll] { height:240svh; min-height:1060px; }
+.playback-view { padding:clamp(3.5rem,8vh,7rem) 0 clamp(5rem,9vh,8rem); }
+.playback-track[data-camera=scroll] .playback-view { position:sticky; top:58px; padding:clamp(1.2rem,3svh,2.7rem) 0 clamp(2.3rem,5svh,4rem); min-height:min(80svh,58rem); display:grid; align-items:center; }
+.playback-layout { width:min(100%,1130px,max(40vw,calc(150svh - 22rem))); margin:auto; }
+.playback-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 2rem; margin-bottom:clamp(.9rem,2vh,1.4rem); }
+.playback-head h2 { color:#f6e8cd; }.playback-head h2 em { color:#e2ac82; }
+.playback-head .session-folio { order:2; color:#e2c8af; }
+.playback-frame { margin:0; }
+.playback-frame .room-frame { border-radius:2px; }
+.playback-frame figcaption { position:relative; display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:.5rem 1.5rem; margin:.65rem 0 .25rem; }
+.playback-frame figcaption>span,.still-first>span { grid-row:1; grid-column:1; font:italic 450 clamp(1.13rem,2vw,1.7rem)/1.3 Fraunces,Georgia,serif; }
+.playback-frame figcaption small { grid-column:2; color:#dbcbb7; font-size:.76rem; }
+.playback-frame .listen-caption-close { opacity:0; }.playback-frame .listen-caption-wide { opacity:1; }
+[data-camera=scroll] .playback-frame .listen-caption-close { opacity:var(--close-caption,1); }
+[data-camera=scroll] .playback-frame .listen-caption-wide { opacity:var(--wide-caption,0); }
+[data-camera=scroll] .still-first { display:none; }
+.still-first { display:grid; gap:.55rem; margin-bottom:2.2rem; }.still-first .room-frame { max-width:76%; }
+.cable-edition .exit-chapter { padding-top:clamp(4rem,7vw,7rem); padding-bottom:clamp(4.5rem,8vw,8rem); }
+.exit-plate { position:relative; justify-self:center; display:grid; place-items:center; width:clamp(6rem,11vw,11rem); aspect-ratio:1.12; padding:.65rem .7rem; border-radius:12px; background:#cd9578; border:1px solid #9c6f54; color:#5d3e31; font:700 .57rem/1.2 'Bricolage Grotesque',sans-serif; letter-spacing:.14em; }
+.exit-jack { display:flex; align-items:center; justify-content:space-around; width:88%; height:1.6rem; }.exit-jack i { width:1.2rem; height:1.2rem; border:3px solid #967c61; border-radius:50%; background:#372720; box-shadow:0 0 0 1px #614c3b,inset 0 0 0 2px #44372c; }
+@media(max-width:900px) and (min-width:761px){.studio-entry-spread{grid-template-columns:.85fr 1.12fr}.legacy-site .cable-edition h1{font-size:7.65vw}}
+@media(max-width:760px){
+ .wire-shadow{stroke-width:8;transform:translate(.8px,1.8px)}.wire-edge{stroke-width:6.6}.wire-jacket{stroke-width:4.8}.wire-sheen{stroke-width:1;transform:translate(-.6px,-1.05px)}
+ .cable-edition .studio-entry { padding:6.2rem var(--gutter) 4.7rem; }
+ .studio-entry-spread { grid-template-columns:minmax(0,1fr); min-height:0; gap:1.4rem; }.studio-entry-copy .session-folio{margin-bottom:.92rem}
+ .legacy-site .cable-edition h1{font-size:clamp(3.8rem,12vw,6rem)}.studio-entry-copy .debut-intro{margin:.8rem 0 1.05rem;font-size:1.04rem;max-width:34ch}
+ .playback-layout{width:100%}.studio-entry-plate .room-frame {aspect-ratio:16/9}.studio-entry-plate figcaption{font-size:.87rem}
+ .cable-edition .warm-arrival-stage { min-height:0; padding-top:2.9rem; padding-bottom:5.2rem; }
+ .legacy-site .cable-edition .b-room-heading,.legacy-site .glass-copy h2,.legacy-site .playback-head h2 { font-size:clamp(3.05rem,10.2vw,5.5rem); }
+ .cable-edition .mic-chapter,.cable-edition .desk-chapter {padding-bottom:5.3rem}
+ .glass-chapter{padding-block:3.2rem 5.3rem}.glass-spread{grid-template-columns:minmax(0,1fr);gap:1.5rem}.glass-copy{grid-row:1}.glass-image{margin-left:8%}.glass-image img{aspect-ratio:1.77}.glass-rule{display:none}
+ .playback-track[data-camera=scroll] {height:200svh;min-height:760px}.playback-track[data-camera=scroll] .playback-view{top:64px;min-height:65svh}.playback-view{padding:3.4rem 0 4.75rem}
+ .playback-head{display:block}.playback-head .session-folio{margin-bottom:.7rem}.playback-frame figcaption{display:grid;grid-template-columns:1fr;row-gap:.32rem}.playback-frame figcaption small{grid-row:2;grid-column:1;font-size:.68rem}
+ .cable-edition .exit-chapter {grid-template-columns:minmax(0,1fr);padding-bottom:3.5rem}.exit-plate{justify-self:end;margin:0 .45rem .45rem 0;width:6.3rem;}
+}
+@media(max-height:670px) and (min-width:761px){.playback-track[data-camera=scroll] .playback-view{padding-block:1rem 3rem;top:50px}.playback-layout{max-width:min(85vw,135vh)}.playback-head h2{font-size:2.8rem}}
+@media(prefers-reduced-motion:reduce){.playback-track[data-camera=scroll] .playback-view{position:relative}.playback-track[data-camera=scroll]{height:auto;min-height:0}}
+.studio-entry-plate figcaption small { max-width:52%; text-align:right; letter-spacing:.04em; }
+.playback-track[data-camera=prints] .playback-frame > .room-frame { --camera-scale:1; }
+.cable-edition .exit-chapter .warm-close-copy>.session-folio { max-width:none; font-size:.7rem; }
+@media(max-width:700px){.room-frame--detail{--camera-scale:2.22;}.booth-spread{padding-right:6%;}}
+.wire-guide{stroke:#795749;stroke-width:2;opacity:0}.journey-cables[data-draw=follow] .wire-guide{opacity:.23}
+.moving-plug{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.moving-plug,.wire-guide{display:none}}
+
+.studio-entry-plate figcaption,.glass-image figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;color:#5a4636;margin:.52rem 0 0;font:italic 450 1.02rem/1.3 Fraunces,Georgia,serif}.studio-entry-plate figcaption small{font:600 .64rem/1.6 "Bricolage Grotesque",sans-serif;letter-spacing:.09em}

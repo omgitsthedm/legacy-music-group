@@ -20,9 +20,7 @@ export default function Policies() {
     <div className="pt-20">
       <JsonLd id="policies-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Booking Information', path: '/policies' }])} />
       <PageOpener
-        eyebrow="Booking information"
         title="Booking information"
-        voice="Session times, payments and changes."
         body="Review the session details and the studio’s terms before payment. All session times are local to Dallas."
         image={studioImages.controlRoomA}
         shape="soft"

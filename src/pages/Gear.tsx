@@ -6,7 +6,7 @@ import { useSeo } from '../lib/seo'
 import { pageColors, usePageColor } from '../lib/page-theme'
 import { gearList } from '../lib/data'
 import { studioImages } from '../lib/studio-images'
-import { buildBreadcrumbSchema, buildProductSchema, buildItemListSchema } from '../lib/schemas'
+import { buildBreadcrumbSchema, buildItemListSchema } from '../lib/schemas'
 
 const CATEGORY_ORDER: Array<typeof gearList[number]['category']> = [
   'console',
@@ -71,23 +71,10 @@ export default function Gear() {
           gearList.map((g) => ({ name: g.name, url: '/gear' })),
         )}
       />
-      {gearList.map((g, i) => (
-        <JsonLd
-          key={g.name}
-          id={`gear-${i}`}
-          data={buildProductSchema({
-            name: g.name,
-            brand: g.brand,
-            category: g.category,
-            description: g.description,
-          })}
-        />
-      ))}
 
       <PageOpener
-        eyebrow="Inside the room"
         title="Studio Gear"
-        voice="Avid C24. Pro Tools. Avalon and Apollo in the rack."
+        voice="We track in Pro Tools on an Avid C24. Here’s what’s in the rack and the mic locker."
         body="A useful session starts with the right setup. This follows Legacy’s published gear list; ask about the tools your project needs."
         image={studioImages.detailFaders}
         shape="pill"

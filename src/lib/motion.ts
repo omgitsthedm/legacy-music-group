@@ -37,9 +37,10 @@ export function setMotionPaused(paused: boolean) {
 }
 
 export function useMotionPaused(): [boolean, (paused: boolean) => void] {
-  const [paused, setPaused] = useState(() => (typeof window === 'undefined' ? false : pausedByVisitor()))
+  const [paused, setPaused] = useState(false)
   useEffect(() => {
     const sync = () => setPaused(pausedByVisitor())
+    sync()
     window.addEventListener(EVENT, sync)
     return () => window.removeEventListener(EVENT, sync)
   }, [])

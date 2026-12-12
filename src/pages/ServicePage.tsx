@@ -162,21 +162,9 @@ export default function ServicePage() {
               </h2>
               <ul className="border-t border-[rgba(52,43,36,0.14)]">
                 {recommendedEngineers.map((eng) => {
-                  const photo = describeImage(eng.image, `${eng.name} at Legacy Music Group`)
                   return (
                     <li key={eng.id} className="border-b border-[rgba(52,43,36,0.14)]">
                       <Link to={`/engineers/${eng.id}`} className="group flex items-center gap-5 py-4">
-                        <div className="aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-md bg-[#e8dcc5] sm:w-36">
-                          <img
-                            src={photo.src}
-                            alt={photo.alt}
-                            width={photo.width}
-                            height={photo.height}
-                            className="h-full w-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
                         <div className="min-w-0 flex-1">
                           <h3 className="font-display text-[1.5rem] leading-[1.1] text-[#342b24] transition-colors duration-300 group-hover:text-[#85452f]">
                             {eng.name}

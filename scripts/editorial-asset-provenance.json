@@ -21,5 +21,39 @@
     "keyboard-controller",
     "portrait-corridor",
     "portrait-gallery"
-  ]
+  ],
+  "listeningArchiveStudy": {
+    "status": "Superseded and removed from the rendered site. Original sources remain in the client archive.",
+    "source": "Legacy WordPress media archive / 2020 / 09 / IMG_8148-Edit.jpeg",
+    "originalSha256": "5cde679bfbd5ccbb7862aa68fb1b7d3f41254600978ff0fc6a0e4f84bf10bd24",
+    "derivatives": "Six responsive, upper-frame WebP crops of the same photograph. Two people pictured. No edits to faces and no claims about their names, roles, or a specific project. The lower shirt marking is outside both crops.",
+    "graphics": "Headphones are an original separate SVG study of the studio over-ear headset in DSC01873.jpg; visible captions distinguish the illustration. It fades during the pullback, leaving the original photograph."
+  },
+  "propertyTour": {
+    "status": "Local preview only",
+    "method": "Straight proportional resizes of the studio’s own photographs. The playback crop changes with scrolling. No people added, image generation or compositing.",
+    "photographs": [
+      {
+        "source": "control-console-angle.jpg",
+        "sourceSha256": "638d6c7ffa7b157338946e61060b095519a0090119976621fdcb3e8bb0a7af7d",
+        "webImages": [
+          "images/property/control-room-entry-1200.webp",
+          "images/property/control-room-entry-1600.webp",
+          "images/property/control-room-entry-1920.webp",
+          "images/property/control-room-entry-480.webp",
+          "images/property/control-room-entry-780.webp"
+        ]
+      },
+      {
+        "source": "control-room-day.jpg",
+        "sourceSha256": "c0bdf52423dc30187ed2ce4440a343feb96e1608015eeee9cd464bdb9f159839",
+        "webImages": [
+          "images/property/control-room-wide-1440.webp",
+          "images/property/control-room-wide-2048.webp",
+          "images/property/control-room-wide-640.webp",
+          "images/property/control-room-wide-960.webp"
+        ]
+      }
+    ]
+  }
 }

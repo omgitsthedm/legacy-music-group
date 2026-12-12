@@ -255,3 +255,42 @@ html[data-motion-paused] .warm-arrival { height:auto; min-height:0; }
 html[data-motion-paused] .warm-arrival-stage { position:relative; }
 html[data-motion-paused] .warm-arrival-room,html[data-motion-paused] .warm-arrival-detail,html[data-motion-paused] .warm-arrival-copy { transform:none!important; }
 html[data-motion-paused] .legacy-site * { animation:none!important; transition:none!important; }
+
+/* Homepage details. */
+.warm-arrival-copy h1 { font-size:clamp(3.2rem,6.2vw,7rem); max-width:12ch; text-wrap:balance; }
+.warm-arrival-intro { max-width:34ch; text-wrap:pretty; }
+.warm-grille-rail { height:30px; }
+/* One photograph, framed like a plate in the studio tour. The window crops
+   the whole plane, keeping each lamp registered to the original photograph. */
+.rack-photo { margin:0; padding:clamp(1.75rem,3.8vw,4rem) 5% clamp(1rem,2.2vw,2rem); background:var(--studio-oat); color:var(--studio-walnut); scroll-margin-top:5rem; }
+.rack-window,.rack-caption { max-width:1450px; margin-inline:auto; }
+.rack-window { position:relative; display:grid; place-items:center; grid-template: minmax(0,1fr) / minmax(0,1fr); aspect-ratio:2.45; overflow:hidden; background:var(--studio-walnut); }
+.rack-plane { position:relative; width:100%; aspect-ratio:16/9; }
+.rack-plane img,.rack-lamps { display:block; position:absolute; inset:0; width:100%; height:100%; }
+.rack-lamps { pointer-events:none; }
+.rack-meter-shade,.rack-pilot-shade { opacity:0; }
+.rack-caption { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem 1.2rem; flex-wrap:wrap; padding-top:clamp(.55rem,1.3vw,1.25rem); }
+.rack-caption>span { font:400 clamp(1.2rem,2vw,2rem)/1.2 'DM Serif Display',Georgia,serif; letter-spacing:-.02em; }
+.rack-caption .warm-link { display:inline-flex; align-items:center; min-height:44px; margin:0; padding:0; border:0; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.32em; font-size:1rem; }
+.rack-caption a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:680px) {
+ .rack-window { aspect-ratio:4/3; }
+ .rack-plane { width:auto; height:100%; }
+ .rack-caption { gap:0 .85rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ html:not([data-motion-paused]) [data-lamps="ready"] .rack-meter-shade { opacity:.78; }
+ html:not([data-motion-paused]) [data-lamps="ready"] .rack-pilot-shade { opacity:.84; }
+ html:not([data-motion-paused]) [data-lamps="warm"] .rack-meter-shade { animation:rack-meter-on 1.65s ease-in-out both; }
+ html:not([data-motion-paused]) [data-lamps="warm"] .rack-pilot-shade { animation:rack-pilots-on .45s ease-out both; }
+}
+@keyframes rack-meter-on { from { opacity:.78; } to { opacity:0; } }
+@keyframes rack-pilots-on { from { opacity:.84; } to { opacity:0; } }
+/* Content is present on the first paint. Route changes never hide an entire page. */
+.page-enter { animation:none!important; opacity:1!important; transform:none!important; }
+@supports (animation-timeline:scroll()) {
+ nav[aria-label="Primary"]::after { content:''; position:absolute; inset:auto 0 0; height:2px; background:#85452f; transform-origin:left; animation:studio-reading-progress linear both; animation-timeline:scroll(root block); }
+ @keyframes studio-reading-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+}
+@media(prefers-reduced-motion:reduce) { nav[aria-label="Primary"]::after { animation:none; } }
+html[data-motion-paused] nav[aria-label="Primary"]::after { animation:none; }

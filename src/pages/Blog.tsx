@@ -42,7 +42,6 @@ export default function Blog() {
       />
 
       <PageOpener
-        eyebrow="Journal"
         title="Studio journal"
         voice="Notes on recording, arranging a session and preparing files for a mix."
         body="Short, practical writing from the Legacy team for your next session."
@@ -100,7 +99,7 @@ export default function Blog() {
       </section>
 
       <CloseCall
-        image={studioImages.portraitsWall}
+        image={studioImages.bRoomKeys}
         shape="arch"
         focus="object-[50%_40%]"
         secondary={{ to: '/pricing', label: 'See every rate' }}

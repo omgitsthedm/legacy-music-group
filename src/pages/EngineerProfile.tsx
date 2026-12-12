@@ -9,7 +9,7 @@ import { useSeo } from '../lib/seo'
 import { pageColors, usePageColor } from '../lib/page-theme'
 import { engineers, services, type Service } from '../lib/data'
 import { buildPersonSchema, buildBreadcrumbSchema } from '../lib/schemas'
-import { describeImage, studioImages } from '../lib/studio-images'
+import { studioImages } from '../lib/studio-images'
 
 // Precomputed map keyed by slug — O(1) lookup instead of services.find()
 // inside the engineer.serviceSlugs.map() (suppresses N+1 false positive
@@ -46,7 +46,12 @@ export default function EngineerProfile() {
     )
   }
 
-  const photo = describeImage(engineer.image, `${engineer.name} at Legacy Music Group`)
+  const plate = engineer.id === 'wayne'
+    ? { photo:studioImages.bRoomKeys, label:'The piano and guitar in the B Room' }
+    : engineer.id === 'terry'
+      ? { photo:studioImages.outboardRack, label:'The outboard rack in Control Room A' }
+      : { photo:studioImages.controlRoomConsole, label:'The console in Control Room A' }
+  const { photo } = plate
 
   return (
     <div className="pt-20">
@@ -70,7 +75,7 @@ export default function EngineerProfile() {
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-3">
+            <figure className="lg:col-span-3">
               <div className="frame frame-arch frame-ring aspect-[4/3] bg-[#e8dcc5]">
                 <img
                   src={photo.src}
@@ -82,7 +87,8 @@ export default function EngineerProfile() {
                   decoding="async"
                 />
               </div>
-            </div>
+              <figcaption className="mt-2 font-voice italic text-[#655442]">{plate.label}</figcaption>
+            </figure>
             <div className="lg:col-span-2 space-y-6">
               <ScrollReveal>
                 <span className="eyebrow text-[#85452f]">

@@ -15,10 +15,8 @@ export default function Reviews() {
     <div className="pt-20">
       <JsonLd id="reviews-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Selected Studio Feedback', path: '/reviews' }])} />
       <PageOpener
-        eyebrow="Studio feedback"
         title="Client reviews"
-        voice="Selected comments from studio clients."
-        image={studioImages.portraitsWall}
+        image={studioImages.loungeMural}
         shape="arch"
         focus="object-[50%_40%]"
         cta={null}

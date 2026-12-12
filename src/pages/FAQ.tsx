@@ -22,9 +22,7 @@ export default function FAQ() {
       <section className="overflow-x-clip px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(3rem,7vw,6rem)] pt-[clamp(3rem,7vw,6rem)]">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-20 gap-y-12 lg:grid-cols-[5fr_7fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow text-[#85452f]">Answers</p>
             <h1 className="mt-4 font-display text-[clamp(3rem,7.4vw,7rem)] font-extrabold leading-[0.9] text-[#342b24]">Studio FAQ</h1>
-            <p className="font-voice mt-6 max-w-[26rem] text-[clamp(1.4rem,2.3vw,1.95rem)] leading-[1.22] text-[rgba(52,43,36,0.92)]">Planning a session</p>
             <p className="mt-5 max-w-[30rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(52,43,36,0.72)]">Recording rates, file preparation and visiting the studio.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link to="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request" className="btn-gold btn-press font-body" data-legacy-event="booking_start">Email about a session</Link>

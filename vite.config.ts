@@ -8,6 +8,7 @@ const siteOrigin = productionRelease ? 'https://legacymusicgroup.com' : 'https:/
 // https://vite.dev/config/
 export default defineConfig({
   base: './',
+  build: { target: 'es2022' },
   define: {
     'import.meta.env.VITE_RELEASE_MODE': JSON.stringify(productionRelease ? 'production' : 'preview'),
     'import.meta.env.VITE_SITE_ORIGIN': JSON.stringify(siteOrigin),

@@ -1,10 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { readdir, mkdir } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { publicRoutes as routes } from './public-routes.mjs';
 const productionRelease=process.env.QA_RELEASE_MODE==='production';
-const entries=await readdir('dist',{recursive:true,withFileTypes:true});
-const routes=entries.filter(e=>e.isFile()&&e.name==='index.html').map(e=>'/'+path.relative('dist',e.parentPath).replaceAll(path.sep,'/')).sort();
 const sampled=['/','/music','/spoken-word','/studio','/services','/pricing','/engineers','/contact'];
 const shots=process.env.QA_SCREENSHOTS || '../screenshots/preserved-local';
 for(const width of [390,1440]) test(`original routes render at ${width}px`,async({page})=>{
@@ -32,7 +31,7 @@ for(const width of [390,1440]) test(`original routes render at ${width}px`,async
 });
 for(const width of [320,768,1024])test(`original homepage reflows at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});await page.goto('/');
- await expect(page.getByRole('heading',{name:/For the love\s*of sound\./i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Record in Deep Ellum\./i})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('mobile menu supports keyboard focus, Tab wrapping and Escape',async({page})=>{
@@ -47,14 +46,14 @@ test('mobile menu supports keyboard focus, Tab wrapping and Escape',async({page}
 test('mobile home link closes the open menu without changing its design',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/contact');await page.getByRole('button',{name:'Toggle menu'}).click();
  await page.getByRole('link',{name:'Legacy Music Group home'}).click();
- await expect(page.getByRole('heading',{name:/For the love\s*of sound\./i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Record in Deep Ellum\./i})).toBeVisible();
  await expect(page.getByRole('button',{name:'Toggle menu'})).toHaveAttribute('aria-expanded','false');
 });
 // Public booking is email-only by owner request; backend reservation tests remain intact.
 for(const width of [320,390,768,1440])test(`email session request reflows at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});
  const writes=[];page.on('request',r=>{if(r.method()!=='GET'&&r.method()!=='HEAD')writes.push(r.url());});
- await page.goto('/book');await expect(page.getByRole('heading',{name:'Session inquiries',level:1})).toBeVisible();
+ await page.goto('/book');await expect(page.getByRole('heading',{name:'Book a session',level:1})).toBeVisible();
  await expect(page.locator('main').getByRole('link',{name:'mz@legacymusicgroup.com',exact:true})).toHaveAttribute('href','mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request');
  await expect(page.locator('form,select,a[href^="tel:"]')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(writes).toEqual([]);
@@ -101,20 +100,43 @@ test('analytics remains off on this host after consent and navigation',async({pa
 for (const preference of ['reduce', 'no-preference']) {
  test('creative session entrances work with motion ' + preference, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: preference });
-  await page.goto('/');
-  for (const [route,title] of [['/music','Music'], ['/spoken-word','Spoken word']]) {
-   if(route==='/spoken-word') await page.getByRole('button',{name:'Voice',exact:true}).click();
-   await page.locator('main a[href="' + route + '"]').first().click();
+  for (const [entrance,details,route,title] of [
+   ['Follow a song','Explore music recording','/music','Music recording'],
+   ['Follow a script','Explore voice recording','/spoken-word','Spoken word']
+  ]) {
+   await page.goto('/');
+   await page.getByRole('link',{name:entrance,exact:true}).click();
+   await expect(page).toHaveURL(/#at-the-mic$/);
+   const service=page.getByRole('link',{name:details,exact:true});
+   await expect(service).toHaveAttribute('href',route);
+   await service.click();
    await expect(page.getByRole('heading',{level:1})).toHaveText(title);
    await expect(page.locator('main a[data-legacy-event="booking_start"]').first()).toHaveAttribute('href','mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request');
    await page.goBack();
+   await expect(page).toHaveURL(/#at-the-mic$/);
   }
  });
 }
 test('false search metadata is removed without changing visible content',async({page})=>{
- await page.goto('/');await expect(page.locator('#jsonld-home-website')).toBeAttached();
- const schema=JSON.parse(await page.locator('#jsonld-home-website').textContent());
+ await page.goto('/');await expect(page.locator('#jsonld-studio-identity')).toBeAttached();
+ const schema=JSON.parse(await page.locator('#jsonld-studio-identity').textContent())['@graph'].find(s=>s['@type']==='WebSite');
  expect(schema.name).toBe('Legacy Music Group');expect(schema.potentialAction).toBeUndefined();
+});
+test('every public route contains actual content and schema before JavaScript',async({request})=>{
+ for(const route of routes){
+  const response=await request.get(route);const html=await response.text();
+  expect(response.status(),route).toBe(200);
+  expect((html.match(/<h1[\s>]/g)||[]).length,route).toBe(1);
+  expect(html,route).toContain('data-prerendered="true"');
+  expect(html,route).toContain('id="jsonld-studio-identity"');
+  expect(html,route).not.toContain('studio information is loading');
+  expect(html,route).not.toContain('id="S:0"');
+  expect(html,route).not.toContain('$RV=function');
+  expect(html,route).toContain(`rel="canonical" href="https://${productionRelease?'legacymusicgroup.com':'legacy-music-group.netlify.app'}${route}"`);
+  const blocks=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  expect(blocks.length,route).toBeGreaterThan(1);
+  if(route==='/gear')expect(html).not.toContain('"@type":"Product"');
+ }
 });
 test('deep links, historical aliases, held commerce, and crawl headers survive',async({request})=>{
  const missing=await request.get('/not-a-real-legacy-page');expect(missing.status()).toBe(404);

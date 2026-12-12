@@ -24,9 +24,7 @@ export default function Contact() {
       <JsonLd id="contact-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])} />
 
       <PageOpener
-        eyebrow="Get in touch"
         title="Contact"
-        voice="Studio address and session inquiries."
 
         image={studioImages.frontDoor}
         shape="arch"
@@ -57,6 +55,10 @@ export default function Contact() {
             </dd>
           </div>
         </dl>
+        <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2" aria-label="Studio directions">
+          <a className="journey-link" href={contact.maps.google}>Google Maps directions</a>
+          <a className="journey-link" href={contact.maps.apple}>Apple Maps directions</a>
+        </div>
       </PageOpener>
 
     </div>

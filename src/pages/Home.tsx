@@ -1,74 +1,114 @@
-import { useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
-import JsonLd from '../components/JsonLd'
 import StudioPhoto from '../components/StudioPhoto'
+import StudioReview from '../components/StudioReview'
+import StudioKeys, { type PianoPlayback } from '../components/StudioKeys'
+import ControlRoomPhoto from '../components/ControlRoomPhoto'
+import JourneyCables from '../components/JourneyCables'
+import SoundBlocks from '../components/SoundBlocks'
+import RoomPullback, { RoomPhotograph } from '../components/RoomPullback'
 import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 import { pageColors, usePageColor } from '../lib/page-theme'
-import { useStudioScenes, useWarmArrival } from '../lib/studio-motion'
-import { organizationSchema, localBusinessSchema, websiteSchema } from '../lib/schemas'
+import { useStudioScenes } from '../lib/studio-motion'
 import { useSeo } from '../lib/seo'
 
 const sessions = [
-  { name: 'Music', title: 'Stay with the song.', copy: 'A melody on your phone. A verse you keep rewriting. A band ready to make a record. Bring the idea, and give it room to grow.', services: 'Recording · Production · Mixing · Mastering', link: '/music', label: 'Explore music recording', photo: 'b-room-instruments' as const, alt: 'Piano, guitar and a studio monitor in Legacy’s B Room.' },
-  { name: 'Voice', title: 'Let the story speak.', copy: 'The book you’ve written. A conversation worth keeping. The character only you can bring to life. Settle in, take a breath, and make every word count.', services: 'Audiobooks · Podcasts · Voiceover · Film & television', link: '/spoken-word', label: 'Explore voice recording', photo: 'vocal-mic-portrait' as const, alt: 'Microphone and pop filter inside Legacy’s recording booth.' },
-]
+  { name:'Music', title:'Music recording', copy:'Bring your beat or a rough mix. You can record the lead, doubles and harmonies in the booth.', link:'/music', label:'Explore music recording', photo:'vocal-mic-violet', alt:'A studio microphone in its suspension mount, lit by the violet light of the booth.', caption:'The vocal microphone', listen:'Send a demo if you have one and let us know who’s playing.' },
+  { name:'Voice', title:'Narration & voiceover', copy:'Record a chapter, a commercial or a line for a film. Send the script ahead if the read has to fit a time limit.', link:'/spoken-word', label:'Explore voice recording', photo:'vocal-booth-red', alt:'The microphone, pop screen and reading area inside the red-lit recording booth.', caption:'Inside the vocal booth', listen:'Tell us the script length and delivery date. You can attach a sample page.' },
+] as const
 
 export default function Home() {
-  usePageColor(pageColors.linen)
-  useSeo({ title: 'Recording Studio in Deep Ellum, Dallas', description: 'Music, stories and voices. Recording, production, mixing and spoken-word sessions at Legacy Music Group in Deep Ellum, Dallas. Email the studio for availability.', path: '/' })
-  const root = useRef<HTMLDivElement>(null)
-  const [mode, setMode] = useState(0)
-  const session = sessions[mode]
+  usePageColor(pageColors.clay)
+  useSeo({title:'Recording Studio in Deep Ellum, Dallas',description:'Recording, production, mixing and spoken-word sessions at Legacy Music Group in Deep Ellum, Dallas. Email the studio for availability.',path:'/'})
+  const root=useRef<HTMLDivElement>(null)
+  const [mode,setMode]=useState(0), session=sessions[mode]
+  const [chosen,setChosen]=useState(false)
+  const piano=useRef<PianoPlayback>(null)
+  const [noteCount,setNoteCount]=useState(0), [listening,setListening]=useState(false)
+  const inquiry=chosen?BOOKING_HANDOFF_URL.split('?')[0]+'?subject='+encodeURIComponent(mode===0?'Music recording session':'Narration or voiceover session'):BOOKING_HANDOFF_URL
+  function enterTake(e:MouseEvent<HTMLAnchorElement>,index:number){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    const mic=document.getElementById('at-the-mic')
+    if(!mic)return
+    e.preventDefault();choose(index)
+    if(window.location.hash!=='#at-the-mic')window.location.assign('#at-the-mic')
+    else mic.scrollIntoView({block:'start'})
+    mic.focus({preventScroll:true})
+  }
+  function choose(index:number){if(index===1)piano.current?.stop();setMode(index);setChosen(true)}
   useStudioScenes(root)
-  useWarmArrival(root)
-
-  return <div className="studio-journey warm-home" ref={root}>
-    <JsonLd id="home-organization" data={organizationSchema} />
-    <JsonLd id="home-localbusiness" data={localBusinessSchema} />
-    <JsonLd id="home-website" data={websiteSchema} />
-    <section className="warm-arrival" data-scene-color={pageColors.linen}>
+  return <div className="studio-journey warm-home cord-story recording-walk cable-edition" ref={root}>
+    <JourneyCables/>
+    <section className="studio-entry" data-beat="enter" data-wire-stop="opening" data-scene-color={pageColors.clay} aria-labelledby="studio-title">
+      <div className="studio-entry-spread">
+        <div className="studio-entry-copy"><p className="session-folio">Legacy Music Group <i/> Dallas, Texas</p>
+          <h1 id="studio-title">Record in Deep Ellum.</h1>
+          <p className="debut-intro">We track bands, cut vocals and mix records in Dallas. We also record audiobooks and voiceover for film and TV.</p>
+          <div className="entrance-links"><a className="warm-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a><a className="print-link" href="#b-room">Tour the rooms</a></div>
+          <div className="studio-entry-review"><SoundBlocks/><StudioReview review="dallas"/></div>
+        </div>
+        <figure className="studio-entry-plate"><RoomPhotograph view="entry"/>
+          <figcaption><span>Inside Control Room A</span><small>01 / 06</small></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="b-room" tabIndex={-1} className="warm-arrival story-b-room" data-beat="begin" data-wire-stop="idea" data-scene-color={pageColors.linen}>
       <div className="warm-arrival-stage">
         <div className="warm-arrival-copy">
-          <p className="warm-eyebrow"><span className="warm-dot" /> Recording studio · Deep Ellum, Dallas</p>
-          <h1>For the love<br />of <span>sound.</span></h1>
-          <p className="warm-arrival-intro">Songs. Stories. First takes.<br />There’s room for yours.</p>
-          <a className="warm-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a>
-          <p className="warm-arrival-note">Music & spoken word / Dallas, Texas</p>
+          <p className="session-folio">02 / 06 <i/> Writing</p>
+          <h2 className="b-room-heading">The B Room</h2>
         </div>
-        <div className="warm-arrival-art">
-          <figure className="warm-arrival-room"><StudioPhoto name="control-room-day" alt="Sunlight across the mixing console, wood floor and seating at Legacy Music Group." priority sizes="(min-width:900px) 55vw, 100vw" /><figcaption>Somewhere to make it real.</figcaption></figure>
-          <figure className="warm-arrival-detail"><StudioPhoto name="vocal-mic-portrait" alt="The microphone and pop filter inside Legacy’s booth." eager sizes="(min-width:900px) 17vw, 36vw" /></figure>
-          <div className="warm-photo-caption"><span>Legacy Music Group</span><span>2815 Main Street</span></div>
+        <figure className="warm-arrival-art arrival-sleeve">
+          <div className="arrival-room-window"><StudioPhoto name="b-room-entry" alt="Inside the B Room at Legacy, a leather sofa faces the desk, piano and yellow chair." sizes="(min-width: 761px) 57vw, 94vw"/></div>
+          <figcaption className="take-caption entrance-caption"><Link className="room-caption-link" to="/studio" aria-label="View the studio">The B Room</Link><span className="take-paths" role="group" aria-label="Follow a session through the studio"><a className="print-link" href="/music" onClick={e=>enterTake(e,0)}>Follow a song</a><a className="print-link" href="/spoken-word" onClick={e=>enterTake(e,1)}>Follow a script</a></span></figcaption>
+        </figure>
+        <div className="arrival-invite">
+          <p className="warm-arrival-intro">There’s a piano and a guitar in the B Room. If all you have is a voice memo, bring it.</p>
+          <div className="key-space"><StudioKeys playback={piano} onPhrase={setNoteCount} onListening={setListening}/></div>
         </div>
-        <div className="warm-grille-rail" aria-hidden="true"><span /><span /><span /></div>
       </div>
+      <aside className="wall-study" id="wall-study" aria-labelledby="wall-title"><div className="wall-layout">
+        <figure className="wall-shot"><StudioPhoto name="stone-acoustics" alt="Close view of the B Room’s stacked stone wall and a studio monitor." sizes="(min-width:761px) 36vw, 55vw"/><figcaption>B Room · stone wall</figcaption></figure>
+        <div className="wall-text"><h3 id="wall-title">Studio acoustics</h3><p>The monitors in the B Room sit against stacked stone. In the booth, ribbed panels surround the mic.</p><Link to="/studio#studio-photos" className="print-link">See the studio photos</Link></div>
+        <div className="wall-swatch"><SoundBlocks/></div>
+      </div></aside>
     </section>
-    <section className="warm-welcome" data-scene-color={pageColors.oat}>
-      <div className="warm-welcome-copy"><p className="warm-eyebrow">A good place to begin</p><h2>Bring an idea.<br /><span>Make yourself at home.</span></h2><p>Try the harmony. Read the line again. Take it somewhere unexpected. A working studio, instruments within reach, and the time to hear what happens next.</p><Link className="warm-link" to="/studio">Come inside</Link></div>
-      <figure className="warm-welcome-photo"><StudioPhoto name="b-room-wide" alt="The B Room’s piano, production desk, stone walls and leather seating." sizes="(min-width:900px) 66vw, 100vw" /><figcaption>The B Room, Deep Ellum.</figcaption></figure>
-    </section>
-    <section className="warm-sessions" data-scene-color={pageColors.sage}>
-      <div className="warm-section-title"><div><p className="warm-eyebrow">Follow your idea</p><h2>Make it<br /><span>your own.</span></h2></div><p>A song that needs finishing.<br />A story that needs telling.<br />Find your way into the studio.</p></div>
-      <div className="warm-console">
-        <div className="warm-console-panel">
-          <div className="warm-console-label"><span>Legacy / sessions</span><span className="warm-dot" /></div>
+    <section id="at-the-mic" tabIndex={-1} className="warm-sessions mic-chapter" aria-labelledby="mic-heading" data-beat="record" data-wire-stop="record" data-scene-color={pageColors.plum}>
+      <div className="mic-spread">
+        <div className="mic-title"><div className="booth-folio"><SoundBlocks variant="mark"/><p className="session-folio">03 / 06 <i/> Tracking</p></div><h2 id="mic-heading">The vocal booth</h2></div>
+        <figure className="warm-session-photo">
+          <div className="booth-spread"><div className="booth-door"><StudioPhoto name="vocal-booth-door" alt="The open sliding door, red acoustic panels and microphone inside the vocal booth." sizes="(min-width:761px) 40vw, 70vw"/></div><div className="mic-window"><StudioPhoto key={session.photo} name={session.photo} alt={session.alt} sizes="(min-width:761px) 21vw, 34vw"/></div></div>
+          <figcaption className="take-caption"><span>{session.caption}</span><Link className="print-link" to="/spoken-word" aria-label="Visit the vocal booth">Visit the booth</Link></figcaption>
+        </figure>
+        <div className="mic-controls">
           <div className="warm-session-selector">
-            <div className="warm-control"><div className="warm-dial-ticks" aria-hidden="true">{Array.from({ length: 29 }, (_, n) => <i key={n} style={{ transform: `rotate(${-112 + n * 8}deg)` } as CSSProperties} />)}</div><div className="warm-dial" style={{ transform: `rotate(${mode === 0 ? -45 : 45}deg)` }} aria-hidden="true"><span /></div><input type="range" min="0" max="1" step="1" value={mode} aria-label="Choose a music or voice session" aria-valuetext={session.name} onChange={e => setMode(Number(e.target.value))} /></div>
-            <div className="warm-session-options">{sessions.map((s, n) => <button key={s.name} type="button" aria-pressed={mode === n} onClick={() => setMode(n)}>{s.name}</button>)}</div>
+            <div className="route-switch" data-mode={mode===0?"music":"voice"}><span className="switch-rule" aria-hidden="true"><i/></span><input type="range" min="0" max="1" step="1" value={mode} aria-label="Choose a music or voice session" aria-valuetext={session.name} onChange={e=>choose(Number(e.target.value))}/></div>
+            <div className="warm-session-options">{sessions.map((s,n)=><button type="button" key={s.name} aria-pressed={mode===n} onClick={()=>choose(n)}>{s.name}</button>)}</div>
           </div>
-          <div className="warm-session-copy" aria-live="polite"><p className="warm-eyebrow">{session.name} sessions</p><h3>{session.title}</h3><p>{session.copy}</p><p className="warm-service-line">{session.services}</p><Link className="warm-link" to={session.link}>{session.label}</Link></div>
-          <div className="warm-panel-vents" aria-hidden="true" />
+          <div className="warm-session-copy" aria-live="polite"><h3>{session.title}</h3><p>{session.copy}</p><Link className="print-link" to={session.link}>{session.label}</Link></div>
+          <noscript><p><Link className="print-link" to="/spoken-word">Narration and voiceover sessions</Link></p></noscript>
         </div>
-        <figure className="warm-session-photo" key={session.photo}><StudioPhoto name={session.photo} alt={session.alt} eager sizes="(min-width:900px) 52vw, 100vw" /></figure>
       </div>
     </section>
-    <section className="warm-details" data-scene-color={pageColors.linen}>
-      <div className="warm-details-heading"><p className="warm-eyebrow">Stay a little</p><h2>Find your<br /><span>headspace.</span></h2><p>In the booth. At the keys.<br />Listening back between takes.<br />This is time for what you’re making.</p></div>
-      <div className="warm-details-spread"><figure className="warm-listening-photo"><StudioPhoto name="headphones" alt="Studio headphones beside red acoustic treatment in the vocal booth." sizes="(min-width:900px) 35vw, 70vw" /><figcaption>Between takes.</figcaption></figure><figure className="warm-room-photo"><StudioPhoto name="b-room-instruments" alt="The piano, guitar and studio monitor at Legacy." sizes="(min-width:900px) 55vw, 100vw" /><figcaption>A few instruments. Plenty of possibilities.</figcaption></figure></div>
-      <div className="warm-details-links"><Link className="warm-link" to="/studio">Look around the studio</Link><Link className="warm-link" to="/gear">Explore the equipment</Link><Link className="warm-link" to="/pricing">Session rates</Link></div>
+    <section id="studio-lounge" tabIndex={-1} className="glass-chapter" data-beat="lounge" data-wire-stop="glass" data-scene-color={pageColors.sage} aria-labelledby="glass-title">
+      <div className="glass-spread"><figure className="glass-image"><StudioPhoto name="lounge-wide" alt="Black leather sofas around a low white table in the studio lounge." sizes="(max-width:760px) 88vw, 50vw"/><figcaption>The studio lounge</figcaption></figure>
+        <div className="glass-copy"><p className="session-folio">04 / 06 <i/> Between takes</p><h2 id="glass-title">The lounge</h2>
+        <StudioReview review="lounge"/>
+        <SoundBlocks variant="strip"/></div>
+      </div>
     </section>
-    <section className="warm-close" data-scene-color={pageColors.clay}>
-      <div className="warm-close-copy"><p className="warm-eyebrow">Your next session</p><h2>Let’s hear it.</h2><p>Send a little about the project and a few dates.<br />We’ll help you plan the session.</p><a className="warm-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a><a className="warm-email" href={BOOKING_HANDOFF_URL}>mz@legacymusicgroup.com</a></div><div className="warm-close-grille" aria-hidden="true"><span>Legacy</span><i /></div>
-    </section>
+    <ControlRoomPhoto path={chosen?(mode===0?'music':'voice'):undefined}/>
+    <RoomPullback after={<div id="session-inquiry" className="warm-close listen-chapter exit-chapter" data-wire-stop="inquire" data-scene-color={pageColors.clay}>
+      <div className="warm-close-copy">
+        <h2>Book a session</h2>
+        {noteCount>0&&(!chosen||mode===0)&&<button className="phrase-replay print-link" type="button" onClick={()=>listening?piano.current?.stop():piano.current?.replay()} onKeyDown={e=>{if(e.key==='Escape')piano.current?.stop()}}>{listening?'Stop playback':'Play back my notes'}</button>}
+        <p>{chosen?session.listen:'Email us what you’re recording and which dates work for you. We’ll check the calendar.'}</p>
+        {chosen&&<p className="listen-dates">Include the dates you have in mind.</p>}
+        <div className="booking-terminal"><a className="warm-button" href={inquiry} data-legacy-event="booking_start">{chosen?(mode===0?'Email about a music session':'Email about a voice session'):'Email the studio'}</a></div>
+        <a className="warm-email" href={BOOKING_HANDOFF_URL}>mz@legacymusicgroup.com</a>
+        <StudioReview review="booking"/>
+      </div>
+      <div className="exit-plate" aria-hidden="true"><span>STUDIO OUT</span><small>L &nbsp; / &nbsp; R</small><div className="exit-jack"><i/><i/></div></div>
+    </div>}/>
   </div>
 }

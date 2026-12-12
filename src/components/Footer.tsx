@@ -21,11 +21,11 @@ export default function Footer() {
         {/* The map of the site */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[rgba(52,43,36,0.1)] py-12 md:grid-cols-4 lg:grid-cols-[1.3fr_0.8fr_1fr_0.9fr_1.5fr]">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <Link to="/" className="inline-flex" aria-label="Back to the home page">
+            <Link to="/" className="inline-flex" aria-label="Home page for Legacy Music Group">
               <Wordmark />
             </Link>
             <p className="mt-5 max-w-[20rem] font-body text-[0.95rem] leading-[1.65] text-[#655442]">
-              Recording, mixing and voice production in Deep Ellum, Dallas.
+              Recording studio in Deep Ellum, Dallas.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -47,6 +47,8 @@ export default function Footer() {
                 <Youtube size={16} />
               </a>
             </div>
+            <div id="site-credit" className="studio-footer-credit"><LifiCredit size="1rem" /></div>
+            <MotionToggle className="footer-motion-control" />
           </div>
 
           <div>
@@ -147,13 +149,10 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
-            <MotionToggle />
           </div>
         </div>
 
-        <div className="flex justify-center pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:justify-start">
-          <LifiCredit size="11px" className="text-[#655442] transition-colors duration-300 hover:text-[#85452f]" />
-        </div>
+
       </div>
     </footer>
   )

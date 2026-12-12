@@ -4,30 +4,64 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
-# AI crawlers — explicit allow so we're citable in AI answers.
+# Public search and assistant access. Private endpoints stay excluded in every group.
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 User-agent: CCBot
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /studio-admin
+Disallow: /booking/confirmation
 
 Sitemap: __SITE_ORIGIN__/sitemap.xml
