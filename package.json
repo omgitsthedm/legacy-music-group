@@ -18,7 +18,8 @@
     "test:backend": "tsx --test tests/backend/**/*.test.ts",
     "test": "npm run test:accessibility-shell && npm run test:analytics-consent && npm run test:design && npm run typecheck:functions && npm run test:backend",
     "verify": "npm run lint && npm run build && npm test",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "publish:production": "node scripts/publish-production.mjs"
   },
   "dependencies": {
     "@netlify/database": "^2.0.4",

@@ -126,6 +126,14 @@ test('every public route contains actual content and schema before JavaScript',a
  for(const route of routes){
   const response=await request.get(route);const html=await response.text();
   expect(response.status(),route).toBe(200);
+  const headerRobots=response.headers()['x-robots-tag'].toLowerCase().split(',').map(value=>value.trim());
+  const metaRobots=html.match(/<meta name="robots" content="([^"]+)"/i)?.[1].toLowerCase().split(',').map(value=>value.trim());
+  for (const directives of [headerRobots,metaRobots]) {
+   expect(directives,route).toContain(productionRelease?'index':'noindex');
+   expect(directives,route).not.toContain(productionRelease?'noindex':'index');
+   expect(directives,route).toContain(productionRelease?'follow':'nofollow');
+   expect(directives,route).not.toContain(productionRelease?'nofollow':'follow');
+  }
   expect((html.match(/<h1[\s>]/g)||[]).length,route).toBe(1);
   expect(html,route).toContain('data-prerendered="true"');
   expect(html,route).toContain('id="jsonld-studio-identity"');
@@ -151,5 +159,5 @@ test('deep links, historical aliases, held commerce, and crawl headers survive',
   const heldCommerce=await request.get(path,{maxRedirects:0});expect(heldCommerce.status(),path).toBe(301);expect(heldCommerce.headers().location,path).toBe('/contact');
  }
  const deep=await request.get('/blog/inside-legacy-studio/');expect(deep.status()).toBe(200);expect(await deep.text()).toMatch(/src="\/assets\/index-/);
- expect(deep.headers()['x-robots-tag']).toContain(productionRelease?'index':'noindex');expect(deep.headers()['x-content-type-options']).toBe('nosniff');
+ expect(deep.headers()['x-content-type-options']).toBe('nosniff');
 });

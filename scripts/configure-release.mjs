@@ -16,5 +16,11 @@ async function replaceFile(file, transform) {
 await replaceFile('index.html', (html) => html.replaceAll('__SITE_ORIGIN__', siteOrigin).replace('content="noindex, nofollow"', `content="${production ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow'}"`))
 await replaceFile('robots.txt', (text) => text.replaceAll('__SITE_ORIGIN__', siteOrigin))
 await replaceFile('llms.txt', (text) => text.replaceAll('__SITE_ORIGIN__', siteOrigin))
-await replaceFile('_headers', (text) => text.replace('X-Robots-Tag: noindex, nofollow', `X-Robots-Tag: ${production ? 'index, follow' : 'noindex, nofollow'}`))
+await replaceFile('_headers', (text) => {
+  const template = 'X-Robots-Tag: noindex, nofollow'
+  if (text.split(template).length !== 2) throw new Error('Expected one default robots header in the build.')
+  return production
+    ? text.replace(template, 'X-Robots-Tag: index, follow, max-image-preview:large')
+    : text
+})
 console.log(`release configuration: ${production ? 'production' : 'preview'}; site ${siteOrigin}`)
