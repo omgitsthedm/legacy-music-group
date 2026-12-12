@@ -1,3 +1,68 @@
+# December 11 · Studio tour and Google reviews in production
+
+The reviewed studio tour was published at 6:10 p.m. Phoenix time. The Dallas, lounge, session-booking and music excerpts each opened the individual Google review for Legacy and matched its text. All 122 marked booking links and all 240 email links across the 38 public pages address `mz@legacymusicgroup.com`. Both interactive Music and Voice booking choices address the same inbox.
+
+Netlify site `d04515bf-0eb2-45ae-b71b-2a08dc92391a` published deploy `6b1c9ef66fd0162f52409e17` from source `c296b26e83444b2c33a6906146967153f3f46e87`. The production artifact SHA-256 is `b3174f2a858f6a0dd84c4bda41b1dfec570f00dc0691df9374d538fb77a596fc`. All 38 live page bodies matched the artifact. Netlify recorded one production publication and zero hosted previews. [Deployment](https://app.netlify.com/projects/legacy-music-group/deploys/6b1c9ef66fd0162f52409e17) · [Source checks](https://github.com/omgitsthedm/legacy-music-group/actions/runs/48910858399)
+
+The custom domain forwarded to the Netlify address before and after this release. All 38 destination pages returned an HTTP `X-Robots-Tag: noindex, nofollow`. Direct HTTPS tests against two Netlify endpoints returned a certificate name mismatch for the custom domain. Netlify's certificate lookup returned no certificate record. The remaining domain work is a direct web DNS connection and a valid custom-domain certificate. The detailed local receipt is `../evidence/production-release-2026-12-11-studio-reviews.json` in the canonical client folder.
+
+## December 11 · Earlier local studio preview
+
+[Full tour](http://127.0.0.1:52768/) · [Little Fight footer](http://127.0.0.1:52768/#site-credit). Local review only. The opening reads “Record in Deep Ellum.” One upright typeface carries each headline. The tour uses studio photographs, two flat patch leads and a graphic drawn from acoustic blocks. The original animated agency tugboat links to Legacy’s published case study. Booking still goes directly to the studio email.
+
+The 38 public routes passed four layout widths. The two cords cleared each other and the captions at eight widths. All 50 Chrome checks and 21 backend tests passed. Native macOS WebKit verified the scroll in both directions. Desktop and phone recordings, including the footer, are in `_qa/website-audit/print-tour/`.
+
+## Earlier local preview of the studio property
+
+[Open the studio tour](http://127.0.0.1:52768/). The first photograph looks across the empty Control Room A. The patch leads continue through the B Room, vocal booth, lounge and rack. The last photograph opens from the mixing desk to the view from the back of the studio. Both Control Room A photographs are proportional resizes of the client’s originals. The reduced-motion version shows both views as stills.
+
+Public pages now use room and equipment photography, including the engineer biographies. Email session inquiries still go to the studio. The 38 sitemap pages passed the portrait-reference check. All 45 Chrome checks and 21 backend tests passed. The desk, pullback, wide view and reverse were verified in macOS WebKit. Desktop, tablet and phone screenshot evidence and the two scroll recordings are in `_qa/website-audit/property-tour/`. No deployment.
+
+## Superseded local study · Cable-led listening sequence
+
+[Full local preview](http://127.0.0.1:52768/) · [Playback chapter](http://127.0.0.1:52768/#listen-back). No hosted preview, production release, message, or booking.
+
+The opening headphone study, B Room, microphone, second take, desk and shared playback form one continuous scroll. Two drawn patch leads travel behind the actual room prints, advance and reverse with the visitor, and terminate at the playback sockets. The finish pulls back from one listener to both people in an archived studio photograph. The headphones are an explicitly captioned line illustration; the wide frame is the original photograph. Source and crops are documented in `scripts/editorial-asset-provenance.json`. Reduced motion, Pause, data saver and no JavaScript retain both pictures. All session inquiries still use the studio email.
+
+Verified the local build, 44 installed-Chrome tests and 21 backend tests. Confirmed the close-up, pullback, wide frame and return in macOS WebKit. Chrome phone/tablet checks used simulated viewports. The final mobile lab run scored 85 performance and 100 each for accessibility, best practices and SEO. Both dependency audits returned zero findings. Local recordings, comparison screenshots and checks are in `_qa/website-audit/cable-story/`. Earlier candidates below remain historical.
+
+## December 11, 2026 · A recording session · current local preview
+
+[Start in the B Room](http://127.0.0.1:52768/). Follow a song or a script through the microphone, Control Room A and the headphones. The choice carries through to the studio email. The single illustrated patch lead sits beside the real rack. Visitors who play the piano can hear their phrase again at the end of the music path. No microphone is used and nothing is saved.
+
+The local build passed 39 installed-Chrome checks and 21 backend tests. Native macOS Safari reached the voice-specific email link. Automated accessibility checks found no violations across the four scenes at desktop, tablet and phone sizes. The local mobile Lighthouse run scored 85 for performance and 100 for accessibility, best practices and SEO, with a 3.8-second largest contentful paint. The film, screenshots and measured results are in `_qa/website-audit/recording-journey/`. Nothing was published. Earlier entries below describe previous versions.
+
+## December 11, 2026 · Patchbay transition · earlier local preview
+
+[See the cable in the studio](http://127.0.0.1:52768/#studio-patch). The edge stripes from the earlier local candidate are gone. Home, Music, Spoken Word and Studio now use an original rendered patch lead based on the studio rack photograph. The loose end seats as the visitor scrolls. Paused motion and data saver keep a still. Booking stays by email.
+The local build passed 37 Chrome browser tests and 21 backend tests. The B Room link also worked in installed macOS Safari. The browser recording and desktop, tablet and phone views are in `_qa/website-audit/patch-lead/`. Nothing was published.
+
+## December 11, 2026 · Walking through the studio · local preview
+
+[Current local homepage](http://127.0.0.1:52768/). The daylit control room opens the homepage. Two patch leads follow the visitor past the B Room piano and session selector to email booking. The microphone photograph links to the vocal booth. Music, Spoken Word and Studio carry the same visual direction. The eight keys synthesize their notes only after a visitor plays one. Reduced motion keeps the leads still.
+
+The actual cable reference is visible in the upper right of `public/images/outboard-rack-960.webp`. The drawn leads in this candidate are intentionally graphic and still need visual review against the plugs and hanging slack in that photograph. The production website is unchanged. The scroll film, desktop and phone views, and local checks are in `_qa/website-audit/room-lights/`. Verified all 36 installed-Chrome checks, 21 backend tests, both dependency audits and native Safari navigation to the booth. The local mobile Lighthouse run scored 85 for performance and 100 for accessibility, best practices and SEO, with zero layout shift.
+
+## December 11, 2026 · Control Room A · local preview
+
+The homepage section previously titled “Recording. Mixing. Mastering.” now uses the original outboard-rack still from Legacy’s studio tour. The only caption is “Control Room A,” beside the equipment list. The photographed indicator lamps and amber meter brighten once as the image enters view. Reduced motion, Pause, and JavaScript-free browsing show the original still. The illustrated panel in the previous entry has been retired from the candidate.
+
+Review at [the local Control Room A section](http://127.0.0.1:52768/#control-room). Production is unchanged. The current local build passed the full verification suite, 32 installed-Chrome browser checks and both dependency audits. The responsive crops were checked at 320, 390, 768 and 1440 pixels. Screenshots, a motion clip and check results are under `_qa/website-audit/control-room/`.
+
+# Legacy Music Group — local website audit candidate
+
+**Review at http://127.0.0.1:52768/ — not published.** Worktree `work/legacy-audit-design-20261210`, based on `684c8cf`. Claude’s separate preview at port 52767 and the canonical dirty checkout remain intact.
+
+- Preserved the warm linen/sage/clay palette, DM Serif Display/Bricolage, real studio imagery and email-only booking. Replaced generic homepage/Music/Spoken Word language with specific studio services and session information; corrected phone/payment FAQ contradictions and retired-logo image references.
+- Added one coherent hardware panel: pop-filter mesh, tape reels, console faders, meter and tubes. It follows scroll, supports pause/reduced motion, and shares the existing walnut chassis, labels, buttons and textures. No autoplay sound or invented equipment claims.
+- All 38 public routes now contain their actual React content, page metadata and structured data before JavaScript. Browser hydration preserves the existing CSP. Corrected photo dimensions/srcset widths, added 24 smaller photo derivatives, deferred the below-fold session image, and cached self-hosted fonts/materials. Gear keeps its inventory list without product-sale markup.
+- Google Maps publicly matched the studio name, 2815 Main St Suite A, Dallas TX 75226 and website. Contact links use the verified Google CID and an exact-address Apple directions link. Apple’s coordinate-only link resolved to the neighboring address; the replacement preserves the correct destination. This is not verification of a claimed Apple business profile. No listing/account/DNS changes.
+- Validation: full `npm run verify` passed, including 21 backend tests and 168 protected source/media hashes; 30 installed-Chrome browser checks passed, with all 38 routes at 390/1440 widths, keyboard/gallery/consent/pause and no-JavaScript coverage. Native Safari homepage, Music/Voice selector and Spoken Word navigation inspected. Both dependency audits: zero findings. Metadata/schema/internal-link checks passed across 38 pages. Local crawler-UA GETs contain real content; they do not prove actual indexing or AI recommendations.
+- Mobile Lighthouse connector snapshots: home 94, Music 93, Spoken Word 94, Studio 93; accessibility/best-practices/SEO 100 on all four, CLS 0. Local lab tests, not production field metrics or ranking scores. Prior port-52767 preview is intentionally noindex, so its SEO score is not a valid improvement comparison. Evidence: `_qa/website-audit/verify-final.log`, `browser-completed.log`, `page-checks.json`, `lighthouse-mobile-summary.json`; screenshots in the same directory. Previous published baseline hashes remain in `scripts/design-baseline.json` under `studioHardwareAudit`.
+- Live AI-search baseline: Google AI Mode recommended Legacy first for “recording studio in Deep Ellum Dallas for music and voiceover” and cited the main domain. This was one signed-in agency-account snapshot, not a representative ranking, not a ChatGPT test, and not an outcome of this unpublished candidate. Record: `_qa/website-audit/ai-search-snapshot.json`.
+- The full Lighthouse CLI diagnostic after the image/cache fixes scored home performance 92, accessibility 100, best practices 100 and SEO 100; LCP 3.1s and CLS 0. The connector snapshots above use their own lab configuration.
+- No commit, push, hosted preview, deployment, real inquiry, booking, charge or email. Publication requires review of this local candidate; the published release below remains unchanged.
+
 # Legacy Music Group — warm studio-material release
 
 ## Published December 10, 2026, 3:39 p.m. Phoenix
