@@ -58,14 +58,71 @@ test('the cable pays out from the sleeve on scroll and returns to the same point
  await expect(svg.locator('.tip-copper')).toHaveCSS('opacity','0');expect(await wire.evaluate(el=>el.style.strokeDasharray)).toBe('')
 })
 
-test('all public pages use the property imagery without a portrait or people scene, including all team profiles',async({request})=>{
+test('all public pages use the property imagery without a portrait or people scene, with retired profiles excluded',async({request})=>{
  expect(routes.length).toBeGreaterThan(30)
  const profiles=routes.filter(p=>/^\/engineers\/[^/]+/.test(p))
- expect(profiles.length).toBeGreaterThan(2)
+ expect(profiles).toEqual([])
  const blocked=/\/(?:images\/listening\/|(?:team-(?:ray|wayne|terry|matthew)|portraits-wall|owner-rooftop)(?:[-.]))/i
  for(const path of routes){const res=await request.get(path);expect(res.status(),path).toBe(200);const html=await res.text()
   const media=[...html.matchAll(/<(?:img|source|link|meta)\b[^>]*>/gi)].map(x=>x[0]).filter(x=>/src=|srcSet=|as="image"|property="og:image"/i.test(x))
   for(const tag of media)expect(tag,path).not.toMatch(blocked)
-  if(profiles.includes(path)){expect(html).toMatch(/<h1[^>]*>[^<]+<\/h1>/);expect(html).toContain('Email the studio')}
+  expect(html,path).not.toMatch(/Medlock|Ray Dallas|\bWayne\b|\bTerry\b|\$75\b|href="\/engineers/i)
+ }
+})
+
+test('the opening cable turn advances gradually and reverses without jumping', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900})
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.goto('/')
+  await page.evaluate(()=>document.fonts.ready)
+  await expect(page.locator('.journey-cables')).toHaveAttribute('data-draw','follow')
+  const steps=await page.evaluate(async()=>{
+    const wire=document.querySelector('.lead-copper')
+    const values=[]
+    const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+    const offsets=Array.from({length:24},(_,i)=>i*50)
+    for(const top of [...offsets,...offsets.reverse()]){
+      scrollTo({top,behavior:'instant'})
+      await frame()
+      await frame()
+      values.push(parseFloat(wire.style.strokeDashoffset))
+    }
+    return values
+  })
+  expect(steps[0]-Math.min(...steps)).toBeGreaterThan(500)
+  expect(steps.at(-1)).toBeCloseTo(steps[0],0)
+  for(let i=1;i<steps.length;i++) expect(Math.abs(steps[i]-steps[i-1])).toBeLessThan(200)
+})
+
+test('one static cable clip protects the photos and type without page-size alpha masks', async ({page}) => {
+  await page.goto('/')
+  const svg=page.locator('.journey-cables')
+  await expect(svg).toHaveAttribute('data-measured','true')
+  await expect(svg.locator('mask, [mask]')).toHaveCount(0)
+  await expect(svg.locator('g[clip-path="url(#printable-area)"] > g')).toHaveCount(4)
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({width,height:900})
+    await expect.poll(()=>svg.getAttribute('viewBox')).toContain('0 0 '+width+' ')
+    const result=await svg.evaluate(el=>{
+      const clip=el.querySelector('#printable-area path')
+      const zones=[...el.querySelectorAll('#wire-behind-print rect')].map(r=>r.getBBox()).filter(r=>r.width && r.height)
+      return {zones:zones.length,edge:clip.isPointInFill(new DOMPoint(1,1)),
+        covered:zones.filter(r=>clip.isPointInFill(new DOMPoint(r.x+r.width/2,r.y+r.height/2))).length}
+    })
+    expect(result.zones).toBeGreaterThan(7)
+    expect(result.edge).toBe(true)
+    expect(result.covered).toBe(0)
+  }
+})
+
+test('current recording package, standalone services and retired team redirects', async ({page,request})=>{
+ await page.goto('/pricing')
+ await expect(page.getByRole('heading',{name:'Recording + Mixing', exact:true})).toBeVisible()
+ const body=page.locator('body')
+ for(const term of ['$100', 'two-hour minimum', '$200', 'Consultation', '$45', '$55', '$150']) await expect(body).toContainText(term)
+ for(const path of ['/engineers','/engineers/ray','/engineers/matthew','/team/wayne/','/team/terry/','/engineers/4']){
+  const r=await request.get(path,{maxRedirects:0})
+  expect(r.status(),path).toBe(301)
+  expect(r.headers().location,path).toBe('/book')
  }
 })

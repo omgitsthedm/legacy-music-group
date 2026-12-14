@@ -1,16 +1,12 @@
 /**
  * Launch-ready sitemap, written after `vite build` + `prerender-meta.mjs`.
  *
- * The Netlify host is deliberately noindex while legacymusicgroup.com serves
- * the current WordPress site, so the default build keeps the intentionally
- * empty sitemap byte-for-byte. A production release (custom-domain cutover only)
- * populates it from the static route documents prerender-meta just emitted —
- * nothing hand-kept, so a route that exists in dist is in the sitemap.
- *
+ * Preview sitemaps stay empty. Domain builds use the static route documents.
  *   npm run build                    # preview: empty sitemap (current state)
  *   RELEASE_MODE=production APPROVED_SITE_ID=... npm run build
  */
-import { readdirSync, statSync, writeFileSync } from 'node:fs'
+import { createProof } from './indexnow.mjs'
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
 const production = process.env.RELEASE_MODE === 'production'
@@ -40,6 +36,12 @@ if (!indexable) {
     // Match each page's canonical URL, which has no trailing slash.
     .map((route) => (route === '/' ? route : route.replace(/\/$/, '')))
     .sort((a, b) => a.localeCompare(b))
+  createProof(dist)
+  // Only redirect public HTML on the production alias. Keep APIs and previews independent.
+  const redirects = join(dist, '_redirects')
+  const alias = 'https://legacy-music-group.netlify.app'
+  const rules = urls.map(route => [alias + route, site + route, '301!'].join(' ')).join('\n')
+  writeFileSync(redirects, rules + '\n' + readFileSync(redirects, 'utf8'))
   const body = urls.map((route) => `  <url><loc>${site}${route}</loc></url>`).join('\n')
   writeFileSync(
     join(dist, 'sitemap.xml'),

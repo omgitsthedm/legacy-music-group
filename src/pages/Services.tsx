@@ -1,3 +1,5 @@
+import { BOOKING_HANDOFF_URL } from '../lib/handoff'
+import { GuideLink } from '../components/GuideLink'
 import { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { BookingContext } from '../lib/booking-context'
@@ -46,9 +48,9 @@ export default function ServicesPage() {
   usePageColor(pageColors.sage)
 
   useSeo({
-    title: 'Services',
+    title: 'Recording & Mixing Services in Dallas',
     description:
-      'Recording, mixing, mastering, and music business support in Deep Ellum, Dallas. See published rates and plan your next session with Legacy.',
+      'Compare music recording, mixing, mastering, voiceover, audiobook narration and podcast sessions at Legacy Music Group in Deep Ellum, Dallas.',
     path: '/services',
   })
 
@@ -82,7 +84,7 @@ export default function ServicesPage() {
 
       <PageOpener
         title="Studio services"
-        body="We record bands, solo artists and spoken-word sessions. Bring us a finished recording for mixing or mastering."
+        body="Record a band, a vocal or a podcast in Deep Ellum, Dallas. Our isolated booth is available for voiceover and audiobook narration. We also mix and master tracks recorded elsewhere."
         image={studioImages.isoBoothMic}
         shape="pill"
         secondary={{ to: '/pricing', label: 'See every rate' }}
@@ -90,6 +92,7 @@ export default function ServicesPage() {
       <nav aria-label="Recording disciplines" className="studio-shell mb-12 flex flex-wrap gap-x-8">
         <Link className="studio-inline-link" to="/music">Music recording</Link>
         <Link className="studio-inline-link" to="/spoken-word">Spoken-word recording</Link>
+        <GuideLink/>
       </nav>
 
       {/* The three kinds of work, each beside a room it happens in */}
@@ -118,13 +121,13 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <button
-                    type="button"
-                    onClick={openBooking}
+                  <a
+                    href={BOOKING_HANDOFF_URL.split('?')[0] + '?subject=' + encodeURIComponent(service.title + ' inquiry') + '&body=' + encodeURIComponent('Hi Legacy, I’m interested in ' + service.title + '.\r\n\r\nProject: \r\nPreferred dates: \r\nDeadline: ')}
+                    data-legacy-event="booking_start"
                     className="link-underline mt-7 inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#342b24]"
                   >
                     Email about this service
-                  </button>
+                  </a>
                 </div>
               </article>
             </ScrollReveal>
@@ -143,7 +146,7 @@ export default function ServicesPage() {
               Session formats
             </h2>
             <p className="mt-5 max-w-[36rem] font-body text-[1rem] leading-[1.7] text-[#655442]">
-              Plan a rap vocal, R&amp;B track, podcast, voiceover, or music business consultation.
+              Choose what you’re making to see rates, what to bring and how to book.
             </p>
           </ScrollReveal>
 

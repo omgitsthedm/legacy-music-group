@@ -10,7 +10,7 @@ import { pageColors, usePageColor } from '../lib/page-theme'
 export default function Engineers() {
   usePageColor(pageColors.sage)
   useSeo({
-    title: 'Engineers',
+    title: 'Dallas Recording & Mixing Engineers',
     description:
       'Ray Dallas, Wayne and Terry handle tracking, production and the recording systems at Legacy Music Group in Dallas.',
     path: '/engineers',

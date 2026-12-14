@@ -1,21 +1,20 @@
-import { useContext } from 'react'
+import StudioReview from '../components/StudioReview'
 import { Link, useParams } from 'react-router-dom'
 import { Check, ChevronLeft } from 'lucide-react'
 import FaqList from '../components/FaqList'
-import { BookingContext } from '../lib/booking-context'
+import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 import ScrollReveal from '../components/ScrollReveal'
 import CloseCall from '../components/CloseCall'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { pageColors, usePageColor } from '../lib/page-theme'
-import { services, engineers } from '../lib/data'
+import { services } from '../lib/data'
 import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../lib/schemas'
 import { describeImage, studioImages } from '../lib/studio-images'
 
 export default function ServicePage() {
   usePageColor(pageColors.oat)
   const { slug } = useParams()
-  const { openBooking } = useContext(BookingContext)
   const service = services.find((s) => s.slug === slug)
 
   useSeo({
@@ -38,9 +37,8 @@ export default function ServicePage() {
     )
   }
 
-  const recommendedEngineers = engineers.filter((e) =>
-    service.recommendedEngineerIds.includes(e.id),
-  )
+  const inquiry = BOOKING_HANDOFF_URL.split('?')[0] + '?subject=' + encodeURIComponent(service.shortName + ' inquiry') +
+    '&body=' + encodeURIComponent('Hi Legacy, I’m interested in ' + service.shortName + '.\r\n\r\nWhat I’m working on: \r\nPreferred dates: \r\nDeadline: \r\n\r\nCan you confirm availability and cost?')
   const heroImage = describeImage(service.hero, service.name)
 
   return (
@@ -51,7 +49,7 @@ export default function ServicePage() {
           name: service.name,
           slug: service.slug,
           description: service.oneLiner,
-          startingPrice: service.startingPrice.replace(/[^\d.]/g, '') || undefined,
+          startingPrice: service.category === 'production' ? undefined : service.startingPrice.replace(/[^\d.]/g, '') || undefined,
           faqs: service.faqs,
         })}
       />
@@ -87,12 +85,12 @@ export default function ServicePage() {
               {service.oneLiner}
             </p>
             <div className="mt-7 flex items-center gap-4 flex-wrap">
-              <button
-                onClick={openBooking}
+              <a
+                href={inquiry} data-legacy-event="booking_start"
                 className="btn-gold btn-press font-body"
               >
                 Email the studio
-              </button>
+              </a>
               <span className="font-body text-[0.9rem] text-[#655442]">
                 Studio rate: <span className="text-[#342b24] font-medium">{service.startingPrice}</span>
               </span>
@@ -150,39 +148,6 @@ export default function ServicePage() {
         </div>
       </section>
 
-      {recommendedEngineers.length > 0 && (
-        <section className="py-12 px-[clamp(1.25rem,5vw,4rem)]">
-          <div className="mx-auto max-w-[900px]">
-            <ScrollReveal>
-              <h2
-                data-speakable
-                className="eyebrow text-[#85452f] mb-6"
-              >
-                Meet the Team
-              </h2>
-              <ul className="border-t border-[rgba(52,43,36,0.14)]">
-                {recommendedEngineers.map((eng) => {
-                  return (
-                    <li key={eng.id} className="border-b border-[rgba(52,43,36,0.14)]">
-                      <Link to={`/engineers/${eng.id}`} className="group flex items-center gap-5 py-4">
-                        <div className="min-w-0 flex-1">
-                          <h3 className="font-display text-[1.5rem] leading-[1.1] text-[#342b24] transition-colors duration-300 group-hover:text-[#85452f]">
-                            {eng.name}
-                          </h3>
-                          <p className="mt-1 font-body text-[0.8rem] uppercase tracking-[1px] text-[#655442]">
-                            {eng.specialty}
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </ScrollReveal>
-          </div>
-        </section>
-      )}
-
       <section className="px-[clamp(1.25rem,5vw,4rem)] py-12">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-x-16 gap-y-6 border-t border-[rgba(52,43,36,0.14)] pt-12 lg:grid-cols-[4fr_8fr]">
           <h2 data-speakable className="reveal font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1] tracking-[-0.025em] text-[#342b24]">
@@ -194,7 +159,13 @@ export default function ServicePage() {
         </div>
       </section>
 
+      <div className="studio-shell mb-12">
+        <StudioReview review={service.category === 'production' ? 'music' : 'booking'} />
+      </div>
       <CloseCall
+        ctaHref={inquiry}
+        title={service.category === 'production' ? 'Request a quote' : 'Book studio time'}
+        voice={service.category === 'production' ? 'Email a rough track and your deadline.' : 'Email your preferred dates and what you plan to record.'}
         image={studioImages.isoBoothMic}
         shape="pill"
         secondary={{ to: '/pricing', label: 'See every rate' }}

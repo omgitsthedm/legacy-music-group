@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 
 const root = path.resolve(process.env.QA_DIST || fileURLToPath(new URL('../dist/', import.meta.url)));
 const port = Number(process.env.PORT || 52765);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain', '.xml': 'application/xml', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain', '.xml': 'application/xml', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.gif': 'image/gif', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const rules = (await readFile(path.join(root, '_redirects'), 'utf8')).split('\n').filter(l => l && !l.startsWith('#')).map(l => l.split(/\s+/));
 const headerGroups = [];
 for (const line of (await readFile(path.join(root, '_headers'), 'utf8')).split('\n')) {

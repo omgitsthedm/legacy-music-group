@@ -109,19 +109,11 @@ export const studioImages = {
     'detail-faders.webp', 1400, 720,
     'The Avid C24 control surface in Control Room A, faders lit.',
   ),
-  ownerRooftop: image(
-    'owner-rooftop.webp', 1600, 1067,
-    'Matthew Medlock on a Deep Ellum rooftop in a Legacy shirt, the Dallas skyline behind him.',
-  ),
   cutMic: image('cut-mic.webp', 1093, 720, 'A studio microphone in its shock mount with a pop filter, lit blue.'),
   cutOutboard: image('cut-outboard.webp', 1400, 773, 'The outboard rack: tube channel strip, compressor and patchbay.'),
   cutPiano: image('cut-piano.webp', 1104, 581, 'The B Room piano and a yellow stool.'),
   cutPlaque: image('cut-plaque.webp', 542, 674, 'The framed Mac Miller “Swimming” award.'),
   cutConsole: image('cut-console.webp', 1600, 892, 'The Avid C24 control surface with the session on screen.'),
-  teamMatthew: image('team-matthew.webp', 913, 685, 'Matthew Medlock at the mixing console.'),
-  teamRay: image('team-ray.webp', 1190, 892, 'Ray Dallas working at a mixing console.'),
-  teamWayne: image('team-wayne.webp', 1190, 892, 'Wayne listening at the console.'),
-  teamTerry: image('team-terry.webp', 690, 518, 'Terry in a Legacy cap and shirt, in front of the studio mural.'),
 } as const satisfies Record<string, StudioImage>
 
 export const LEGACY_LOGO = {

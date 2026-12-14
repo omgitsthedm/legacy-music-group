@@ -8,7 +8,45 @@ export type SessionQaRead = { available: boolean; active: boolean }
 
 const FUTURE_HOSTS = new Set(['legacymusicgroup.com', 'www.legacymusicgroup.com'])
 const PUBLIC_PATHS = new Set([
-  '/', '/music', '/spoken-word', '/studio', '/services', '/pricing', '/contact', '/faq', '/reviews', '/events', '/policies', '/privacy', '/terms',
+  '/',
+  '/blog',
+  '/blog/artist-development-dallas-choosing-studio',
+  '/blog/first-studio-session-dallas',
+  '/blog/inside-legacy-studio',
+  '/blog/mixing-mastering-pricing-dallas',
+  '/blog/rap-recording-dallas',
+  '/blog/recording-studios-in-deep-ellum-guide',
+  '/book',
+  '/contact',
+  '/events',
+  '/faq',
+  '/gear',
+  '/music',
+  '/neighborhoods/bishop-arts',
+  '/neighborhoods/deep-ellum',
+  '/neighborhoods/frisco',
+  '/neighborhoods/plano',
+  '/neighborhoods/richardson',
+  '/neighborhoods/uptown',
+  '/policies',
+  '/pricing',
+  '/privacy',
+  '/reviews',
+  '/services',
+  '/services/audiobooks',
+  '/services/band-recording',
+  '/services/singer-songwriter',
+  '/services/mixing-mastering',
+  '/services/music-production',
+
+  '/services/artist-development',
+  '/services/podcasts',
+  '/services/r-and-b',
+  '/services/rap-recording',
+  '/services/voiceover',
+  '/spoken-word',
+  '/studio',
+  '/terms',
 ])
 
 export function readStoredConsent(storage: Storage | null): StorageRead {
@@ -82,6 +120,30 @@ export function analyticsConfigPayload(href: string) {
   }
 }
 
+// Keep only a known discovery channel, never the source URL or its query.
+// A link label identifies the placement, not a verified visitor identity or conversion.
+const placements = new Set(['google-maps', 'apple-maps', 'bing-maps', 'instagram-bio', 'facebook-page',
+  'voiceover-guide', 'studio-record', 'sessions-sounds', 'dallas-film', 'texas-film'])
+export function discoverySource(referrer: string, search = '') {
+  const tags = new URLSearchParams(search).getAll('via')
+  if (tags.length === 1 && placements.has(tags[0])) return tags[0]
+  if (!referrer) return 'unattributed'
+  let host: string
+  try { host = new URL(referrer).hostname } catch { return 'unattributed' }
+  for (const domain of ['google.com', 'bing.com', 'chatgpt.com', 'perplexity.ai', 'claude.ai',
+    'instagram.com', 'facebook.com', 'youtube.com', 'maps.apple.com', 'legacymusicgroup.com']) {
+    if (host === domain || host.endsWith('.' + domain)) return domain
+  }
+  return 'other'
+}
+
+// Never forward link text, recipients, message bodies or coordinates.
+export function studioAction(href: string) {
+  if (href.split('?')[0].toLowerCase() === 'mailto:mz@legacymusicgroup.com') return 'session_email_click'
+  if (/^https:\/\/(www\.google\.com\/maps|maps\.apple\.com\/)\?/.test(href)) return 'directions_click'
+  return null
+}
+
 function hasIndexableRobots(robots: string | null) {
   if (!robots) return false
   const directives = robots.toLowerCase().split(',').map((value) => value.trim())
@@ -104,7 +166,7 @@ export function isAnalyticsEligible(input: {
     && !isQa
     && url.protocol === 'https:'
     && FUTURE_HOSTS.has(url.hostname)
-    && PUBLIC_PATHS.has(url.pathname)
+    && PUBLIC_PATHS.has(url.pathname === '/' ? '/' : url.pathname.replace(/\/$/, '')) && url.pathname !== '//'
     && hasIndexableRobots(input.robots)
 }
 

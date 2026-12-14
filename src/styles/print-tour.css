@@ -205,3 +205,32 @@ html[data-motion-paused] .studio-footer-credit :is(.lfc-hull,.lfc-beacon,.lfc-wa
 .warm-close-copy .studio-review, .session-lead .studio-review {
   margin-top: clamp(1.1rem, 2vw, 1.75rem);
 }
+
+/* Develop each print against its own room color. No movement or recropping. */
+@keyframes legacy-print-in {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused]) .print-edition img[data-photo-entry="waiting"] { opacity: 0 }
+  html:not([data-motion-paused]) .print-edition img[data-photo-entry="dissolve"] {
+    animation: legacy-print-in 320ms ease-out both !important;
+  }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 60%) {
+    html:not([data-motion-paused]) .print-edition img[data-photo-entry="scroll"] {
+      animation: legacy-print-in auto cubic-bezier(.24,.45,.35,1) both !important;
+      animation-timeline: view() !important;
+      animation-range: entry 0% entry 60% !important;
+    }
+  }
+}
+/* Hidden overflow creates a scroll container. Clip only the print edges so
+   the photograph's timeline tracks the page, not a stationary frame. */
+@supports (animation-timeline: view()) {
+  .print-edition :is(.arrival-room-window,.booth-door,.mic-window,.desk-wide,.rack-window,.room-frame,.session-close,.rooms-gallery-photo button):has(img[data-photo-entry]) {
+    overflow: clip;
+  }
+}
+.print-edition :is(.arrival-room-window,.mic-window):has(img[data-photo-entry]) {
+  background-color: transparent;
+}

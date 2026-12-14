@@ -10,7 +10,7 @@ import { buildBreadcrumbSchema } from '../lib/schemas'
 
 export default function Reviews() {
   usePageColor(pageColors.sand)
-  useSeo({ title: 'Selected Studio Feedback', description: 'Selected feedback currently published by Legacy Music Group.', path: '/reviews' })
+  useSeo({ title: 'Dallas Recording Studio Reviews', description: 'Read what artists and clients say about recording at Legacy Music Group in Deep Ellum, Dallas.', path: '/reviews' })
   return (
     <div className="pt-20">
       <JsonLd id="reviews-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Selected Studio Feedback', path: '/reviews' }])} />
@@ -20,7 +20,7 @@ export default function Reviews() {
         shape="arch"
         focus="object-[50%_40%]"
         cta={null}
-        secondary={{ to: '/engineers', label: 'Meet the engineers' }}
+        secondary={{ to: '/studio', label: 'Explore the studio' }}
       />
 
       <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">

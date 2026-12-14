@@ -10,6 +10,11 @@ if (process.env.RELEASE_MODE === 'production' && process.env.APPROVED_SITE_ID !=
 // distribute its retired multi-frame render sheets with the static build.
 for (const name of ['open-large','open-phone','poses-large','poses-phone','seated-large','seated-phone'])
   await rm(path.join('dist/materials/patch-lead',name+'.webp'),{force:true});
+// Preserve the source photos privately, but retire the former roster from public builds.
+for (const name of await readdir('dist/images')) {
+  if (/^(?:team-(?:matthew|ray|wayne|terry)|owner-rooftop)(?:[-.])/.test(name))
+    await rm(path.join('dist/images',name),{force:true});
+}
 const files = [];
 async function walk(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {

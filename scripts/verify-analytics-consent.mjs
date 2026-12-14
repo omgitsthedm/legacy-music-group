@@ -30,6 +30,31 @@ try {
   assert.equal(gate.isAnalyticsEligible({ ...base, href: future, webdriver: true }), false, 'webdriver never loads')
   assert.equal(gate.isAnalyticsEligible({ ...base, href: future, storageAvailable: false }), false, 'storage failures fail closed')
 
+  const { publicRoutes } = await import('../tests/browser/public-routes.mjs')
+  assert.ok(publicRoutes.includes('/services/voiceover'))
+  for (const route of publicRoutes) {
+    for (const path of new Set([route, route === '/' ? route : route + '/'])) {
+      const href = 'https://legacymusicgroup.com' + path
+      assert.ok(gate.isAnalyticsEligible({ ...base, href }), path)
+      assert.equal(gate.isAnalyticsEligible({ ...base, href, consent: 'denied' }), false)
+    }
+  }
+  for (const path of ['/services/unlisted', '/booking/confirmation', '/studio-admin', '/api/test', '/music//']) {
+    assert.equal(gate.isAnalyticsEligible({ ...base, href: 'https://legacymusicgroup.com' + path }), false)
+  }
+  assert.equal(gate.studioAction('mailto:mz@legacymusicgroup.com?subject=Private'), 'session_email_click')
+  assert.equal(gate.studioAction('mailto:other@example.org'), null)
+  assert.equal(gate.studioAction('https://maps.apple.com/?daddr=test'), 'directions_click')
+  assert.equal(gate.studioAction('https://www.google.com/maps?cid=1'), 'directions_click')
+  assert.equal(gate.studioAction('https://www.google.com/maps/reviews'), null)
+  assert.equal(gate.discoverySource('https://chatgpt.com/c/private'), 'chatgpt.com')
+  assert.equal(gate.discoverySource('https://www.google.com/search?q=private'), 'google.com')
+  assert.equal(gate.discoverySource('https://notgoogle.com/'), 'other')
+  assert.equal(gate.discoverySource(''), 'unattributed')
+  assert.equal(gate.discoverySource('', '?via=google-maps&email=private'), 'google-maps')
+  assert.equal(gate.discoverySource('', '?via=unknown@example.com'), 'unattributed')
+  assert.equal(gate.discoverySource('', '?via=apple-maps&via=bing-maps'), 'unattributed')
+  assert.equal(gate.discoverySource('https://chatgpt.com/', '?via=arbitrary'), 'chatgpt.com')
   const payload = gate.analyticsConfigPayload(future)
   assert.deepEqual(payload, { page_location: 'https://legacymusicgroup.com/services', page_path: '/services', page_referrer: '' }, 'payload omits query, hash, and referrer')
   assert.equal(new URL(future).href, original, 'payload construction never changes visitor URL or hash')

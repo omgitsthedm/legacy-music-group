@@ -34,7 +34,7 @@ export default function Gear() {
   usePageColor(pageColors.linen)
 
   useSeo({
-    title: 'Studio Gear — Console, Microphones, Outboard',
+    title: 'Dallas Studio Gear & Microphones',
     description:
       'Legacy’s published equipment includes a Neumann U 87, AKG C414, Avalon 737, UA Apollo, and C24 control surface. Confirm tools for your session.',
     path: '/gear',

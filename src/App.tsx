@@ -1,3 +1,4 @@
+import { preparePhotos } from './lib/photo-entry'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
@@ -13,8 +14,6 @@ import { BookingContext, type SessionType } from './lib/booking-context'
 import JsonLd from './components/JsonLd'
 import { localBusinessSchema, organizationSchema, websiteSchema } from './lib/schemas'
 
-const Engineers = import.meta.env.SSR ? (await import('./pages/Engineers')).default : lazy(() => import('./pages/Engineers'))
-const EngineerProfile = import.meta.env.SSR ? (await import('./pages/EngineerProfile')).default : lazy(() => import('./pages/EngineerProfile'))
 const Services = import.meta.env.SSR ? (await import('./pages/Services')).default : lazy(() => import('./pages/Services'))
 const ServicePage = import.meta.env.SSR ? (await import('./pages/ServicePage')).default : lazy(() => import('./pages/ServicePage'))
 const Sessions = import.meta.env.SSR ? (await import('./pages/Sessions')).default : lazy(() => import('./pages/Sessions'))
@@ -53,7 +52,10 @@ function App() {
     scrollToTop()
   }, [location.key, location.hash])
   useEffect(() => { applyMotionAttribute() }, [])
-  const openBooking = () => window.location.assign(BOOKING_HANDOFF_URL)
+  const openBooking = () => {
+    window.dispatchEvent(new Event('legacy:session-email'))
+    window.location.assign(BOOKING_HANDOFF_URL)
+  }
   const openSessionBooking = (_sessionType: SessionType) => { void _sessionType; openBooking() }
 
   return (
@@ -66,12 +68,10 @@ function App() {
         <Navbar />
         <main id="main-content" tabIndex={-1}>
           <Suspense fallback={<PageLoader />}>
-            <div key={location.pathname} className="page-enter" data-print-route={interior?'interior':location.pathname==='/'?'home':'utility'}>
+            <div key={location.pathname} ref={preparePhotos} className="page-enter" data-print-route={interior?'interior':location.pathname==='/'?'home':'utility'}>
             {interior&&<SectionLeads route={location.pathname}/>}
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/engineers" element={<Engineers />} />
-              <Route path="/engineers/:id" element={<EngineerProfile />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:slug" element={<ServicePage />} />
               <Route path="/music" element={<Sessions type="music" />} />

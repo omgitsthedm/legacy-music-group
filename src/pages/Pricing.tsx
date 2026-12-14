@@ -15,10 +15,14 @@ import { pageColors, usePageColor } from '../lib/page-theme'
 const pricingFaqs = [
   {
     "question": "What is the recording rate?",
-    "answer": "Legacy lists recording at $75 an hour with a two-hour minimum. Confirm the room, engineer, and scope when you book."
+    "answer": "Recording + Mixing is $100 an hour. The two-hour minimum is $200 before extras."
   },
   {
-    "question": "Are mixing and mastering separate?",
+    "question": "What’s the difference between the recording and freelance rates?",
+    "answer": "For Recording + Mixing, budget $200 for the first two hours. The $55 Room A and $45 Room B hourly rates are for freelance engineers. Email the studio to confirm room access and staffing."
+  },
+  {
+    "question": "Can I book mixing or mastering on its own?",
     "answer": "Yes. The standalone menu lists mixing from $150 and mastering at $30. Packages may include both; compare the items in each option."
   },
   {
@@ -40,9 +44,9 @@ export default function Pricing() {
   usePageColor(pageColors.linen)
 
   useSeo({
-    title: 'Pricing — Recording, Mixing, Mastering Rates',
+    title: 'Dallas Recording, Mixing & Mastering Rates',
     description:
-      'Legacy Music Group recording is listed at $75/hour, mixing from $150, and mastering at $30. Compare studio packages and ask for your project quote.',
+      'Recording + Mixing in Deep Ellum costs $100 an hour with a two-hour minimum. Standalone mixing starts at $150 and mastering costs $30. Compare session packages.',
     path: '/pricing',
   })
 
@@ -59,8 +63,8 @@ export default function Pricing() {
 
       <PageOpener
         title="Pricing"
-        voice="Hourly recording, project packages and individual services."
-        body="Recording is $75 an hour with a two-hour minimum. Mixing starts at $150, mastering is listed at $30, and the packages below bundle time, mixes, masters and artwork."
+        voice="Hourly recording and mixing, project packages and individual services."
+        body="Recording + Mixing is $100 an hour with a two-hour minimum. Standalone mixing starts at $150, mastering is listed at $30, and the packages below bundle time, mixes, masters and artwork."
         headlineProps={{ 'data-speakable': true }}
         image={studioImages.detailFaders}
         shape="pill"
@@ -119,7 +123,7 @@ export default function Pricing() {
               À La Carte
             </h2>
             <p className="mt-5 max-w-[26rem] font-body text-[1rem] leading-[1.7] text-[#655442]">
-              Individual recording and production services.
+              Recording + Mixing is $100 an hour with a two-hour minimum. The lower Room A and Room B rates below are for freelance engineers.
             </p>
           </ScrollReveal>
           <ScrollReveal delay={60}>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import {
   analyticsConfigPayload,
+  studioAction,
+  discoverySource,
   consentTransition,
   isAdsEligible,
   isAnalyticsEligible,
@@ -16,7 +18,9 @@ import {
 } from '../lib/analytics-gate'
 
 const GTM_CONTAINER_ID = 'GTM-PP6RZB73'
-// The repository confirms this container only. A GA measurement ID has not been verified.
+// The studio stream is configured by GTM. Route clicks there without a second config or page view.
+const STUDIO_STREAM = 'G-SES6T662HC'
+// Reload on withdrawal to tear down the entire container.
 const MEASUREMENT_ID: string | null = null
 // Meta Pixel ID for ads measurement, set in the production Netlify environment.
 // Empty means off: no Meta script loads and the ads choice never renders.
@@ -104,6 +108,7 @@ function loadTag(eligible: boolean) {
 
   // The supplied page values intentionally omit query, fragment, and referrer before a tag can load.
   gtag('set', analyticsConfigPayload(window.location.href))
+  gtag('set', { discovery_source: discoverySource(document.referrer, window.location.search) })
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`
@@ -132,10 +137,10 @@ function pixelSelector() {
 
 function loadPixel(eligible: boolean) {
   if (!shouldAppendPixel({ eligible, scriptAlreadyPresent: Boolean(document.querySelector(pixelSelector())) })) return
-  const fbq = window.fbq = window.fbq || function () {
-    const stub = window.fbq as unknown as { q?: unknown[][] }
-    // eslint-disable-next-line prefer-rest-params -- Meta requires the native arguments object here.
-    ;(stub.q = stub.q || []).push(Array.from(arguments))
+  const fbq = window.fbq = window.fbq || function (...args: unknown[]) {
+    const stub = window.fbq as unknown as { callMethod?: (...args: unknown[]) => void; queue: unknown[][] }
+    if (stub.callMethod) stub.callMethod(...args)
+    else stub.queue.push(args)
   }
   if (!window._fbq) window._fbq = fbq
   const runtime = window.fbq as unknown as Record<string, unknown>
@@ -152,9 +157,27 @@ function loadPixel(eligible: boolean) {
   window.fbq('track', 'PageView')
 }
 
+function trackStudioClick(event: MouseEvent) {
+  const link = event.target instanceof Element ? event.target.closest('a') : null
+  const action = studioAction(link?.getAttribute('href') ?? '')
+  if (action) recordAction(action)
+}
+
+function trackSessionButton() {
+  recordAction('session_email_click')
+}
+
+function recordAction(action: NonNullable<ReturnType<typeof studioAction>>) {
+  if (!document.querySelector(tagSelector())) return
+  const choice = currentChoice()
+  if (!eligibility(choice.value, choice.available)) return
+  gtag('event', action, { ...analyticsConfigPayload(window.location.href), send_to: STUDIO_STREAM })
+}
+
 // Email handoffs express contact intent; they are not checkouts or confirmed sessions.
 function trackAdsClick(event: MouseEvent) {
-  if (typeof window.fbq !== 'function') return
+  const ads = currentAdsChoice()
+  if (!adsEligibility(ads.value, ads.available) || typeof window.fbq !== 'function') return
   const target = event.target instanceof Element ? event.target.closest('a, button') : null
   if (!target) return
   const hook = target.closest('[data-legacy-event]')?.getAttribute('data-legacy-event')
@@ -190,6 +213,8 @@ export default function AnalyticsConsent() {
       }
     }
 
+    document.addEventListener('click', trackStudioClick)
+    window.addEventListener('legacy:session-email', trackSessionButton)
     if (adsOffered) {
       const storedAds = currentAdsChoice()
       if (storedAds.value === 'granted') {
@@ -198,6 +223,8 @@ export default function AnalyticsConsent() {
       document.addEventListener('click', trackAdsClick)
     }
     return () => {
+      document.removeEventListener('click', trackStudioClick)
+      window.removeEventListener('legacy:session-email', trackSessionButton)
       cancelAnimationFrame(preferenceFrame)
       if (adsOffered) document.removeEventListener('click', trackAdsClick)
     }

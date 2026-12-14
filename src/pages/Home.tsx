@@ -1,3 +1,4 @@
+import { GuideLink } from '../components/GuideLink'
 import { useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import StudioPhoto from '../components/StudioPhoto'
@@ -44,7 +45,7 @@ export default function Home() {
         <div className="studio-entry-copy"><p className="session-folio">Legacy Music Group <i/> Dallas, Texas</p>
           <h1 id="studio-title">Record in Deep Ellum.</h1>
           <p className="debut-intro">We track bands, cut vocals and mix records in Dallas. We also record audiobooks and voiceover for film and TV.</p>
-          <div className="entrance-links"><a className="warm-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a><a className="print-link" href="#b-room">Tour the rooms</a></div>
+          <div className="entrance-links"><a className="warm-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a><a className="print-link" href="#b-room">Tour the rooms</a><GuideLink/></div>
           <div className="studio-entry-review"><SoundBlocks/><StudioReview review="dallas"/></div>
         </div>
         <figure className="studio-entry-plate"><RoomPhotograph view="entry"/>

@@ -58,112 +58,8 @@ export interface Engineer {
   credits: EngineerCredit[]
 }
 
-// Real engineers sourced from legacymusicgroup.com 2026-05-07.
-// Photos are the team photos published on Legacy's previous website (added 2026-12-08).
-// Descriptions and sizes live in studio-images.ts.
-export const engineers: Engineer[] = [
-  {
-    "id": "matthew",
-    "name": "Matthew Medlock",
-    "specialty": "Former studio owner",
-    "image": "/images/team-matthew.webp",
-    "bio": "Matthew Medlock previously owned Legacy Music Group. Raised near Memphis, he studied music business and participated in GRAMMY U.",
-    "stats": {
-      "experience": "Music",
-      "projects": "Former owner",
-      "highlight": "Advice"
-    },
-    "genres": [
-      "Studio Operations",
-      "Artist Development",
-      "Music Business"
-    ],
-    "serviceSlugs": [
-      "artist-development"
-    ],
-    "samples": [],
-    "credits": []
-  },
-  {
-    "id": "ray",
-    "name": "Ray Dallas",
-    "specialty": "Head Engineer",
-    "image": "/images/team-ray.webp",
-    "bio": "Ray is Legacy’s head engineer. He tracks, edits and mixes across rap, pop and singer-songwriter sessions. His engineering credits include Mac Miller, B.o.B, Dorrough and Young Jeezy.",
-    "stats": {
-      "experience": "Tracking",
-      "projects": "Mixing",
-      "highlight": "Editing"
-    },
-    "genres": [
-      "Rap",
-      "Pop",
-      "Songwriter"
-    ],
-    "serviceSlugs": [
-      "rap-recording",
-      "r-and-b",
-      "voiceover",
-      "podcasts"
-    ],
-    "samples": [],
-    "credits": [
-      {
-        "artist": "Mac Miller"
-      },
-      {
-        "artist": "B.o.B"
-      },
-      {
-        "artist": "Dorrough"
-      },
-      {
-        "artist": "Young Jeezy"
-      }
-    ]
-  },
-  {
-    "id": "wayne",
-    "name": "Wayne",
-    "specialty": "Studio Engineer / Producer",
-    "image": "/images/team-wayne.webp",
-    "bio": "Wayne is a studio engineer and producer at Legacy. His work focuses on mixing, production, and editing in Pro Tools. Ask the studio about his availability and the work your session needs.",
-    "stats": {
-      "experience": "Engineer",
-      "projects": "Mixing",
-      "highlight": "Pro Tools"
-    },
-    "genres": [
-      "Mixing",
-      "Production",
-      "Editing"
-    ],
-    "serviceSlugs": [
-      "rap-recording",
-      "r-and-b"
-    ],
-    "samples": [],
-    "credits": []
-  },
-  {
-    "id": "terry",
-    "name": "Terry",
-    "specialty": "Maintenance Engineer",
-    "image": "/images/team-terry.webp",
-    "bio": "Terry is Legacy’s maintenance engineer. For recording sessions and current team availability, contact the studio.",
-    "stats": {
-      "experience": "Team",
-      "projects": "Upkeep",
-      "highlight": "Studio"
-    },
-    "genres": [
-      "Studio Maintenance"
-    ],
-    "serviceSlugs": [],
-    "samples": [],
-    "credits": []
-  }
-]
+// Former roster withheld pending current staff confirmation.
+export const engineers: Engineer[] = []
 
 // =========================================================================
 // SERVICES (genre / category landing pages)
@@ -193,6 +89,176 @@ export interface Service {
 
 export const services: Service[] = [
   {
+    "slug": "audiobooks",
+    "name": "Audiobook Recording in Dallas",
+    "shortName": "Audiobooks",
+    "category": "recording",
+    "oneLiner": "Narrate your book in our isolated booth in Deep Ellum.",
+    "hero": "/images/editorial/vocal-booth-door-1280.webp",
+    "intro": "Start with a page that sounds like the rest of your book. If you’re reading a novel, bring a scene with dialogue. For nonfiction, pick a passage with a few difficult names.",
+    "body": [
+      "For a first estimate, time yourself reading that page aloud. At 150 words a minute, a 45,000-word book runs about five hours before pauses, retakes or edits. Studio time will be longer.",
+      "For a return session, send the chapter and time of the line you want to replace. A few seconds of the original read on either side help us match your pace."
+    ],
+    "whatsIncluded": [
+      "Word count and sample chapter",
+      "Pronunciation notes and character names",
+      "Publisher’s file requirements and deadline"
+    ],
+    "startingPrice": "$100/hr · Recording + Mixing",
+    "targetQueries": [
+      "audiobook recording dallas"
+    ],
+    "faqs": [
+      {
+        "question": "Do I pay by the finished hour?",
+        "answer": "Recording + Mixing is $100 an hour with a two-hour minimum. Ask for editing and chapter delivery to be quoted separately."
+      },
+      {
+        "question": "Can I narrate my own book?",
+        "answer": "Yes. Bring a marked copy and let us know whether you want to record a sample first or plan several chapters."
+      }
+    ],
+    "image": "/images/editorial/vocal-booth-door-1280.webp",
+    "recommendedEngineerIds": []
+  },
+  {
+    "slug": "band-recording",
+    "name": "Band Recording in Dallas",
+    "shortName": "Bands",
+    "category": "recording",
+    "oneLiner": "Plan a full band session or add parts to an existing track.",
+    "hero": "/images/control-room-a.webp",
+    "intro": "If the song depends on the drummer following the singer, tell us. That changes how we plan the take. Send a rehearsal recording and tell us who needs to hear whom.",
+    "body": [
+      "At our Deep Ellum studio, we can plan around Control Room A, the B Room and the isolated booth. Send your lineup before you load in so we can confirm which parts can go down together.",
+      "Adding a guitar part to a track recorded at home? Export a rough mix from the start of the song. Leave the count-in and send the tempo if you used a click."
+    ],
+    "whatsIncluded": [
+      "Lineup and instruments you’ll bring",
+      "Rehearsal recording and song lengths",
+      "Parts you want to play together"
+    ],
+    "startingPrice": "$100/hr · Recording + Mixing",
+    "targetQueries": [
+      "band recording dallas"
+    ],
+    "faqs": [
+      {
+        "question": "Can we track the whole band live?",
+        "answer": "It depends on the instruments and how much separation you need. Email the lineup and amp list before choosing a date so we can confirm the setup."
+      },
+      {
+        "question": "What should we budget for tracking?",
+        "answer": "Recording + Mixing is $100 an hour with a two-hour minimum. Allow time for setup and playback. Mastering is separate."
+      }
+    ],
+    "image": "/images/control-room-a.webp",
+    "recommendedEngineerIds": []
+  },
+  {
+    "slug": "singer-songwriter",
+    "name": "Singer-Songwriter Demos in Dallas",
+    "shortName": "Songwriter demos",
+    "category": "recording",
+    "oneLiner": "Record a demo with your voice and a piano or guitar.",
+    "hero": "/images/b-room-keys.webp",
+    "intro": "If you have a voice memo and a verse you love, start there. Send the recording and tell us what you want someone to hear in the first thirty seconds.",
+    "body": [
+      "The B Room at our Deep Ellum studio has a piano and acoustic guitar. Tell us what you play and what you plan to bring. If you need another musician, ask about availability and cost first.",
+      "For a pitch, tell us who will hear it. A single vocal and instrument might be enough. If you’re planning to build a full arrangement later, ask for separate tracks before the session."
+    ],
+    "whatsIncluded": [
+      "Voice memo or rehearsal take",
+      "Lyrics and chords in your key",
+      "A date for the pitch or rehearsal"
+    ],
+    "startingPrice": "$100/hr · Recording + Mixing",
+    "targetQueries": [
+      "singer-songwriter demos dallas"
+    ],
+    "faqs": [
+      {
+        "question": "Do I need a finished backing track?",
+        "answer": "No. You can accompany yourself. If you want a producer to build a beat, ask about custom production before reserving recording time."
+      },
+      {
+        "question": "Can I record just one song?",
+        "answer": "Yes. Recording + Mixing starts at two hours for $200."
+      }
+    ],
+    "image": "/images/b-room-keys.webp",
+    "recommendedEngineerIds": []
+  },
+  {
+    "slug": "mixing-mastering",
+    "name": "Mixing & Mastering in Dallas",
+    "shortName": "Mixing & mastering",
+    "category": "production",
+    "oneLiner": "Mixing starts at $150. Mastering is $30.",
+    "hero": "/images/control-room-console.webp",
+    "intro": "If the vocal gets buried in the chorus, send the separate tracks for a mix. If the balance already feels right and you’re preparing the song for release, send the stereo mix for mastering.",
+    "body": [
+      "For a mix at Legacy in Deep Ellum, export each part from the same start point so everything lines up. Include the rough bounce you’ve been listening to. If a vocal effect is part of the sound, send that version too.",
+      "For a master, send the full-resolution mix and tell us where it will be released. For an EP, include the running order and any transitions between songs."
+    ],
+    "whatsIncluded": [
+      "A rough mix and one reference song",
+      "Time stamps for changes you want",
+      "Versions you need, such as clean or instrumental"
+    ],
+    "startingPrice": "Mixing from $150",
+    "targetQueries": [
+      "mixing & mastering dallas"
+    ],
+    "faqs": [
+      {
+        "question": "Can you mix a song I recorded at home?",
+        "answer": "Yes. Send a rough mix and track count first so we can quote the work before you upload the full session."
+      },
+      {
+        "question": "Is mastering included in a mix?",
+        "answer": "They are priced separately on the studio menu. Mixing starts at $150 and mastering costs $30. Confirm revisions and alternate versions in the quote."
+      }
+    ],
+    "image": "/images/control-room-console.webp",
+    "recommendedEngineerIds": []
+  },
+  {
+    "slug": "music-production",
+    "name": "Custom Music Production in Dallas",
+    "shortName": "Custom beat production",
+    "category": "production",
+    "oneLiner": "Work one-on-one with a producer on a custom beat.",
+    "hero": "/images/b-room-desk.webp",
+    "intro": "Bring a hook, a scratch vocal or a drum pattern. If you already have a melody, send a phone recording so the producer can hear where the words land.",
+    "body": [
+      "At Legacy in Deep Ellum, the custom production session focuses on building a beat around your song. Pick one or two references and point to a specific moment, like the bass dropping out under a verse.",
+      "If you want to cut a final vocal too, tell us before you book. We’ll separate the production work from the recording time in your quote."
+    ],
+    "whatsIncluded": [
+      "Rough vocal or melody",
+      "Tempo and key if you know them",
+      "Plans for the release and the files you need"
+    ],
+    "startingPrice": "$500 custom beat",
+    "targetQueries": [
+      "custom music production dallas"
+    ],
+    "faqs": [
+      {
+        "question": "What does custom production cost?",
+        "answer": "The studio lists one-on-one beat production at $500. Ask which versions, revisions and files are included before booking."
+      },
+      {
+        "question": "Who owns the finished beat?",
+        "answer": "Agree on rights, credits and any splits with the producer in writing before work begins. The listed price alone does not specify those terms."
+      }
+    ],
+    "image": "/images/b-room-desk.webp",
+    "recommendedEngineerIds": []
+  },
+  {
     "slug": "rap-recording",
     "name": "Rap Recording in Dallas",
     "shortName": "Rap Recording",
@@ -202,8 +268,7 @@ export const services: Service[] = [
     "intro": "Cut the lead and doubles in the vocal booth, then listen against the beat in Control Room A.",
     "body": [
       "A stereo beat is enough for tracking vocals. Individual stems give the engineer more control at mixdown. Bring lyrics and a rough bounce of the arrangement.",
-      "Head engineer Ray Dallas works in tracking, mixing and vocal editing. His engineering credits include Mac Miller, B.o.B, Dorrough and Young Jeezy.",
-      "Recording is listed at $75 an hour with a two-hour minimum. Mixing starts at $150; mastering is listed at $30. Ask for the scope and total for your song before you book."
+      "Recording + Mixing is $100 an hour with a two-hour minimum. Standalone mixing starts at $150; mastering is listed at $30. Ask for the scope and total for your song before you book."
     ],
     "whatsIncluded": [
       "Current beat and lyrics",
@@ -212,7 +277,7 @@ export const services: Service[] = [
       "Time for setup, takes, and playback",
       "An agreed file list and delivery date"
     ],
-    "startingPrice": "$75/hr recording",
+    "startingPrice": "$100/hr · Recording + Mixing",
     "targetQueries": [
       "rap recording studio dallas",
       "hip hop studio dallas",
@@ -226,7 +291,7 @@ export const services: Service[] = [
       },
       {
         "question": "Can Legacy mix and master my rap track?",
-        "answer": "Yes. Mixing and mastering are separate published services. Mixing starts at $150 and mastering is listed at $30. Confirm your track count, edits, revisions, and final file needs for a quote."
+        "answer": "Yes. Recording + Mixing is $100 an hour. For existing tracks, standalone mixing starts at $150 and mastering is listed at $30. Confirm your track count, edits, revisions, and final file needs for a quote."
       },
       {
         "question": "Can I bring my producer?",
@@ -234,10 +299,7 @@ export const services: Service[] = [
       }
     ],
     "image": "/images/iso-booth-mic.webp",
-    "recommendedEngineerIds": [
-      "ray",
-      "wayne"
-    ]
+    "recommendedEngineerIds": []
   },
   {
     "slug": "r-and-b",
@@ -259,7 +321,7 @@ export const services: Service[] = [
       "Reference tracks for tone and space",
       "A plan for recording, edits, mix, and master"
     ],
-    "startingPrice": "$75/hr recording",
+    "startingPrice": "$100/hr · Recording + Mixing",
     "targetQueries": [
       "r&b recording studio dallas",
       "r&b vocal recording dallas",
@@ -272,7 +334,7 @@ export const services: Service[] = [
       },
       {
         "question": "Is mixing included in the hourly recording rate?",
-        "answer": "Mixing and mastering have separate published prices. Some packages include both. Compare the package details on Pricing or ask for a quote for your song."
+        "answer": "Yes. Recording + Mixing is $100 an hour with a two-hour minimum. Ask how much time your song needs. Mastering is separate."
       },
       {
         "question": "Can I book a package for several songs?",
@@ -280,10 +342,7 @@ export const services: Service[] = [
       }
     ],
     "image": "/images/vocal-mic.webp",
-    "recommendedEngineerIds": [
-      "ray",
-      "wayne"
-    ]
+    "recommendedEngineerIds": []
   },
   {
     "slug": "podcasts",
@@ -305,7 +364,7 @@ export const services: Service[] = [
       "Remote guest details, if needed",
       "Editing scope and final file requirements"
     ],
-    "startingPrice": "$75/hr recording",
+    "startingPrice": "$100/hr · Recording + Mixing",
     "targetQueries": [
       "podcast studio dallas",
       "podcast recording dallas",
@@ -327,14 +386,12 @@ export const services: Service[] = [
       }
     ],
     "image": "/images/control-room-night.webp",
-    "recommendedEngineerIds": [
-      "ray"
-    ]
+    "recommendedEngineerIds": []
   },
   {
     "slug": "voiceover",
-    "name": "Voiceover Recording in Dallas",
-    "shortName": "Voiceover",
+    "name": "Commercial Voiceover in Dallas",
+    "shortName": "Commercial voiceover",
     "category": "creative",
     "oneLiner": "Narration, advertising and voice for picture.",
     "hero": "/images/editorial/vocal-booth-door-1280.webp",
@@ -351,7 +408,7 @@ export const services: Service[] = [
       "Required file format and technical specifications",
       "A plan for edits, pickups, and delivery"
     ],
-    "startingPrice": "$75/hr recording",
+    "startingPrice": "$100/hr · Recording + Mixing",
     "targetQueries": [
       "voiceover studio dallas",
       "voiceover recording dallas",
@@ -361,7 +418,7 @@ export const services: Service[] = [
     "faqs": [
       {
         "question": "Can I record an ad or narration at Legacy?",
-        "answer": "Yes. Legacy lists voiceover and advertising recording among its services. Send the script and required files so the team can confirm the right session."
+        "answer": "Yes. For a 30-second spot, send the timed script, alternate endings and any required pauses for music. Let us know who signs off on the final read."
       },
       {
         "question": "Can my client direct the session remotely?",
@@ -373,9 +430,7 @@ export const services: Service[] = [
       }
     ],
     "image": "/images/editorial/vocal-booth-door-1280.webp",
-    "recommendedEngineerIds": [
-      "ray"
-    ]
+    "recommendedEngineerIds": []
   },
   {
     "slug": "artist-development",
@@ -439,12 +494,12 @@ export interface PricingTier {
 // Real pricing sourced from legacymusicgroup.com 2026-05-07.
 export const pricingTiers: PricingTier[] = [
   {
-    "name": "Recording",
-    "price": "$75",
+    "name": "Recording + Mixing",
+    "price": "$100",
     "unit": "/hour · 2-hour minimum",
     "tagline": "Vocals, voiceovers, podcasts.",
     "features": [
-      "Vocal, voiceover, and podcast recording",
+      "Recording and mixing for vocals, voiceovers and podcasts",
       "Two-hour minimum",
       "Discounts begin at five-hour blocks",
       "Confirm room and engineer when booking"
@@ -486,7 +541,7 @@ export const pricingTiers: PricingTier[] = [
       "10 hours of studio time",
       "7 mixes and 7 masters",
       "Cover art, Instagram story and post",
-      "Consultation with Medlock",
+      "Consultation",
       "1-hour photoshoot",
       "Music video with published 1080p scope"
     ]
@@ -548,7 +603,7 @@ export const alaCarteServices: AlaCarteService[] = [
   },
   {
     "name": "Graphic Design",
-    "price": "Call for Quote",
+    "price": "Email for quote",
     "description": "Album covers, song artwork, marketing materials."
   }
 ]
@@ -661,7 +716,7 @@ export const gearList: GearItem[] = [
     "name": "Pro Tools",
     "brand": "Avid",
     "category": "software",
-    "description": "Used by engineer and producer Wayne."
+    "description": "Confirm the Pro Tools version and plug-ins before bringing a session."
   },
   {
     "name": "Studio One",
@@ -770,8 +825,8 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Dallas, TX 75226"
       },
       {
-        "label": "Recording",
-        "detail": "$75/hour · two-hour minimum"
+        "label": "Recording + Mixing",
+        "detail": "$100/hour · two-hour minimum"
       },
       {
         "label": "Before you travel",
@@ -801,8 +856,8 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Dallas, TX 75226"
       },
       {
-        "label": "Recording",
-        "detail": "$75/hour · two-hour minimum"
+        "label": "Recording + Mixing",
+        "detail": "$100/hour · two-hour minimum"
       },
       {
         "label": "Before you travel",
@@ -831,8 +886,8 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Dallas, TX 75226"
       },
       {
-        "label": "Recording",
-        "detail": "$75/hour · two-hour minimum"
+        "label": "Recording + Mixing",
+        "detail": "$100/hour · two-hour minimum"
       },
       {
         "label": "Before you travel",
@@ -861,8 +916,8 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Dallas, TX 75226"
       },
       {
-        "label": "Recording",
-        "detail": "$75/hour · two-hour minimum"
+        "label": "Recording + Mixing",
+        "detail": "$100/hour · two-hour minimum"
       },
       {
         "label": "Before you travel",
@@ -891,8 +946,8 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Dallas, TX 75226"
       },
       {
-        "label": "Recording",
-        "detail": "$75/hour · two-hour minimum"
+        "label": "Recording + Mixing",
+        "detail": "$100/hour · two-hour minimum"
       },
       {
         "label": "Before you travel",
@@ -921,8 +976,8 @@ export const neighborhoods: Neighborhood[] = [
         "detail": "Dallas, TX 75226"
       },
       {
-        "label": "Recording",
-        "detail": "$75/hour · two-hour minimum"
+        "label": "Recording + Mixing",
+        "detail": "$100/hour · two-hour minimum"
       },
       {
         "label": "Before you travel",
@@ -1188,7 +1243,7 @@ export const blogPosts: BlogPost[] = [
       {
         "heading": "Know what you are paying for",
         "paragraphs": [
-          "Legacy lists recording at $75 an hour with a two-hour minimum. Mixing and mastering have separate prices; some packages include them.",
+          "Recording + Mixing is $100 an hour with a two-hour minimum. Mastering is separate.",
           "Ask for the whole project quote before booking. Two booked hours do not promise a finished song."
         ]
       }
@@ -1196,11 +1251,11 @@ export const blogPosts: BlogPost[] = [
     "faqs": [
       {
         "question": "How much is the minimum recording time?",
-        "answer": "The minimum is two hours at $75 per hour, or $150 of recording time. Additional production is quoted separately."
+        "answer": "The two-hour minimum for Recording + Mixing is $200. Additional production is quoted separately."
       },
       {
         "question": "Will I leave with a finished song?",
-        "answer": "That depends on the work booked. Confirm whether the plan covers recording only or also editing, mixing, and mastering."
+        "answer": "That depends on the work booked. Allow time for both recording and mixing. Confirm any additional editing and mastering before you book."
       }
     ],
     "related": [
@@ -1213,8 +1268,8 @@ export const blogPosts: BlogPost[] = [
         "href": "/pricing"
       },
       {
-        "label": "See our engineers",
-        "href": "/engineers"
+        "label": "Plan your session",
+        "href": "/book"
       }
     ],
     "dateModified": "2026-10-12"
@@ -1246,7 +1301,7 @@ export const blogPosts: BlogPost[] = [
         "heading": "Compare the whole quote",
         "paragraphs": [
           "An hourly rate, a mix price, and a release package pay for different work. Compare like with like, including edits, revisions, files, and delivery dates.",
-          "Legacy lists recording at $75 an hour, mixing from $150, and mastering at $30. Start with the service page, then ask for a quote for your song."
+          "Recording + Mixing is $100 an hour. Standalone mixing starts at $150 and mastering is $30. Start with the service page, then ask for a quote for your song."
         ]
       }
     ],
@@ -1257,7 +1312,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "question": "Who handles rap at Legacy?",
-        "answer": "Head engineer Ray Dallas lists rap among his interests. Read the team profiles and confirm who is available for your session."
+        "answer": "Email the studio with your dates and a demo to ask who is available for your sound."
       }
     ],
     "related": [
@@ -1270,8 +1325,8 @@ export const blogPosts: BlogPost[] = [
         "href": "/pricing"
       },
       {
-        "label": "Hip-hop engineers at Legacy",
-        "href": "/engineers"
+        "label": "Ask about session availability",
+        "href": "/book"
       }
     ],
     "dateModified": "2026-10-12"
@@ -1456,7 +1511,7 @@ export const faqs: FaqItem[] = [
   {
     "category": "Pricing",
     "question": "What does recording cost?",
-    "answer": "The published rate is $75 per hour with a two-hour minimum. Mixing starts at $150, and mastering is listed at $30. Ask for the full quote for your project."
+    "answer": "Recording + Mixing is $100 per hour with a two-hour minimum. Standalone mixing starts at $150, and mastering is listed at $30. Ask for the full quote for your project."
   },
   {
     "category": "Sessions",
@@ -1501,8 +1556,8 @@ export const faqs: FaqItem[] = [
 
 export const pricing = [
   {
-    "service": "Recording",
-    "withEngineer": "$75/hr",
+    "service": "Recording + Mixing",
+    "withEngineer": "$100/hr",
     "withoutEngineer": "2-hour min."
   },
   {

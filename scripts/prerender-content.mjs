@@ -28,19 +28,32 @@ await build({ publicDir:false, logLevel:'error', build:{ ssr:'src/entry-server.t
     // React emits accurate image hints from the rendered components. Discard
     // metadata-only hints so obsolete sizes never download a second variant.
     doc=doc.replace(/<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="image")[^>]*>/gi,'')
-    doc=doc.replace(/<!--legacy-app:start-->[\s\S]*?<!--legacy-app:end-->/,`<div id="root" data-prerendered="true">${html}</div>`)
-      .replace(/<title>.*?<\/title>/,`<title>${escape(title)}</title>`)
+    doc=doc.replace(/<!--legacy-app:start-->[\s\S]*?<!--legacy-app:end-->/,() => `<div id="root" data-prerendered="true">${html}</div>`)
+      .replace(/<title>.*?<\/title>/,() => `<title>${escape(title)}</title>`)
+    if (route === '/') {
+      // Match the first room before hydration, including mobile browser chrome.
+      const tone = html.match(/data-scene-color="(#[a-f0-9]{6})"/i)?.[1]
+      if (tone) doc = doc.replace(/(<html[^>]* style=")[^"]*(")/, `$1--page:${tone};background-color:${tone}$2`)
+        .replace(/(<meta name="theme-color" content=")[^"]*(")/, `$1${tone}$2`)
+      // Let the browser start the selected photo before fetching route modules.
+      const hint = html.match(/<link rel="preload" as="image"[^>]*>/i)?.[0]
+      if (hint) doc = doc.replace(hint, '').replace(/<link rel="preload" as="font"/, tag => hint + '\n    ' + tag)
+    }
     for(const [attribute,key,value] of [
       ['name','description',seo.description],['property','og:title',title],['property','og:description',seo.description],
       ['property','og:url',url],['name','twitter:title',title],['name','twitter:description',seo.description],
       ['property','og:type',seo.ogType||'website'],
       ['property','og:image',seo.ogImage?new URL(seo.ogImage,origin).href:undefined],
       ['name','twitter:image',seo.ogImage?new URL(seo.ogImage,origin).href:undefined],
-    ]) if(value) doc=doc.replace(new RegExp(`(<meta\\s+${attribute}="${key}"\\s+content=")[^"]*(")`),`$1${escape(value)}$2`)
+    ]) if(value) doc=doc.replace(new RegExp(`(<meta\\s+${attribute}="${key}"\\s+content=")[^"]*(")`),(_, start, end) => start + escape(value) + end)
     doc=doc.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/,`$1${url}$2`)
     if(seo.noindex) doc=doc.replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/,'$1noindex, nofollow, noarchive$2')
-    doc=doc.replace('</head>',`<script type="application/ld+json" id="jsonld-page">${JSON.stringify(page).replace(/</g,'\\u003c')}</script></head>`)
+    doc=doc.replace('</head>',() => `<script type="application/ld+json" id="jsonld-page">${JSON.stringify(page).replace(/</g,'\\u003c')}</script></head>`)
     if(!doc.includes('data-prerendered="true"')||!/<h1[\s>]/.test(doc))throw new Error(`Route did not render: ${route}`)
+    // Currency such as $150 must never be interpreted as a replacement group.
+    if (seo.description) for (const field of ['description', 'og:description', 'twitter:description']) {
+      if (!doc.includes(`"${field}" content="${escape(seo.description)}"`)) throw new Error(`Corrupt ${field} on ${route}`)
+    }
     await writeFile(file,doc)
   }
   console.log(`Real page HTML and structured data pre-rendered for ${files.length} routes.`)

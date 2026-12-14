@@ -15,7 +15,6 @@ const fixedRoutes = [
   ['spoken-word', 'Spoken Word Recording in Dallas', 'Narration, voiceover and podcast recording in Dallas. Session inquiries for audiobooks, commercials and voice for film and television.'],
   ['studio', 'The Studio', 'Inside Legacy Music Group: Control Room A, the B Room, the ISO booth and the lounge at 2815 Main St in Deep Ellum, Dallas.'],
   ['services', 'Recording Studio Services', 'Recording, mixing, mastering, podcasts, voiceover and artist development services in Deep Ellum, Dallas.'],
-  ['engineers', 'Studio Engineers', 'Meet the engineers and studio team behind recording, mixing and production at Legacy Music Group.'],
   ['gear', 'Studio Gear', 'Explore the recording, monitoring and production tools available at Legacy Music Group in Deep Ellum.'],
   ['pricing', 'Studio Pricing', 'Published recording session rates and project options for Legacy Music Group in Dallas.'],
   ['blog', 'The Legacy Journal', 'Practical notes on recording, mixing, mastering, and planning your next Dallas studio session.'],
@@ -29,7 +28,6 @@ const fixedRoutes = [
   ['terms', 'Terms', 'Read the Legacy Music Group website terms.'],
 ]
 
-const engineerRoutes = data.engineers.map(e => [`engineers/${e.id}`, `${e.name} — ${e.specialty}`, e.bio])
 const serviceRoutes = data.services.map(s => [`services/${s.slug}`, s.name, `${s.name} at Legacy Music Group in Deep Ellum. ${s.oneLiner}`])
 const neighborhoodRoutes = data.neighborhoods.map(p => [`neighborhoods/${p.slug}`, `Recording Studio Near ${p.name}`, `Recording for artists from ${p.fullName} at Legacy Music Group in Deep Ellum, Dallas. Plan your session at 2815 Main St, Suite A.`])
 const blogRoutes = data.blogPosts.map(b => [`blog/${b.slug}`, b.title, b.excerpt])
@@ -43,7 +41,6 @@ const openerImage = {
   'spoken-word': 'editorial/vocal-booth-door-1280.webp',
   studio: 'editorial/control-room-day-1280.webp',
   services: 'iso-booth-mic.webp',
-  engineers: 'control-room-console.webp',
   gear: 'detail-faders.webp',
   pricing: 'detail-faders.webp',
   blog: 'control-room-night.webp',
@@ -52,7 +49,7 @@ const openerImage = {
   contact: 'editorial/control-room-day-1280.webp',
   policies: 'control-room-a.webp',
 }
-const chunkName = { music: 'Sessions', 'spoken-word': 'Sessions', studio: 'Studio', services: 'Services', engineers: 'Engineers', gear: 'Gear', pricing: 'Pricing', blog: 'Blog', reviews: 'Reviews', events: 'Events', contact: 'Contact', book: 'Booking', faq: 'FAQ', policies: 'Policies', privacy: 'Privacy', terms: 'Terms' }
+const chunkName = { music: 'Sessions', 'spoken-word': 'Sessions', studio: 'Studio', services: 'Services', gear: 'Gear', pricing: 'Pricing', blog: 'Blog', reviews: 'Reviews', events: 'Events', contact: 'Contact', book: 'Booking', faq: 'FAQ', policies: 'Policies', privacy: 'Privacy', terms: 'Terms' }
 function routeHints(route) {
   const hints = []
   const chunk = chunkName[route] && chunkFor(chunkName[route])
@@ -67,7 +64,6 @@ function routeHints(route) {
 
 const routes = [
   ...fixedRoutes,
-  ...engineerRoutes,
   ...serviceRoutes,
   ...neighborhoodRoutes,
   ...blogRoutes,
@@ -100,7 +96,12 @@ async function setMeta(html, route, title, description, noindex = true) {
   const url = `${site}/${route}`
   const safeTitle = escapeHtml(fullTitle)
   const safeDescription = escapeHtml(description)
-  const openingColor = route === 'spoken-word' ? '#e8d8bc' : '#f1e5cd'
+  // Match the first paint to the route's usePageColor before JavaScript runs.
+  const openingColor = route === 'spoken-word' ? '#e8d8bc'
+    : /^(contact|reviews)$/.test(route) ? '#e7d4b1'
+    : /^(events|services|engineers(?:\/.*)?)$/.test(route) ? '#d5d6bd'
+    : /^(blog|faq|policies|privacy|terms|services\/.+|neighborhoods\/.+)$/.test(route) ? '#e1d5bd'
+    : '#f1e5cd'
   const robots = noindex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
@@ -119,15 +120,15 @@ async function setMeta(html, route, title, description, noindex = true) {
     // The home photograph is preloaded for `/` only; other routes open on different pictures.
     .replace(/\s*<link rel="preload" as="image"[^>]*>/g, '')
     .replace('</head>', `${routeHints(route)}</head>`)
-    .replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`)
-    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${safeDescription}$2`)
+    .replace(/<title>.*?<\/title>/, () => `<title>${safeTitle}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (_, start, end) => start + safeDescription + end)
     .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, `$1${robots}$2`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${safeTitle}$2`)
-    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${safeDescription}$2`)
+    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, (_, start, end) => start + safeTitle + end)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, (_, start, end) => start + safeDescription + end)
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${safeTitle}$2`)
-    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${safeDescription}$2`)
+    .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, (_, start, end) => start + safeTitle + end)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, (_, start, end) => start + safeDescription + end)
 
   await assertRootAbsoluteAssets(output, `/${route}`)
   return output

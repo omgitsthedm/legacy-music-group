@@ -47,7 +47,7 @@ export default function Footer() {
                 <Youtube size={16} />
               </a>
             </div>
-            <div id="site-credit" className="studio-footer-credit"><LifiCredit size="1rem" /></div>
+            <div id="site-credit" className="studio-footer-credit"><LifiCredit /></div>
             <MotionToggle className="footer-motion-control" />
           </div>
 
@@ -59,8 +59,8 @@ export default function Footer() {
                 { label: 'Music', href: '/music' },
                 { label: 'Spoken word', href: '/spoken-word' },
                 { label: 'Gear', href: '/gear' },
-                { label: 'Engineers', href: '/engineers' },
                 { label: 'Pricing', href: '/pricing' },
+                { label: 'Plan a session', href: '/book' },
               ].map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className={colLink}>

@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { publicRoutes as routes } from './public-routes.mjs';
 const productionRelease=process.env.QA_RELEASE_MODE==='production';
-const sampled=['/','/music','/spoken-word','/studio','/services','/pricing','/engineers','/contact'];
+const sampled=['/','/music','/spoken-word','/studio','/services','/pricing','/book','/contact'];
 const shots=process.env.QA_SCREENSHOTS || '../screenshots/preserved-local';
 for(const width of [390,1440]) test(`original routes render at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:width===390?844:1000});
@@ -148,10 +148,10 @@ test('every public route contains actual content and schema before JavaScript',a
 });
 test('deep links, historical aliases, held commerce, and crawl headers survive',async({request})=>{
  const missing=await request.get('/not-a-real-legacy-page');expect(missing.status()).toBe(404);
- const old=await request.get('/engineers/1',{maxRedirects:0});expect(old.status()).toBe(301);expect(old.headers().location).toContain('/engineers/matthew');
+ const old=await request.get('/engineers/1',{maxRedirects:0});expect(old.status()).toBe(301);expect(old.headers().location).toBe('/book');
  const formerService=await request.get('/services/recording/',{maxRedirects:0});expect(formerService.status()).toBe(301);expect(formerService.headers().location).toBe('/services');
  const formerBooking=await request.get('/service-plus/',{maxRedirects:0});expect(formerBooking.status()).toBe(301);expect(formerBooking.headers().location).toBe('/book');
- const booking=await request.get('/book');expect(booking.status()).toBe(200);expect(await booking.text()).toContain('<title>Book a Session | Legacy Music Group</title>');
+ const booking=await request.get('/book');expect(booking.status()).toBe(200);expect(await booking.text()).toContain('<title>Book a Recording Session in Dallas | Legacy Music Group</title>');
  for(const [path,target] of [['/recording-studio/','/'],['/courses/drums-course/','/']]){
   const formerPage=await request.get(path,{maxRedirects:0});expect(formerPage.status(),path).toBe(301);expect(formerPage.headers().location,path).toBe(target);
  }

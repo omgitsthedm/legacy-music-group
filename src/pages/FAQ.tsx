@@ -6,12 +6,12 @@ import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { pageColors, usePageColor } from '../lib/page-theme'
 import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schemas'
-import { contact, faqs } from '../lib/data'
+import { faqs } from '../lib/data'
 import { studioImages } from '../lib/studio-images'
 
 export default function FAQ() {
   usePageColor(pageColors.oat)
-  useSeo({ title: 'Studio FAQ', description: 'Current contact, booking, and location information for Legacy Music Group.', path: '/faq' })
+  useSeo({ title: 'Dallas Recording Studio FAQ', description: 'Find studio rates, session preparation tips and directions to Legacy Music Group in Deep Ellum, Dallas.', path: '/faq' })
 
   const categories = Array.from(new Set(faqs.map((f) => f.category)))
 
@@ -26,7 +26,7 @@ export default function FAQ() {
             <p className="mt-5 max-w-[30rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(52,43,36,0.72)]">Recording rates, file preparation and visiting the studio.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link to="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request" className="btn-gold btn-press font-body" data-legacy-event="booking_start">Email about a session</Link>
-              <a href={`mailto:${contact.email}`} className="link-live font-body text-[1rem] font-medium text-[#342b24]">Email the studio</a>
+              <Link to="/book" className="link-live font-body text-[1rem] font-medium text-[#342b24]">What to send when booking</Link>
             </div>
             <div className="relative mt-12 hidden w-[72%] lg:block">
               <Frame image={studioImages.vocalMic} shape="round" ring className="aspect-square w-full" imgClassName="object-[50%_35%]" sizes="30vw" />

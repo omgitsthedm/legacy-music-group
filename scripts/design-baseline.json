@@ -1,7 +1,13 @@
 {
   "source": "Local studio tour with four individually sourced Google reviews, December 11, 2026",
-  "cssSha256": "ee2f0aa6746eaa9e5a86b16ec799c1d4516c3b37486b07bff0051af3fbdef660",
+  "cssSha256": "54b98ee1cb75196568ac115175b97af5a348d9a1b0ca5d4ddad6c7892d5de728",
   "files": {
+    "public/lf-steam.png": "54a742641e413ba978a2de611fdc8abfea49dc61c3133e20c7d0ad2b56a61bfd",
+    "public/lf-steam.gif": "045e077a0ea3f080c50cad7f405a47c57b7f478e334b064768d3d6733e2d155e",
+    "public/fonts/lf-barlow.woff2": "2d797dd8b35dcb3413e1af9d7052b3f4f8c341a147cdcb01f4f06af80db53289",
+    "src/components/GuideLink.tsx": "98a72efbd19acf3b99e4ca597c8771ce92d86f7039e433000763f481a0b5e9a2",
+    "src/components/SessionGuide.tsx": "dd354d6c13ce582ffbaa2158b510d5bc32d6db8c5369843b7d3f6ee151cdb9b3",
+    "src/styles/session-guide.css": "f8ed21dd9c9970560d6c4f1b99b822f726ea09f034fa7c6554a904d16bd3e37b",
     "index.html": "281bde919961ad85d62309ec319b1545a32dc6020ecf21cf060afec7b1d7c9bb",
     "public/_headers": "de30b14e8a881ff61c6d2c9f580588cbd1e3ada2254c3c376bf23e55efc4861b",
     "public/favicon.ico": "a2dcc8b294a0df7533f467a35c45f2acafa9b5d4365591f229fe67a38ecf6402",
@@ -119,7 +125,7 @@
     "public/images/team-terry.webp": "4e5ec9df350ef40e070f150afdbd1d5d2240cb7994f621bb889bdec24f50ad67",
     "public/images/team-wayne.webp": "ec38162aea37b05c5acc6845b51497b5e1ffb72831177d8645caca4542dc1a53",
     "public/images/vocal-mic.webp": "2b8bc97c7f78267b705b3f897d2553b2da638fcba3942d0f460490fb7943a914",
-    "public/llms.txt": "62ed1582ff1d09f9a931f152181ae4b17e173540bee9c10dbc4d40ee75095f1f",
+    "public/llms.txt": "8ee17b3e9feb8c5220d47471577896442f102f397bb052fa91336a57c594292f",
     "public/materials/grille-cloth.svg": "3139cda080d6296cfb507d0567160d3c53b796a33b6ca71ca923ad21eabea888",
     "public/materials/microphone-mesh.svg": "f5ecba18edb6a7ee625feb3577c2f8740b60c54861a36601169c0e231065707f",
     "public/materials/patch-lead/open-large.webp": "8d0a261fca4f77e3748eb2594bafd40aeae94607bacfda0878f65abcea4ef9d6",
@@ -129,17 +135,18 @@
     "public/materials/patch-lead/seated-large.webp": "1830f5b84cb67b3a78bb210548330a7059505386af6064abc21b6a701a8bd8f2",
     "public/materials/patch-lead/seated-phone.webp": "1ac10c29e69ccc6c9cf29d54906e1d1c01d4adbe1bf1b9f8b15e7d71ab55d38e",
     "public/robots.txt": "8831a1a111df6c8f22bca5a41ff267c560c55d15ac9a65fc1864eb3254c7e2d7",
-    "public/site.webmanifest": "bf1992f0453ef19a004266ea89ef2bb54e5aba9a6e1343421d9e583dc253eb14",
+    "public/site.webmanifest": "930f58b17f077a30acb3bfc15079c4e1b4c69906af21213ad87ed43136c83408",
     "scripts/art/pack-patch-lead.sh": "fe9675acf5bff7ac4779282dca20fb9877d1bff7d606d978bfe0634b0948f28b",
     "scripts/art/render-patch-lead.py": "1816029f2bb754e382c8f7c6b3972bdec6db6873bfb13853dcd02e0557887007",
     "scripts/editorial-asset-provenance.json": "0349a88f2080c1feb55e846e642d1236e9bb9d4c79dbc48542b5027adc1d3638",
-    "scripts/finalize.mjs": "e4bb6e57f1eb511b4c384124c905d5ab55b17acde9d43e509c448c2dede686da",
-    "scripts/prerender-content.mjs": "95f5c713f29ed4384deb6c45d67483a7eb61fa9dce56b6d2e4de48de3b9a60bf",
-    "scripts/prerender-meta.mjs": "462550464d9de8438173ac843cb915dd3218e2598dd77df8927104f32a777328",
+    "scripts/finalize.mjs": "bdf085a9e6ea326c726afb8cea49de1ad130ff5910f6bade7ef2896a3cf2aada",
+    "scripts/prerender-content.mjs": "3cf60bfc6076b3b5b01cb9226a5c52d6072f57052adc9e7585a595971b9a63b9",
+    "scripts/prerender-meta.mjs": "cee4b60915a9bd753a3d730ed96f35efb1d994c08fabd44fea908aab2df237ee",
     "src/App.css": "a0715e0a09edbd0fbde65816a75e0fa0fc8b314c5260c0768c19bf3aac22621a",
-    "src/App.tsx": "aea64ef42fdcec1affd36a0a2c3f0ec3281459678e6d736ee475bc0fd2c96f1a",
+    "src/lib/photo-entry.ts": "ecdc2c3dc97775335bd1ae1b1c597096e2f6eb87acaa737fcac97c976b2b0117",
+    "src/App.tsx": "3c14de7486b650cc134cb1690d32d7fd10bf311080f64c30e2cf900fbdf67de4",
     "src/components/AnalogDeck.tsx": "9c778c5bdd0fb0a61b6f62a51f046fc8d1607b2f088c0530c03113a8a9ddca46",
-    "src/components/AnalyticsConsent.tsx": "01dcfd9638cc633f58ac462bb12ddc9efcfc7abc40da2c2206e9a09377e9e00c",
+    "src/components/AnalyticsConsent.tsx": "cf78738589d179b0cde38f0d5c0a8a87c231280349fdd3a37eb9c2a8e7d4cbbe",
     "src/components/BookingFlow.tsx": "6d8692bfefb4a9fbf1c34c09af180c0db446ef44d8b590fbc2acaac0c25d8190",
     "src/components/CablePlug.tsx": "15be343349b3b5b5f8bc6b8df86a40f8498586bcd3d9de8f4f5a3beba976ea31",
     "src/components/CloseCall.tsx": "5ce6fb9fe345e2de435ac4b3bbd92ea81dfe7c3710e3d4afd0ec87f597f0155b",
@@ -147,10 +154,10 @@
     "src/components/ControlRoomPhoto.tsx": "bcdf1696f3e908f98283d8d8dd791d678c0eafafd27b2fd38a8dbe93ad2586ec",
     "src/components/Dock.tsx": "5848cea64f0cf2698c015b5224809e26afff1fb280f12e369850c1918af23337",
     "src/components/FaqList.tsx": "bfe3e78ec193d6bd1fca456792ee689dcc46da79c823959f653bbb814a0965b2",
-    "src/components/Footer.tsx": "128d278d101744d624c7bcc688315303949d58156e51543dca9c8b2a758ebcfb",
+    "src/components/Footer.tsx": "fe6f7c0a57b21fd21cde0de23c5bfeaa1639e91ab116ceb8fc7b3c365f98615c",
     "src/components/Frame.tsx": "84e2c030d1388ae84cb371cca1871886897c78bf72523d3a4aabfec03d47e4c3",
-    "src/components/JourneyCables.tsx": "09b583d08b2d561066c1b2c1dc28c4ae58371296a7c14f3864c98daaefe5690f",
-    "src/components/LifiCredit.tsx": "d63ed9fdb5ac30f112d0d602e13f52e2c470cf062b09413ed54c317a15e1b6f3",
+    "src/components/JourneyCables.tsx": "a4cb788d95902d7b5136669cc9174427ecb34171386e40ecabbf6319d20282e2",
+    "src/components/LifiCredit.tsx": "f462361fbf4ca7d1c75641b24009eb7ab3817b6655ffd98798736c20517af19e",
     "src/components/Navbar.tsx": "2fcd2934b9e70db647491c2cc70ef17afe6f6b1aa28d316a8c10ed5c37335131",
     "src/components/PageOpener.tsx": "51e778aa599a00b60a08a098b03f318bb335afec30ecd79ed002e8c56ff4306e",
     "src/components/Quickbook.tsx": "d5de1f3521cffd4425cbb3e993eab3f499da8ffb63d8ee2038ed7d44067940d7",
@@ -168,38 +175,38 @@
     "src/entry-server.tsx": "b502b2b734f97aa84f6f8887ace072228df3c41733669b24f7f42ad5d8b0b33d",
     "src/index.css": "ff3c0f8306c8a9338986332a3e27d7b895720be321f9a22afe12be843fec0a1d",
     "src/lib/analog-deck.ts": "8c33c43f4a9795a745b09099089405ccd4b0c309979a11543df85361bcbab6bc",
-    "src/lib/data.ts": "fcccf8d5a914fd535df5981d6dd3b9d4687c3ddcaeec54d10b317964f97d978d",
+    "src/lib/data.ts": "e7a0bf94d7c647dfb15267c4784b1ac01577e12ae692f436a9596b3fc0090b46",
     "src/lib/desktop-motion.ts": "c90c9f5ac7227f9c0b8e1fa4060361ce6cce6c3a0d3759181f407ea65557a247",
     "src/lib/page-theme.ts": "54ea67e33d72578094f43b48978ff35ff6edd1a71084dd45879477b3855127f7",
-    "src/lib/schemas.ts": "d0d4ef9edea39f701efeef62e37622777d92fed8a105aaf682f9b1647f0bf4be",
+    "src/lib/schemas.ts": "11a3b68bfddff11d658cf17cbb883da9146488e83f5e1327f2305b8d141a115f",
     "src/lib/seo.ts": "24639f4b171ed4d1e650f79a8edd76c1519663374fd7960e7a598347f1eb8a2e",
-    "src/lib/studio-images.ts": "faf7c25bc24145b2eb32a76d4f553de287f4e976e3a74dfd4ce6641d2e5ca15f",
+    "src/lib/studio-images.ts": "edbb49580e536da38d32b2adb000b15527a1d4ff03edba7a6df999b77fb45ba3",
     "src/lib/studio-motion.ts": "497283d8bc43e36a5f0d2599215fe3cce07280c59b94c6c50dd45cc66615a8d9",
     "src/main.tsx": "9590d7180b97071f6605e64cd2a833662303302379ee11471d11773aabb2ffa0",
     "src/pages/Blog.tsx": "1163a906377c013272be764e994438204ba1f18ae46e4127da141b17f7ea5a92",
     "src/pages/BlogPost.tsx": "5dc096437b6939b1403857e864241bf8c9f7b7c98d3ce0c6a8f0e78441836e3d",
-    "src/pages/Booking.tsx": "9315708be5d14ae1bcf198e85ba6edf9f29a2c94297cfb36b8f8a7cc7c876a0b",
+    "src/pages/Booking.tsx": "a971b01fa9fae5e15efb3c0865601eb3cb3e854301e28d6f9e2038232ea0da22",
     "src/pages/BookingConfirmation.tsx": "eb1437f3331823e357cd02eaa539c22a44883656b8ae715d60149877fd25e648",
-    "src/pages/Contact.tsx": "6c0c10404a1b9ddbb12f9fef48878cc5074cfe0851382cb31552589146302d0d",
+    "src/pages/Contact.tsx": "65cad030f15c89b2ac5c844849baf8cacd49bf85a9a994a1ca8fdcfe053028f5",
     "src/pages/EngineerProfile.tsx": "60734b2ac822a3f3a9889a82db3776dffeb5e7a3e4491d1193de983038ea475c",
-    "src/pages/Engineers.tsx": "a632d119d5a98847146dd90d9971046c3bc52d83efd07b5724ec3fbec2fd51b1",
+    "src/pages/Engineers.tsx": "8f3957e5f45b0fd1384bc7577fb21439860dcaa006ac1b54dede9a1768623b4f",
     "src/pages/Events.tsx": "259a92b0d8c61080b1c3e215f38dee9834ee37e7476d786d730a4b816ed018be",
-    "src/pages/FAQ.tsx": "b50113261f77f04479ea1832b84cf2cc70d207a3d92a2a9b4893bc560fdfeea5",
-    "src/pages/Gear.tsx": "e85478f20721546f3da3d70de16a173d0ac107a62b25bdfdf08a5ecc1bbb282e",
-    "src/pages/Home.tsx": "0fec0a56ce8ba670bb3329cb12b74087e77394dd39bb2e6db0401f982ceefbe1",
+    "src/pages/FAQ.tsx": "cb9ff48119baef35fa231c11c234958f2cc8df3ef1c15a35028618d36a2352f8",
+    "src/pages/Gear.tsx": "a4393ec62854589bf8210ea5a2a56195e794af31ab1386fda0120b6d6d62816b",
+    "src/pages/Home.tsx": "6da5f3a8248279da53d0a60d847842e8e83e82a61e086e64f03b30ab2aea6c76",
     "src/pages/NeighborhoodPage.tsx": "b905a3676508ef1973e63b5db8ad05c42e55bb10ae1917f4d2dc97af36fd6a72",
     "src/pages/Policies.tsx": "87d1188f3f453967d9592705b7bb8d1998ca122c6c4e920a26c8cd4e95838e33",
-    "src/pages/Pricing.tsx": "027f63348f92dc032ba03b342868953fe7ce7b3f31b74f85e6ba7663ff967b76",
+    "src/pages/Pricing.tsx": "25baf77d1d4b0764299bf5937737817c85040f595d54bd058b51fd5952addf3f",
     "src/pages/Privacy.tsx": "fa2f5768e4663d1d3e07627fe7e68794c86f5a6bc350d26b3b98c2b0fedd8eb1",
-    "src/pages/Reviews.tsx": "32bbf9a14cc4d074aa2bc4f7ac50448fb4e5c6c9ee56f7e9f7391d078856f8bd",
-    "src/pages/ServicePage.tsx": "8b38385a3191b1b0c37d91e9c5cd2f9a2ce9ed2c7b7e254d3253813b4c2a34b1",
-    "src/pages/Services.tsx": "5b08c3b80819ab94085d2ade35bb43891e0e2df470466fd58e35c8422426ecf4",
-    "src/pages/Sessions.tsx": "e0e388746b93918df694bf99d99c02e6043e4b1421a78cdd1bbcc3fd41e71bc3",
-    "src/pages/Studio.tsx": "df8e296985b998d9f4d6a7af9f834c4184c05606b4260b488839fb03463c2149",
+    "src/pages/Reviews.tsx": "ab7e41542bf3760315a80200d8d9637859ea360fde852e7ab6fbffba2c06b596",
+    "src/pages/ServicePage.tsx": "d164298dcd7790e680397575fc0ae28752a3cf1b258f4c9052ff3b17769e8984",
+    "src/pages/Services.tsx": "88dd35f73b90773b2dfe6cd4d533a06e32d94ba2aaeec44e3573eaa98f1b6140",
+    "src/pages/Sessions.tsx": "9478b76817dbcb5f4c51884ab6c46f453c40a4bf579ae4c9b18f18dbaed8c29a",
+    "src/pages/Studio.tsx": "d2ef11bc703f63c28e601f45101363b45aa7b09f70379a5b98e40d99e544ecae",
     "src/pages/StudioAdmin.tsx": "294b6f9cd9f897767c05775e374507059277aac1e3173263d8a3e08573296a06",
     "src/pages/Terms.tsx": "ebae7fa0551464fb0f51dedda78a5152d8df9b75ad1e59e5002ae9518d49f8cf",
     "src/styles/cable-edition.css": "0c96851e34620334b0e855599df8d0b33b9d122c5c7fc3cd05c82f834e753434",
-    "src/styles/print-tour.css": "545b975eca52ba283a502dc909a08bfc7c52389153fd5ac7deb9be10a8338d75",
+    "src/styles/print-tour.css": "3662299b7de909bb7f0cec9e601da8a950d7e010558ba96e7f15b43dbe6ed1bf",
     "src/styles/studio-brand.css": "485755952c8339a978e6cf37f2857f2cd2ec46987f479081b550e4117620ecea",
     "src/styles/studio-signal.css": "6f582a0c5e2e317944b0cec83c285bba2b88dd86d7c21749dda5a00fdf58418d",
     "src/styles/studio-story.css": "1baf5694588657f490fb77f0159c0fd2ad12408902d2c55840a549cc61f2c138",
@@ -940,6 +947,123 @@
       "src/pages/Home.tsx": "d9817eb9b9fdaf8a58c7b6654ac467889f1118146020191e08ce9dfe7bfb7e9f",
       "src/pages/Sessions.tsx": "fe3d4747b9527ebb7bf76702cc0ecf04a9d1635a745555e42eab5d9f4740799c",
       "src/styles/print-tour.css": "1531742e8ca2689d4cffd23b13183090edbf337983668b4fa2fd0d5c91c9b526"
+    }
+  },
+  "studioMotionLocal": {
+    "status": "Local performance preview only",
+    "basis": "Prioritize the existing opening photograph and match the initial browser color. Pace horizontal cable movement by distance. No artwork or CSS changes.",
+    "previousHashes": {
+      "scripts/prerender-content.mjs": "95f5c713f29ed4384deb6c45d67483a7eb61fa9dce56b6d2e4de48de3b9a60bf",
+      "src/components/JourneyCables.tsx": "09b583d08b2d561066c1b2c1dc28c4ae58371296a7c14f3864c98daaefe5690f"
+    }
+  },
+  "studioPhotoEntryLocal": {
+    "status": "Local preview only",
+    "basis": "December 13 request for photographs to blend into the scroll. Preserve still images and let the browser drive opacity.",
+    "previousHashes": {
+      "src/App.tsx": "aea64ef42fdcec1affd36a0a2c3f0ec3281459678e6d736ee475bc0fd2c96f1a",
+      "src/pages/Studio.tsx": "df8e296985b998d9f4d6a7af9f834c4184c05606b4260b488839fb03463c2149",
+      "src/styles/print-tour.css": "545b975eca52ba283a502dc909a08bfc7c52389153fd5ac7deb9be10a8338d75"
+    },
+    "previousCssSha256": "ee2f0aa6746eaa9e5a86b16ec799c1d4516c3b37486b07bff0051af3fbdef660"
+  },
+  "safariCableLocal": {
+    "status": "Local preview only",
+    "basis": "Safari full scroll: use a shared static vector clip instead of four full-height masks.",
+    "previousHashes": {
+      "src/components/JourneyCables.tsx": "48c2d3acca5f257fcff8c2d3b7bb7d5f2278934ea04628705c9b00539cca2e7b"
+    }
+  },
+  "studioSearchLocal": {
+    "status": "Local preview only",
+    "basis": "December 13 Dallas search and measurement work. Studio booking guidance, service metadata, local provider identity and consent-gated intent events. Compiled CSS unchanged.",
+    "previousHashes": {
+      "src/App.tsx": "8acdb7e36ce14c6c6bcf47cac8e31752102a0fcc3a5312394a5c0aaded5122a1",
+      "src/components/AnalyticsConsent.tsx": "01dcfd9638cc633f58ac462bb12ddc9efcfc7abc40da2c2206e9a09377e9e00c",
+      "src/lib/schemas.ts": "d0d4ef9edea39f701efeef62e37622777d92fed8a105aaf682f9b1647f0bf4be",
+      "src/pages/Booking.tsx": "9315708be5d14ae1bcf198e85ba6edf9f29a2c94297cfb36b8f8a7cc7c876a0b",
+      "src/pages/Contact.tsx": "6c0c10404a1b9ddbb12f9fef48878cc5074cfe0851382cb31552589146302d0d",
+      "src/pages/Engineers.tsx": "a632d119d5a98847146dd90d9971046c3bc52d83efd07b5724ec3fbec2fd51b1",
+      "src/pages/FAQ.tsx": "b50113261f77f04479ea1832b84cf2cc70d207a3d92a2a9b4893bc560fdfeea5",
+      "src/pages/Gear.tsx": "e85478f20721546f3da3d70de16a173d0ac107a62b25bdfdf08a5ecc1bbb282e",
+      "src/pages/Pricing.tsx": "027f63348f92dc032ba03b342868953fe7ce7b3f31b74f85e6ba7663ff967b76",
+      "src/pages/Reviews.tsx": "32bbf9a14cc4d074aa2bc4f7ac50448fb4e5c6c9ee56f7e9f7391d078856f8bd",
+      "src/pages/Services.tsx": "5b08c3b80819ab94085d2ade35bb43891e0e2df470466fd58e35c8422426ecf4",
+      "src/pages/Sessions.tsx": "e0e388746b93918df694bf99d99c02e6043e4b1421a78cdd1bbcc3fd41e71bc3",
+      "src/pages/Studio.tsx": "35fcbf454d0a45c1ab91c1cbcc97dac6a186e60fb546f22d83e0930fbf87b25f"
+    }
+  },
+  "currencyMetadataLocal": {
+    "status": "Local preview only",
+    "basis": "Keep dollar amounts intact in server-rendered HTML and social metadata",
+    "previousHashes": {
+      "scripts/prerender-content.mjs": "2586a2d799f9eb2d7dbab55ec01b3495a1d1792c92bbc1485a8ea721a04c6e8d",
+      "scripts/prerender-meta.mjs": "462550464d9de8438173ac843cb915dd3218e2598dd77df8927104f32a777328"
+    }
+  },
+  "studioSpecialtiesLocal": {
+    "status": "Local preview only",
+    "basis": "Dallas service pages and individual email handoffs. Same compiled styles and existing photographs.",
+    "previousHashes": {
+      "src/lib/data.ts": "fcccf8d5a914fd535df5981d6dd3b9d4687c3ddcaeec54d10b317964f97d978d",
+      "src/pages/ServicePage.tsx": "8b38385a3191b1b0c37d91e9c5cd2f9a2ce9ed2c7b7e254d3253813b4c2a34b1",
+      "src/pages/Services.tsx": "56327e9aafae96944a623cbdd08b5dfad9689dda9801132754c742ff3455a556",
+      "src/pages/Sessions.tsx": "9f7c769c925d0a3ff875018edfcddf9151683b52ae6918fd3b7c601bc31cf75f"
+    }
+  },
+  "studioDiscoveryLocal": {
+    "status": "Local preview only",
+    "basis": "Room rate clarification and allowlisted discovery link labels. Same compiled styles and existing photographs.",
+    "previousHashes": {
+      "src/components/AnalyticsConsent.tsx": "e947e52e22756ae938c7df47d63fa393e6f055fc13f8082feb493db439a819c1",
+      "src/lib/data.ts": "0f38b5e75554642a399f13cadd3599583b6f257e0f1f5cadc3a064699ca3d723",
+      "src/pages/Pricing.tsx": "cd6d79de4fbc5bab550a58c50950eb1abafc3675e7b6b2da8de9dbf2de913043"
+    }
+  },
+  "studioCorrections20261214": {
+    "previousCssSha256": "858c567785e32f75af5cd71f3f9b84e54a9b790640e7419a7dba5d203fbfdfaa",
+    "cssChange": "Only the unused flex-1 rule from the retired staff cards was removed.",
+    "reason": "Retire former roster, update Recording + Mixing and simplify album consultation. No style change.",
+    "previousHashes": {
+      "public/llms.txt": "62ed1582ff1d09f9a931f152181ae4b17e173540bee9c10dbc4d40ee75095f1f",
+      "scripts/finalize.mjs": "e4bb6e57f1eb511b4c384124c905d5ab55b17acde9d43e509c448c2dede686da",
+      "scripts/prerender-meta.mjs": "939747fbe782db368d429e05de31d8d32a4db6077b1c1672b40e533baba9b457",
+      "src/App.tsx": "466a96167e549f27c1241acea60debe9fbaff49a63112e553d3d7e483dd07b93",
+      "src/components/Footer.tsx": "128d278d101744d624c7bcc688315303949d58156e51543dca9c8b2a758ebcfb",
+      "src/lib/data.ts": "8e3dc304a5df35c0c307ac3719b5d19f98a23f1d6af0a60a7367770c2867b407",
+      "src/lib/studio-images.ts": "faf7c25bc24145b2eb32a76d4f553de287f4e976e3a74dfd4ce6641d2e5ca15f",
+      "src/pages/Booking.tsx": "53edd2b3db0a3056ff33061be52dfa2aea7327d8db9dc50ec283f26b1c34e2f5",
+      "src/pages/Pricing.tsx": "d9540f883c8a8b706dc642cdcb5c65e1141ca9dc12809cebbb82fdc20c98bf92",
+      "src/pages/Reviews.tsx": "572809ab53e4d7ccfdc1f9b9afc8b29c07a4bcaf7d93a06b5793ef8f04eec987",
+      "src/pages/ServicePage.tsx": "28c62e996c6ff9f870599a6caf40f4e33885af13f864471411e555afc6eb8a98"
+    }
+  },
+  "localSessionGuide20261214": {
+    "reason": "Local session guide with Lucide icons and editable email handoffs. No change to the existing main stylesheet.",
+    "previousHashes": {
+      "src/components/Footer.tsx": "547b39dff02b11c619b7634a9efaf644c43a90863438e80ce6da86c054750184",
+      "src/pages/Booking.tsx": "5185cbcd49221559027255a78d08e598ef8fb80524d8d26afbe86473c5b3e885",
+      "src/pages/Home.tsx": "0fec0a56ce8ba670bb3329cb12b74087e77394dd39bb2e6db0401f982ceefbe1",
+      "src/pages/ServicePage.tsx": "aa60fe0c400a613ac48af4cdfc848c0fc7f5534a957f168d0360df70c2cd5332",
+      "src/pages/Services.tsx": "1119f5aed7cb431b041ee050a32ea82688be5002e30fcc08d4b404b7e7884d03",
+      "src/pages/Sessions.tsx": "bd09eef5193bdc0745935ef5647b2c4d9c6a62c6093c4c104efaeb6e80d226f1"
+    }
+  },
+  "localCareMark20261214": {
+    "reason": "Restore the orange agency signature and match browser colors before hydration.",
+    "previousHashes": {
+      "public/site.webmanifest": "bf1992f0453ef19a004266ea89ef2bb54e5aba9a6e1343421d9e583dc253eb14",
+      "scripts/prerender-meta.mjs": "8cd7206df93e82f70d1b611c7ac2c52ed8051771186d1e935b24dbd32aaca601",
+      "src/components/Footer.tsx": "2ee2e0ee50c4cbf4815104ba8ce503cec49835817d10407665ad200bce7cb0ee",
+      "src/components/LifiCredit.tsx": "d63ed9fdb5ac30f112d0d602e13f52e2c470cf062b09413ed54c317a15e1b6f3",
+      "cssSha256": "54b98ee1cb75196568ac115175b97af5a348d9a1b0ca5d4ddad6c7892d5de728"
+    }
+  },
+  "steamAssembly20261214": {
+    "reason": "Use original 128px Steam Assembly GIF and still for reduced motion.",
+    "previousHashes": {
+      "src/components/LifiCredit.tsx": "caffd15ff4155723278284398d4e5774ca2258b5782652ba94ea2c1c5f9f4457",
+      "cssSha256": "89ef7b402438094226ec0aa8bf0195edde609eacff4d5f4e06dfd5d0bf1cc72b"
     }
   }
 }

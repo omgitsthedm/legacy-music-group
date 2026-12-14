@@ -59,7 +59,7 @@ export const localBusinessSchema = {
   parentOrganization: { '@id': ORG_REF },
   priceRange: BUSINESS.priceRange,
   image: `${SITE.url}/images/og-legacy-studio.jpg`,
-  sameAs: BUSINESS.sameAs,
+  sameAs: [...BUSINESS.sameAs, contact.maps.google, 'https://maps.apple.com/place?place-id=I639F2676ED4BFAAA'],
   address: {
     '@type': 'PostalAddress',
     streetAddress: BUSINESS.address.street,
@@ -157,6 +157,7 @@ export const buildBreadcrumbSchema = (items: { name: string; path: string }[]) =
 // --- Service -------------------------------------------------------------
 
 export interface ServiceSchemaInput {
+  sessionPath?: '/music' | '/spoken-word'
   name: string
   slug: string
   description: string
@@ -173,16 +174,16 @@ export interface ServiceSchemaInput {
 export const buildServiceSchema = (s: ServiceSchemaInput) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
-  '@id': `${SITE.url}/services/${s.slug}#service`,
+  '@id': `${SITE.url}${s.sessionPath ?? `/services/${s.slug}`}#service`,
   name: s.name,
   description: s.description,
-  provider: { '@id': ORG_REF },
+  provider: { '@id': LOCAL_REF },
   serviceType: s.serviceType ?? s.name,
   areaServed: [
     { '@type': 'City', name: 'Dallas' },
     { '@type': 'AdministrativeArea', name: 'Dallas-Fort Worth Metroplex' },
   ],
-  url: `${SITE.url}/services/${s.slug}`,
+  url: `${SITE.url}${s.sessionPath ?? `/services/${s.slug}`}`,
   ...(s.startingPrice
     ? {
         offers: {

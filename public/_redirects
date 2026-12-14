@@ -1,9 +1,9 @@
 # Valid routes are emitted as static HTML during the build.
-# Preserve former numeric engineer URLs while the canonical sitemap uses names.
-/engineers/1    /engineers/matthew  301
-/engineers/2    /engineers/ray      301
-/engineers/3    /engineers/wayne    301
-/engineers/4    /engineers/terry    301
+# Former team links now go directly to booking inquiries.
+/engineers /book 301
+/engineers/* /book 301
+/team /book 301
+/team/* /book 301
 
 # Preserve former WordPress entry points on their native Legacy equivalents.
 /service-plus/                 /book                                                    301
@@ -25,9 +25,6 @@
 /services/editing/             /services                                                301
 /services/production/          /services                                                301
 /services/sound-design/        /services                                                301
-/team/                         /engineers                                               301
-/team/wayne/                   /engineers/wayne                                         301
-/team/terry/                   /engineers/terry                                         301
 /equipment/                    /gear                                                    301
 /about-2/                      /studio                                                  301
 /classic-blog/icing-or-no-icing/          /blog                                         301

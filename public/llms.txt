@@ -6,14 +6,10 @@ Email: mz@legacymusicgroup.com
 
 ## Services and published rates
 
-Recording: $75/hour, two-hour minimum. Mixing: from $150. Mastering: $30.
+Recording + Mixing: $100/hour, two-hour minimum ($200). Standalone mixing: from $150. Mastering: $30.
 Custom production: $500. Music business consultation: $99. Lessons: $100.
 Packages list studio time, mixes, masters, and artwork, with photos and video in larger options.
 Confirm scope, room, engineer, fees, payment terms, revisions, and delivery with the studio.
-
-## Team
-
-Booking contact: mz@legacymusicgroup.com. Ray Dallas: head engineer. Wayne: studio engineer and producer. Terry: maintenance engineer.
 
 ## Useful pages
 
@@ -22,7 +18,7 @@ Booking contact: mz@legacymusicgroup.com. Ray Dallas: head engineer. Wayne: stud
 - Services: __SITE_ORIGIN__/services
 - Rates: __SITE_ORIGIN__/pricing
 - Gear: __SITE_ORIGIN__/gear
-- Team: __SITE_ORIGIN__/engineers
+- Book: __SITE_ORIGIN__/book
 - FAQ: __SITE_ORIGIN__/faq
 - Session guides: __SITE_ORIGIN__/blog
 - Contact: __SITE_ORIGIN__/contact

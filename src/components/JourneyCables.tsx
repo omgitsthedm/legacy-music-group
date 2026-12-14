@@ -5,6 +5,31 @@ import CablePlug from './CablePlug'
 /** Two flat ink paths share one continuous drawing. Anchor heights are measured
  * only on reflow; native scrolling moves the drawing along with the printed page. */
 const fallback='M 860 -20 C 840 150 978 160 968 320 S 970 595 843 625 C 510 696 75 610 32 790 S 30 1290 123 1350 C 375 1430 945 1335 970 1510 S 962 1960 882 2000 C 602 2080 60 2005 30 2190 S 45 2550 93 2700 C 240 2790 932 2720 975 2950 S 958 4180 906 4270 C 874 4350 755 4410 745 4450'
+// One static vector clip for both wires and plugs. A full-height alpha mask
+// on each moving element forces Safari to rasterize the whole tour on scroll.
+// Merge overlapping caption and photo cutouts by scanning their horizontal bands.
+function printableArea(bounds: Element, width: number, height: number) {
+  const holes = Array.from(bounds.querySelectorAll<SVGRectElement>('rect'), rect => {
+    const x = rect.x.baseVal.value, y = rect.y.baseVal.value
+    return { x, y, right: x + rect.width.baseVal.value, bottom: y + rect.height.baseVal.value }
+  }).filter(r => r.right > r.x && r.bottom > r.y).sort((a,b) => a.x - b.x)
+  const edges = [...new Set([0, height, ...holes.flatMap(r => [r.y, r.bottom])])]
+    .filter(y => y >= 0 && y <= height).sort((a,b) => a-b)
+  let path = ''
+  for (let i=1; i<edges.length; i++) {
+    const top = edges[i-1], bottom = edges[i]
+    let left = 0
+    for (const r of holes) {
+      if (r.y >= bottom || r.bottom <= top) continue
+      const end = Math.min(width,r.x)
+      if (end > left) path += `M${left} ${top}H${end}V${bottom}H${left}Z`
+      left = Math.max(left,r.right)
+    }
+    if (left < width) path += `M${left} ${top}H${width}V${bottom}H${left}Z`
+  }
+  return path
+}
+
 export default function JourneyCables(){
   const svg=useRef<SVGSVGElement>(null)
   useEffect(()=>{
@@ -18,7 +43,7 @@ export default function JourneyCables(){
     const connection=(navigator as Navigator&{connection?:EventTarget&{saveData?:boolean}}).connection
     const draw=()=>{
       drawFrame=0;if(!drawing||!motion||!routes.length)return
-      const reach=window.scrollY-docTop+document.documentElement.clientHeight*.94
+      const reach=window.scrollY-docTop+document.documentElement.clientHeight*.88
       for(const [i,r] of routes.entries()){
         const y=reach-i*(innerWidth<761?7:15),arr=r.levels
         let lo=0,hi=arr.length-1
@@ -64,6 +89,7 @@ export default function JourneyCables(){
           }
           labelMask.replaceChildren(frag)
         }
+        drawing.querySelector('#printable-area path')?.setAttribute('d', printableArea(mask,w,h))
       }
       const traces:Point[][]=[]
       {
@@ -75,7 +101,9 @@ export default function JourneyCables(){
         const pts:Point[]=[{x:sx,y:start}]
         const C=(x1:number,y1:number,x2:number,y2:number,x3:number,y3:number)=>{
           d+=' C '+pt(x1,y1)+' '+pt(x2,y2)+' '+pt(x3,y3)
-          const a=pts[pts.length-1],count=Math.max(3,Math.ceil((Math.hypot(x1-a.x,y1-a.y)+Math.hypot(x2-x1,y2-y1)+Math.hypot(x3-x2,y3-y2))/6))
+          // Long straight runs need far fewer samples than a tight turn.
+          const a=pts[pts.length-1],spacing=(x1===a.x&&x2===a.x&&x3===a.x)||(y1===a.y&&y2===a.y&&y3===a.y)?32:6
+          const count=Math.max(3,Math.ceil((Math.hypot(x1-a.x,y1-a.y)+Math.hypot(x2-x1,y2-y1)+Math.hypot(x3-x2,y3-y2))/spacing))
           for(let j=1;j<=count;j++){const t=j/count,o=1-t,aa=o*o*o,bb=3*o*o*t,cc=3*o*t*t,dd=t*t*t
             pts.push({x:aa*a.x+bb*x1+cc*x2+dd*x3,y:aa*a.y+bb*y1+cc*y2+dd*y3})}
         }
@@ -146,13 +174,22 @@ export default function JourneyCables(){
         const path=drawing.querySelector<SVGPathElement>('#lead-'+id),group=drawing.querySelector<SVGGElement>('.lead-'+id),tip=drawing.querySelector<SVGGElement>('.tip-'+id)
         if(!path||!group||!tip)continue
         const points=traces[id==='copper'?0:1],distances=[0],levels=[points[0].y]
-        for(let j=1;j<points.length;j++){const p=points[j],q=points[j-1];distances.push(distances[j-1]+Math.hypot(p.x-q.x,p.y-q.y));levels.push(Math.max(levels[j-1],p.y))}
+        // Budget scroll travel for horizontal runs too. Mapping only by Y
+        // used to snap the plug across a whole row in one animation frame.
+        const speed = Math.max(2.2, w / (document.documentElement.clientHeight * .44))
+        for (let j=1; j<points.length; j++) {
+          const p=points[j], q=points[j-1]
+          const step=Math.hypot(p.x-q.x,p.y-q.y)
+          distances.push(distances[j-1]+step)
+          levels.push(Math.max(levels[j-1]+step/speed,p.y))
+        }
         routes.push({group,tip,length:distances[points.length-1],levels,points,distances,last:-10})
       }
       sync();drawing.dataset.measured='true'
     }
     let disposed=false
-    const queue=()=>{if(!raf&&!disposed)raf=requestAnimationFrame(layout)};layout();
+    const queue=()=>{if(!raf&&!disposed)raf=requestAnimationFrame(layout)}
+    queue()
     void document.fonts?.ready.then(queue);document.fonts?.addEventListener('loadingdone',queue);
     const copy=new MutationObserver(queue);for(const el of root.querySelectorAll('figcaption,.warm-session-copy,.warm-close-copy'))copy.observe(el,{subtree:true,childList:true,characterData:true});
     const off=onMotionChange(sync);window.addEventListener('scroll',wake,{passive:true});connection?.addEventListener?.('change',sync)
@@ -160,13 +197,15 @@ export default function JourneyCables(){
     return()=>{disposed=true;copy.disconnect();document.fonts?.removeEventListener('loadingdone',queue);off();window.removeEventListener('scroll',wake);connection?.removeEventListener?.('change',sync);cancelAnimationFrame(drawFrame);obs?.disconnect();window.removeEventListener('resize',queue);cancelAnimationFrame(raf)}
   },[])
   return <svg className="journey-cables" viewBox="0 0 1000 4500" preserveAspectRatio="none" aria-hidden="true" focusable="false" ref={svg}>
-    <defs><mask id="wire-behind-print" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>{[0,1,2,3,4,5,6].map(n=><rect key={n} data-window={n} fill="black"/>)}<g data-label-knockouts="" fill="black"/></mask><path id="cable-spine" d={fallback}/><path id="lead-copper" d={fallback}/><path id="lead-wine" d={fallback} transform="translate(-8 6)"/></defs>
+    <defs><clipPath id="printable-area"><path/></clipPath><g id="wire-behind-print">{[0,1,2,3,4,5,6].map(n=><rect key={n} data-window={n} fill="black"/>)}<g data-label-knockouts="" fill="black"/></g><path id="cable-spine" d={fallback}/><path id="lead-copper" d={fallback}/><path id="lead-wine" d={fallback} transform="translate(-8 6)"/></defs>
     <g className="unmeasured-leads" fill="none" aria-hidden="true"><path d="M14 0V4500" stroke="var(--lead-rust)"/><path d="M28 0V4500" stroke="var(--lead-honey)"/></g>
-    {(['wine','copper'] as const).map(c=><g key={c} className={'one-lead lead-'+c} mask="url(#wire-behind-print)" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <g clipPath="url(#printable-area)">
+    {(['wine','copper'] as const).map(c=><g key={c} className={'one-lead lead-'+c} fill="none" strokeLinecap="round" strokeLinejoin="round">
       <use href={'#lead-'+c} className="wire-ink"/>
     </g>)}
-    {(['wine','copper'] as const).map(c=><g key={c} className={'moving-plug tip-'+c} mask="url(#wire-behind-print)" opacity="0" aria-hidden="true">
+    {(['wine','copper'] as const).map(c=><g key={c} className={'moving-plug tip-'+c} opacity="0" aria-hidden="true">
       <CablePlug/>
     </g>)}
+    </g>
   </svg>
 }

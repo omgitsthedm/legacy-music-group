@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { MapPin, Mail } from 'lucide-react'
 import PageOpener from '../components/PageOpener'
 import JsonLd from '../components/JsonLd'
@@ -14,8 +15,8 @@ const noteClass = 'mt-1 font-body text-[0.9rem] text-[#655442]'
 export default function Contact() {
   usePageColor(pageColors.sand)
   useSeo({
-    title: 'Contact',
-    description: 'Contact Legacy Music Group about your studio project in Dallas.',
+    title: 'Dallas Studio Directions & Contact',
+    description: 'Find Legacy Music Group at 2815 Main St, Suite A, in Deep Ellum, Dallas. Get Google or Apple Maps directions and email the studio for session dates.',
     path: '/contact',
   })
 
@@ -51,7 +52,7 @@ export default function Contact() {
               <a href={`mailto:${contact.email}`} className={`${valueClass} inline-flex items-center text-[1.05rem] sm:text-[1.15rem] transition-colors duration-300 hover:text-[#85452f]`}>
                 {contact.email}
               </a>
-              <p className={noteClass}>Studio bookings</p>
+              <p className={noteClass}><Link className="journey-link" to="/book">How to book a session</Link></p>
             </dd>
           </div>
         </dl>
