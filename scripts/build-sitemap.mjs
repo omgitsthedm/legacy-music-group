@@ -6,6 +6,7 @@
  *   RELEASE_MODE=production APPROVED_SITE_ID=... npm run build
  */
 import { createProof } from './indexnow.mjs'
+import { privatePages } from './private-pages.mjs'
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
@@ -32,7 +33,7 @@ if (!indexable) {
 } else {
   const urls = walk(dist)
     .map((p) => `/${relative(dist, p).replace(/index\.html$/, '').split(sep).join('/')}`)
-    .filter((route) => route !== '/404/')
+    .filter((route) => route !== '/404/' && !privatePages.has(route.slice(1, -1)))
     // Match each page's canonical URL, which has no trailing slash.
     .map((route) => (route === '/' ? route : route.replace(/\/$/, '')))
     .sort((a, b) => a.localeCompare(b))

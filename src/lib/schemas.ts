@@ -1,5 +1,5 @@
 import { SITE } from './seo'
-import { contact } from './data'
+import { contact, pricingTiers, alaCarteServices } from './data'
 
 const BUSINESS = {
   legalName: 'Legacy Music Group',
@@ -12,7 +12,6 @@ const BUSINESS = {
     country: 'US',
     neighborhood: 'Deep Ellum',
   },
-  phone: '+1-214-377-9729',
   email: 'mz@legacymusicgroup.com',
   priceRange: '$$',
   sameAs: [
@@ -92,6 +91,39 @@ export const websiteSchema = {
   inLanguage: 'en-US',
 }
 
+// The rates page is the source of the catalog. Its 14 entries are visible
+// offers. No wholesale availability, instant booking or unlisted rates.
+export const studioRateCatalog = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  '@id': SITE.url + '/pricing#catalog',
+  url: SITE.url + '/pricing',
+  name: 'Legacy Music Group studio rates',
+  itemListElement: [...pricingTiers, ...alaCarteServices].map(row => {
+    const hourly = row.price.endsWith('/hour') || ('unit' in row && row.unit.startsWith('/hour'))
+    const base = /^\$([\d,]+)(\+|\/hour)?$/.exec(row.price)
+    const quoted = row.name === 'Listening Parties' || !base
+    const description = 'unit' in row ? row.price + ' ' + row.unit : row.description
+    return {
+      '@type': 'Offer',
+      name: row.name,
+      description,
+      url: SITE.url + '/pricing',
+      seller: { '@id': LOCAL_REF },
+      itemOffered: { '@type': 'Service', name: row.name, provider: { '@id': LOCAL_REF } },
+      ...(row.name === 'Recording + Mixing' ? {
+        eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 2, unitCode: 'HUR' },
+      } : {}),
+      ...(!quoted ? { priceSpecification: {
+        '@type': hourly ? 'UnitPriceSpecification' : 'PriceSpecification',
+        priceCurrency: 'USD',
+        [base[2] === '+' ? 'minPrice' : 'price']: Number(base[1].replaceAll(',', '')),
+        ...(hourly ? { unitCode: 'HUR', unitText: 'hour' } : {}),
+      } } : {}),
+    }
+  }),
+}
+
 // --- FAQ ----------------------------------------------------------------
 
 export interface FaqEntry {
@@ -162,6 +194,7 @@ export interface ServiceSchemaInput {
   slug: string
   description: string
   serviceType?: string
+  photo?: string
   startingPrice?: string
   faqs?: FaqEntry[]
 }
@@ -179,6 +212,7 @@ export const buildServiceSchema = (s: ServiceSchemaInput) => ({
   description: s.description,
   provider: { '@id': LOCAL_REF },
   serviceType: s.serviceType ?? s.name,
+  ...(s.photo ? { image: new URL(s.photo, SITE.url).href } : {}),
   areaServed: [
     { '@type': 'City', name: 'Dallas' },
     { '@type': 'AdministrativeArea', name: 'Dallas-Fort Worth Metroplex' },
@@ -188,6 +222,10 @@ export const buildServiceSchema = (s: ServiceSchemaInput) => ({
     ? {
         offers: {
           '@type': 'Offer',
+          url: SITE.url + '/pricing',
+          ...(s.slug === 'artist-development' ? {} : {
+            eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 2, unitCode: 'HUR' },
+          }),
           price: s.startingPrice,
           priceCurrency: 'USD',
           priceSpecification: {

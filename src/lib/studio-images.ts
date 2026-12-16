@@ -78,11 +78,11 @@ export const studioImages = {
     'The lounge at Legacy under violet light, with a leather couch and framed plaques on the wall.',
   ),
   loungeMural: image(
-    'editorial/lounge-wide-1280.webp', 1280, 853,
+    'editorial/lounge-wide-1280.webp', 1280, 855,
     'Leather couches and a table in the studio lounge.',
   ),
   muralHallway: image(
-    'editorial/b-room-entry-1280.webp', 1280, 853,
+    'editorial/b-room-entry-1280.webp', 1280, 720,
     'The B Room with its production desk, piano and seating.',
   ),
   frontDoor: image(
@@ -91,7 +91,7 @@ export const studioImages = {
   ),
   portraitsWall: image(
     'portraits-wall.webp', 1600, 900,
-    'The hallway at Legacy under pink light: a row of artist portraits on canvas.',
+    'Control Room A’s mixing console beneath two screens showing a session.',
   ),
   loungeDay: image(
     'lounge-day.webp', 1600, 1067,
@@ -107,7 +107,7 @@ export const studioImages = {
   ),
   detailFaders: image(
     'detail-faders.webp', 1400, 720,
-    'The Avid C24 control surface in Control Room A, faders lit.',
+    'The mixing desk, chair and session screens in Control Room A.',
   ),
   cutMic: image('cut-mic.webp', 1093, 720, 'A studio microphone in its shock mount with a pop filter, lit blue.'),
   cutOutboard: image('cut-outboard.webp', 1400, 773, 'The outboard rack: tube channel strip, compressor and patchbay.'),
@@ -129,3 +129,25 @@ const bySrc = new Map<string, StudioImage>(Object.values(studioImages).map((entr
 /** Look up the real description and intrinsic size for an image path used in page data. */
 export const describeImage = (src: string, fallbackAlt: string): StudioImage =>
   bySrc.get(src) ?? { src, alt: fallbackAlt, width: 1600, height: 900 }
+
+// Use source dimensions for desktops and only offer sizes that actually exist.
+// No tracking parameter or external image proxy is needed for these variants.
+const sizedPhotos = new Set([
+  'b-room-desk', 'b-room-keys', 'b-room-violet', 'b-room', 'control-room-a',
+  'control-room-console', 'control-room-night', 'outboard-rack', 'iso-booth-mic',
+  'vocal-mic', 'lounge-violet', 'portraits-wall', 'lounge-day', 'detail-faders',
+])
+
+export function photoSources({ src, width }: StudioImage) {
+  const editorial = src.match(/^\/images\/editorial\/(control-room-day|b-room-entry|lounge-wide|vocal-booth-door)-1280\.webp$/)
+  if (editorial) {
+    return [320, 640, 960, 1280].map(size =>
+      `/images/editorial/${editorial[1]}-${size}.webp ${size}w`,
+    ).join(', ')
+  }
+  const stem = src.match(/^\/images\/([\w-]+)\.webp$/)?.[1]
+  if (!stem || !sizedPhotos.has(stem)) return undefined
+  return [360, 640, 840, 1120].filter(size => size < width)
+    .map(size => `/images/sizes/${stem}-${size}.webp ${size}w`)
+    .concat(`${src} ${width}w`).join(', ')
+}

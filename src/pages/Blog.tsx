@@ -14,9 +14,9 @@ const shapes = ['round', 'pill', 'arch', 'soft'] as const
 export default function Blog() {
   usePageColor(pageColors.oat)
   useSeo({
-    title: 'Journal — Recording, Mixing, and the Dallas Music Scene',
+    title: 'Dallas Recording Guides & Studio Journal',
     description:
-      'Practical writing about recording in Dallas, mixing & mastering, artist development, and the Deep Ellum studio scene from the Legacy Music Group team.',
+      'Prepare for a first session, plan a rap vocal or compare mixing quotes. Recording guides from Legacy Music Group in Deep Ellum, Dallas.',
     path: '/blog',
   })
 
@@ -88,8 +88,8 @@ export default function Blog() {
                         {post.title}
                       </h2>
                     </div>
-                    <p className="col-span-2 mt-3 font-body text-[0.95rem] leading-[1.6] text-[#655442] sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:mt-0">{post.excerpt}</p>
-                    <span className="link-live hidden font-body text-[0.95rem] font-medium text-[#342b24] sm:col-start-3 sm:inline-flex lg:col-start-4">Read</span>
+                    <p className="col-span-2 mt-3 font-body text-base leading-[1.6] text-[#655442] sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:mt-0">{post.excerpt}</p>
+                    <span className="link-live hidden font-body text-base font-medium text-[#342b24] sm:col-start-3 sm:inline-flex lg:col-start-4">Read</span>
                   </Link>
                 </li>
               )

@@ -1,6 +1,7 @@
 import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import ts from 'typescript'
+import { privatePages } from './private-pages.mjs'
 
 const moduleCode = ts.transpileModule(await readFile('src/lib/data.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText
 const data = await import('data:text/javascript;base64,' + Buffer.from(moduleCode).toString('base64'))
@@ -134,11 +135,18 @@ async function setMeta(html, route, title, description, noindex = true) {
   return output
 }
 
-for (const [route, title, description] of routes) {
+// The client router also needs a real document for direct staff and return links.
+const documents = [...routes, ...Array.from(privatePages, ([route, meta]) => [route, ...meta])]
+for (const [route, title, description] of documents) {
   const target = path.join(dist, route)
   await mkdir(target, { recursive: true })
-  await writeFile(path.join(target, 'index.html'), await setMeta(source, route, title, description, !production))
+  await writeFile(path.join(target, 'index.html'), await setMeta(source, route, title, description, !production || privatePages.has(route)))
 }
+
+const privateHeaders = [...privatePages.keys()].flatMap(route => [route, route + '/', route + '/index.html'])
+  .map(route => '/' + route + '\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Cache-Control: private, no-store\n  Referrer-Policy: no-referrer')
+const headersPath = path.join(dist, '_headers')
+await writeFile(headersPath, (await readFile(headersPath, 'utf8')).trimEnd() + '\n\n' + privateHeaders.join('\n\n') + '\n')
 
 await writeFile(
   path.join(dist, '404.html'),
@@ -153,10 +161,10 @@ const catchAll = '/*    /404.html   404'
 const redirectsPath = path.join(dist, '_redirects')
 const redirects = await readFile(redirectsPath, 'utf8')
 if (!redirects.includes(catchAll)) throw new Error('dist/_redirects is missing the 404 catch-all rule.')
-const canonicalRules = routes.map(([route]) => `/${route}    /${route}/index.html    200!`).join('\n')
+const canonicalRules = documents.map(([route]) => `/${route}    /${route}/index.html    200!`).join('\n')
 await writeFile(
   redirectsPath,
   redirects.replace(catchAll, `# Prerendered documents at their canonical, no-slash addresses (generated).\n${canonicalRules}\n\n${catchAll}`),
 )
 
-console.log(`Generated metadata-first HTML for ${routes.length} routes plus 404.`)
+console.log(`Generated metadata-first HTML for ${routes.length} public routes, ${privatePages.size} private routes and 404.`)

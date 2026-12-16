@@ -95,7 +95,7 @@ export default function JourneyCables(){
       {
         const i=.5,left=edge(-1,i),right=edge(1,i),slack=0,lobe=small?28:64
         const y=(k:number)=>rects[k].bottom, t=(k:number)=>rects[k].top, h=(k:number)=>rects[k].height
-        const sx=hero?hero.left+hero.width*(small?.62:.40)+slack:w*.74
+        const sx=hero?hero.left+hero.width*(small?.93:.40)+slack:w*.74
         const start=hero?hero.bottom-5:70
         let d='M '+pt(sx,start)
         const pts:Point[]=[{x:sx,y:start}]

@@ -30,7 +30,16 @@ try {
   assert.equal(gate.isAnalyticsEligible({ ...base, href: future, webdriver: true }), false, 'webdriver never loads')
   assert.equal(gate.isAnalyticsEligible({ ...base, href: future, storageAvailable: false }), false, 'storage failures fail closed')
 
-  const { publicRoutes } = await import('../tests/browser/public-routes.mjs')
+  const { publicRoutes, privateRoutes } = await import('../tests/browser/public-routes.mjs')
+  assert.deepEqual(privateRoutes, ['/booking/confirmation', '/studio-admin'])
+  for (const route of privateRoutes) {
+    for (const suffix of ['', '/', '?session_id=fixture-only']) {
+      const href = 'https://legacymusicgroup.com' + route + suffix
+      assert.equal(gate.isAnalyticsEligible({ ...base, href }), false, 'private pages stay private after consent')
+    }
+    assert.match(await readFile('dist' + route + '/index.html', 'utf8'), /name="robots" content="noindex/)
+    assert.ok(!(await readFile('dist/sitemap.xml','utf8')).includes(route))
+  }
   assert.ok(publicRoutes.includes('/services/voiceover'))
   for (const route of publicRoutes) {
     for (const path of new Set([route, route === '/' ? route : route + '/'])) {
@@ -55,6 +64,12 @@ try {
   assert.equal(gate.discoverySource('', '?via=unknown@example.com'), 'unattributed')
   assert.equal(gate.discoverySource('', '?via=apple-maps&via=bing-maps'), 'unattributed')
   assert.equal(gate.discoverySource('https://chatgpt.com/', '?via=arbitrary'), 'chatgpt.com')
+  assert.equal(gate.campaignItem('?piece=lmg-39&name=sensitive'), 'lmg-39')
+  for (const tag of ['?piece=lmg-00', '?piece=lmg-40', '?piece=personal', '?piece=lmg-01&piece=lmg-02']) assert.equal(gate.campaignItem(tag), null)
+  assert.deepEqual(gate.inquiryFields('/services/voiceover', {}), { service_type: 'voiceover' })
+  assert.deepEqual(gate.inquiryFields('/book', { session:'voice', mode:'first' }), { session_kind:'voice', guide_mode:'first' })
+  assert.deepEqual(gate.inquiryFields('/pricing', { rate:'hourly', hours:'5' }), { rate_option:'hourly', time_block:'5plus' })
+  assert.deepEqual(gate.inquiryFields('/services/sensitive', { session:'text', mode:'free text', rate:'email', hours:'99' }), {})
   const payload = gate.analyticsConfigPayload(future)
   assert.deepEqual(payload, { page_location: 'https://legacymusicgroup.com/services', page_path: '/services', page_referrer: '' }, 'payload omits query, hash, and referrer')
   assert.equal(new URL(future).href, original, 'payload construction never changes visitor URL or hash')

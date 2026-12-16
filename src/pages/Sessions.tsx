@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import JsonLd from '../components/JsonLd'
 import StudioPhoto from '../components/StudioPhoto'
 import StudioReview from '../components/StudioReview'
-import { BOOKING_HANDOFF_URL } from '../lib/handoff'
+import { studioDraft } from '../lib/handoff'
 import { pageColors, usePageColor } from '../lib/page-theme'
 import { useStudioScenes } from '../lib/studio-motion'
 import { buildBreadcrumbSchema, buildServiceSchema } from '../lib/schemas'
@@ -18,9 +18,10 @@ const sessions = {
     body: 'Cut a vocal over your beat, track with your band or bring us a song to mix. A rough phone recording is enough to start planning a session.',
     photo: 'b-room-instruments', detail: 'control-room-night', caption: 'Keys and guitar in the B Room, Deep Ellum.',
     notes: [
-      { title: 'Hip-hop & R&B', body: 'Cut the lead, then the doubles, harmonies and ad-libs. Bring your instrumental or stems and a reference for the sound.', link: '/services/rap-recording', text: 'Rap vocal sessions' },
-      { title: 'Bands & songwriters', body: 'For a band session, tell us who’s playing and which instruments are coming in. For overdubs, bring a rough mix so the engineer can hear what’s there.', link: '/services/band-recording', text: 'Band sessions' },
-      { title: 'Mixing & mastering', body: 'For a mix, send the individual tracks. For mastering, send the finished mix. Send the files, a reference and your intended release format.', link: '/services/mixing-mastering', text: 'Mixing and mastering rates' },
+      { title: 'Rap vocals', body: 'Cut the lead, then the doubles, harmonies and ad-libs. Bring your instrumental or stems and a reference for the sound.', link: '/services/rap-recording', text: 'Rap vocal sessions' },
+      { title: 'R&B vocals', body: 'Bring the harmony you hear under the hook, even if you’ve only sung it into your phone. Mark the places where you want the lead to stand alone.', link: '/services/r-and-b', text: 'R&B sessions' },
+      { title: 'Bands & overdubs', body: 'For a band session, tell us who’s playing and which instruments are coming in. For overdubs, bring a rough mix so the engineer can hear what’s there.', link: '/services/band-recording', text: 'Band sessions' },
+      { title: 'Mixing & mastering', body: 'For a mix, send the individual tracks. For mastering, send the finished mix. Include a reference and your intended release format.', link: '/services/mixing-mastering', text: 'Mixing and mastering rates' },
     ],
     inquiry: 'Email us your lineup, a rough track if you have one, and the dates you’re looking at.',
     related: { path: '/spoken-word', label: 'Explore spoken-word recording' },
@@ -33,7 +34,7 @@ const sessions = {
     notes: [
       { title: 'Audiobook narration', body: 'Send a sample chapter, manuscript word count and your publisher’s delivery requirements. Let us know if you need editing or pickups.', link: '/services/audiobooks', text: 'Plan a narration session' },
       { title: 'Voice for film & television', body: 'Documentary narration, commercial reads and voiceover. Share the script, timing and delivery date. If a director needs to listen remotely or the read has to match picture, ask us to confirm the setup.', link: '/services/voiceover', text: 'Voiceover sessions' },
-      { title: 'Podcasts & interviews', body: 'Tell us how many people need a mic, how long the episode runs and whether you want it edited.', link: '/services/podcasts', text: 'Podcast sessions' },
+      { title: 'Podcasts & interviews', body: 'Tell us how many people need a mic, how long the episode runs and whether you want it edited.', link: '/services/podcasts', text: 'Dallas podcast studio and rates' },
     ],
     inquiry: 'Email us your script length, preferred dates and delivery deadline.',
     related: { path: '/music', label: 'Explore music recording' },
@@ -42,6 +43,9 @@ const sessions = {
 
 export default function Sessions({ type }: { type: keyof typeof sessions }) {
   const s = sessions[type]
+  const draft = type === 'music'
+    ? studioDraft('Music session in Dallas', ['Songs and instruments: ', 'Preferred dates: ', 'Reference recording: '])
+    : studioDraft('Spoken-word session in Dallas', ['Project, script length and voices: ', 'Preferred dates: ', 'Delivery format and deadline: '])
   usePageColor(s.color)
   const root = useRef<HTMLDivElement>(null)
   useStudioScenes(root)
@@ -62,14 +66,46 @@ export default function Sessions({ type }: { type: keyof typeof sessions }) {
         </figure>
         <div className="session-lead">
           <p>{s.body}</p>
-          <a className="journey-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a>
+          <a className="journey-button" href={draft} data-legacy-event="booking_start">Email the studio</a>
           <a className="journey-link session-contents-link" href="#session-services">{type === 'music' ? 'Explore music sessions' : 'Explore voice sessions'}</a>
           <GuideLink session={type === 'music' ? 'song' : 'voice'}/>
+          <Link to="/pricing" className="journey-link session-contents-link">Recording + Mixing from $200 for two hours</Link>
           {type === 'music' && <StudioReview review="music"/>}
         </div>
       </div>
     </section>
-    <section id="session-services" tabIndex={-1} className="session-services" data-scene-color={pageColors.oat}><div className="journey-shell">{s.notes.map(note => <article key={note.title}><h2>{note.title}</h2><div><p>{note.body}</p>{'link' in note && <Link className="journey-link" to={note.link}>{note.text}</Link>}</div></article>)}{type === 'music' && <article><h2>Writing a song</h2><div><p>Start with a <Link className="journey-link" to="/services/singer-songwriter">voice and instrument demo</Link> or build a <Link className="journey-link" to="/services/music-production">custom beat</Link> around a scratch vocal.</p></div></article>}</div></section>
-    <section className="session-close" data-scene-color={pageColors.linen}><StudioPhoto name={s.detail} alt={type === 'music' ? 'Control Room A console in evening light.' : 'Microphone and recording screen inside the red vocal booth.'} className="session-detail-photo" sizes="100vw" /><div className="journey-shell session-close-copy"><h2>{type === 'music' ? 'Book studio time' : 'Book the booth'}</h2><div className="session-inquiry"><p>{s.inquiry}</p><a className="journey-button" href={BOOKING_HANDOFF_URL} data-legacy-event="booking_start">Email the studio</a><Link className="journey-link" to={s.related.path}>{s.related.label}</Link></div></div></section>
+    <section id="session-services" tabIndex={-1} className="session-services" data-scene-color={pageColors.oat}>
+      <div className="journey-shell">
+        {s.notes.map(note => (
+          <article key={note.title}>
+            <h2>{note.title}</h2>
+            <div>
+              <p>{note.body}</p>
+              {'link' in note && <Link className="journey-link" to={note.link}>{note.text}</Link>}
+            </div>
+          </article>
+        ))}
+        {type === 'music' && <>
+          <article>
+            <h2>Writing a song</h2>
+            <div>
+              <p>Start with a piano and a scratch vocal or build a custom beat around a melody.</p>
+              <nav aria-label="Writing sessions" className="flex flex-wrap gap-x-6">
+                <Link className="journey-link" to="/services/singer-songwriter">Record a demo</Link>
+                <Link className="journey-link" to="/services/music-production">Make a custom beat</Link>
+              </nav>
+            </div>
+          </article>
+          <article>
+            <h2>Planning a release</h2>
+            <div>
+              <p>Choosing between singles? Bring the mixes and your release date to a music business consultation.</p>
+              <Link className="journey-link" to="/services/artist-development">Artist development</Link>
+            </div>
+          </article>
+        </>}
+      </div>
+    </section>
+    <section className="session-close" data-scene-color={pageColors.linen}><StudioPhoto name={s.detail} alt={type === 'music' ? 'Control Room A console in evening light.' : 'Microphone and recording screen inside the red vocal booth.'} className="session-detail-photo" sizes="100vw" /><div className="journey-shell session-close-copy"><h2>{type === 'music' ? 'Book studio time' : 'Book the booth'}</h2><div className="session-inquiry"><p>{s.inquiry}</p><a className="journey-button" href={draft} data-legacy-event="booking_start">Email the studio</a><Link className="journey-link" to={s.related.path}>{s.related.label}</Link></div></div></section>
   </div>
 }

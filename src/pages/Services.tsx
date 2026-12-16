@@ -1,14 +1,12 @@
 import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 import { GuideLink } from '../components/GuideLink'
-import { useContext } from 'react'
 import { Link } from 'react-router-dom'
-import { BookingContext } from '../lib/booking-context'
 import ScrollReveal from '../components/ScrollReveal'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { pricing, services as genreServices } from '../lib/data'
 import { buildBreadcrumbSchema, buildServiceSchema, buildItemListSchema } from '../lib/schemas'
-import { describeImage, studioImages, type StudioImage } from '../lib/studio-images'
+import { describeImage, photoSources, studioImages, type StudioImage } from '../lib/studio-images'
 import PageOpener from '../components/PageOpener'
 import Frame from '../components/Frame'
 import { pageColors, usePageColor } from '../lib/page-theme'
@@ -44,7 +42,6 @@ const services: Offering[] = [
 ]
 
 export default function ServicesPage() {
-  const { openBooking } = useContext(BookingContext)
   usePageColor(pageColors.sage)
 
   useSeo({
@@ -78,6 +75,7 @@ export default function ServicesPage() {
             name: s.name,
             slug: s.slug,
             description: s.oneLiner,
+            photo: s.hero,
           })}
         />
       ))}
@@ -115,13 +113,14 @@ export default function ServicesPage() {
                     {service.features.map((feature) => (
                       <li
                         key={feature}
-                        className="border-b border-[rgba(52,43,36,0.14)] py-3 font-body text-[0.95rem] text-[#342b24]"
+                        className="border-b border-[rgba(52,43,36,0.14)] py-3 font-body text-base text-[#342b24]"
                       >
                         {feature}
                       </li>
                     ))}
                   </ul>
                   <a
+                    data-rate={service.title === 'Recording' ? 'hourly' : service.title === 'Mixing & Mastering' ? 'mix' : 'packages'}
                     href={BOOKING_HANDOFF_URL.split('?')[0] + '?subject=' + encodeURIComponent(service.title + ' inquiry') + '&body=' + encodeURIComponent('Hi Legacy, I’m interested in ' + service.title + '.\r\n\r\nProject: \r\nPreferred dates: \r\nDeadline: ')}
                     data-legacy-event="booking_start"
                     className="link-underline mt-7 inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#342b24]"
@@ -158,11 +157,13 @@ export default function ServicesPage() {
                   <li key={s.slug} className="border-b border-[rgba(52,43,36,0.14)]">
                     <Link
                       to={`/services/${s.slug}`}
-                      className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-5 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-8 md:grid-cols-[11rem_minmax(0,4fr)_minmax(0,5fr)_minmax(0,2fr)] md:py-6"
+                      className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-5 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-[11rem_minmax(0,4fr)_minmax(0,5fr)_minmax(8.5rem,2fr)] lg:py-6"
                     >
-                      <div className="frame frame-pill row-span-3 aspect-[4/3] self-start bg-[#dfd0b6] md:row-span-1 md:self-center">
+                      <div className="frame frame-pill row-span-3 aspect-[4/3] self-start bg-[#dfd0b6] lg:row-span-1 lg:self-center">
                         <img
                           src={photo.src}
+                          srcSet={photoSources(photo)}
+                          sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 88px"
                           alt=""
                           width={photo.width}
                           height={photo.height}
@@ -174,8 +175,8 @@ export default function ServicesPage() {
                       <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] text-[#342b24] transition-colors duration-300 group-hover:text-[#85452f]">
                         {s.shortName}
                       </h3>
-                      <p className="font-body text-[0.95rem] leading-[1.6] text-[#655442]">{s.oneLiner}</p>
-                      <p className="font-body text-[0.95rem] font-medium tabular-nums text-[#342b24] md:text-right">
+                      <p className="font-body text-base leading-[1.6] text-[#655442]">{s.oneLiner}</p>
+                      <p className="font-body text-base font-medium tabular-nums text-[#342b24] lg:text-right">
                         {s.startingPrice}
                       </p>
                     </Link>
@@ -195,16 +196,16 @@ export default function ServicesPage() {
               Session Rates
             </h2>
             <p className="mt-5 max-w-[26rem] font-body text-[1rem] leading-[1.7] text-[#655442]">
-              Recording is booked by the hour. Mixing, mastering and production are quoted separately.
+              Recording + Mixing is $100 an hour with a two-hour minimum. Standalone mixing, mastering and production have separate rates.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <button
-                type="button"
-                onClick={openBooking}
+              <a
+                href={BOOKING_HANDOFF_URL}
+                data-legacy-event="booking_start"
                 className="btn-gold btn-press font-body"
               >
                 Email the studio
-              </button>
+              </a>
               <Link
                 to="/pricing"
                 className="link-underline inline-flex items-center pb-1 font-body text-[1rem] font-medium text-[#342b24]"
@@ -218,13 +219,13 @@ export default function ServicesPage() {
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-[rgba(52,43,36,0.28)]">
-                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#655442]">
+                  <th scope="col" className="pb-3 pr-4 font-body text-base font-semibold text-[#655442]">
                     Service
                   </th>
-                  <th scope="col" className="pb-3 pr-4 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#655442]">
+                  <th scope="col" className="pb-3 pr-4 font-body text-base font-semibold text-[#655442]">
                     Rate
                   </th>
-                  <th scope="col" className="pb-3 font-body text-[0.72rem] font-medium uppercase tracking-[1.5px] text-[#655442]">
+                  <th scope="col" className="pb-3 font-body text-base font-semibold text-[#655442]">
                     Details
                   </th>
                 </tr>
@@ -238,7 +239,7 @@ export default function ServicesPage() {
                     <td className="py-4 pr-4 font-body text-[1rem] font-medium tabular-nums text-[#342b24]">
                       {row.withEngineer}
                     </td>
-                    <td className="py-4 font-body text-[0.95rem] text-[#655442]">{row.withoutEngineer}</td>
+                    <td className="py-4 font-body text-base text-[#655442]">{row.withoutEngineer}</td>
                   </tr>
                 ))}
               </tbody>

@@ -25,8 +25,10 @@ export default function FAQ() {
             <h1 className="mt-4 font-display text-[clamp(3rem,7.4vw,7rem)] font-extrabold leading-[0.9] text-[#342b24]">Studio FAQ</h1>
             <p className="mt-5 max-w-[30rem] font-body text-[1.05rem] leading-[1.7] text-[rgba(52,43,36,0.72)]">Recording rates, file preparation and visiting the studio.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link to="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request" className="btn-gold btn-press font-body" data-legacy-event="booking_start">Email about a session</Link>
+              <a href="mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request" className="btn-gold btn-press font-body" data-legacy-event="booking_start">Email about a session</a>
               <Link to="/book" className="link-live font-body text-[1rem] font-medium text-[#342b24]">What to send when booking</Link>
+              <Link to="/pricing" className="journey-link">Compare session rates</Link>
+              <Link to="/terms" className="journey-link">Read the full terms</Link>
             </div>
             <div className="relative mt-12 hidden w-[72%] lg:block">
               <Frame image={studioImages.vocalMic} shape="round" ring className="aspect-square w-full" imgClassName="object-[50%_35%]" sizes="30vw" />

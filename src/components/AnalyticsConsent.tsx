@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
+  CONSENT_KEY,
   analyticsConfigPayload,
+  inquiryFields,
+  campaignItem,
   studioAction,
   discoverySource,
   consentTransition,
@@ -108,7 +111,7 @@ function loadTag(eligible: boolean) {
 
   // The supplied page values intentionally omit query, fragment, and referrer before a tag can load.
   gtag('set', analyticsConfigPayload(window.location.href))
-  gtag('set', { discovery_source: discoverySource(document.referrer, window.location.search) })
+  gtag('set', { discovery_source: source, ...(piece ? { campaign_piece: piece } : {}) })
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`
@@ -158,20 +161,51 @@ function loadPixel(eligible: boolean) {
 }
 
 function trackStudioClick(event: MouseEvent) {
-  const link = event.target instanceof Element ? event.target.closest('a') : null
-  const action = studioAction(link?.getAttribute('href') ?? '')
-  if (action) recordAction(action)
+  const link = event.target instanceof Element ? event.target.closest<HTMLElement>('a, button') : null
+  if (!link) return
+  const action = studioAction(link.getAttribute('href') ?? '')
+  if (action) recordAction(action, link)
+  else if (link.matches('.guide-keys button, .guide-mode button')) recordAction('session_guide_choice', link)
+  else if (link.matches('.budget-hours button')) recordAction('studio_rate_check', link)
+  else if (link.matches('.guide-shortcut')) recordAction('session_guide_open', link)
+  else if (link.matches('.studio-review')) recordAction('studio_review_open', link)
 }
 
 function trackSessionButton() {
   recordAction('session_email_click')
 }
 
-function recordAction(action: NonNullable<ReturnType<typeof studioAction>>) {
+type StudioEvent = NonNullable<ReturnType<typeof studioAction>> | 'session_guide_choice' |
+  'session_guide_open' | 'studio_rate_check' | 'studio_review_open' | 'studio_email_copy'
+
+function recordAction(action: StudioEvent, target?: HTMLElement) {
   if (!document.querySelector(tagSelector())) return
   const choice = currentChoice()
   if (!eligibility(choice.value, choice.available)) return
-  gtag('event', action, { ...analyticsConfigPayload(window.location.href), send_to: STUDIO_STREAM })
+  const location = window.location
+  const surface = target?.closest('.session-guide') ? 'guide' : target?.closest('.session-budget') ? 'budget'
+    : target?.closest('.brand-footer') ? 'footer' : target?.closest('.dock') ? 'dock'
+    : target?.closest('.studio-navigation') ? 'nav' : 'page'
+  const fields = inquiryFields(location.pathname, target?.dataset ?? {})
+  gtag('event', action, {
+    ...analyticsConfigPayload(location.href),
+    ...fields,
+    // Standard GA4 dimensions support aggregate reports without admin edits.
+    content_type: fields.service_type || fields.rate_option || fields.session_kind || surface,
+    method: fields.guide_mode || surface,
+    ...(piece ? { content_group: piece } : {}),
+    discovery_source: source,
+    ...(piece ? { campaign_piece: piece } : {}),
+    link_surface: surface,
+    send_to: STUDIO_STREAM,
+  })
+}
+
+// Preserve the original placement across internal navigation in memory only.
+const source = typeof window === 'undefined' ? '' : discoverySource(document.referrer, window.location.search)
+const piece = typeof window === 'undefined' ? null : campaignItem(window.location.search)
+function trackCopy() {
+  recordAction('studio_email_copy')
 }
 
 // Email handoffs express contact intent; they are not checkouts or confirmed sessions.
@@ -195,6 +229,15 @@ function currentAdsChoice() {
 export default function AnalyticsConsent() {
   // The first client render matches static HTML. Read saved choices after hydration.
   const [open, setOpen] = useState(false)
+  const [storageError, setStorageError] = useState(false)
+  const returnTarget = useRef<HTMLElement | null>(null)
+
+  const close = () => {
+    setOpen(false)
+    setStorageError(false)
+    returnTarget.current?.focus({ preventScroll: true })
+    returnTarget.current = null
+  }
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || []
@@ -213,7 +256,15 @@ export default function AnalyticsConsent() {
       }
     }
 
+    const revisit = () => {
+      cancelAnimationFrame(preferenceFrame)
+      returnTarget.current = document.getElementById('studio-preferences')
+      setOpen(true)
+      requestAnimationFrame(() => document.getElementById('analytics-options')?.focus({ preventScroll: true }))
+    }
+    window.addEventListener('legacy:preferences', revisit)
     document.addEventListener('click', trackStudioClick)
+    window.addEventListener('legacy:address-copied', trackCopy)
     window.addEventListener('legacy:session-email', trackSessionButton)
     if (adsOffered) {
       const storedAds = currentAdsChoice()
@@ -223,7 +274,9 @@ export default function AnalyticsConsent() {
       document.addEventListener('click', trackAdsClick)
     }
     return () => {
+      window.removeEventListener('legacy:preferences', revisit)
       document.removeEventListener('click', trackStudioClick)
+      window.removeEventListener('legacy:address-copied', trackCopy)
       window.removeEventListener('legacy:session-email', trackSessionButton)
       cancelAnimationFrame(preferenceFrame)
       if (adsOffered) document.removeEventListener('click', trackAdsClick)
@@ -233,9 +286,10 @@ export default function AnalyticsConsent() {
   function choose(next: Exclude<Consent, null>) {
     const storage = browserStorage()
     const previous = readStoredConsent(storage)
-    if (!writeStoredConsent(storage, next)) {
+    const saved = writeStoredConsent(storage, next)
+    if (!saved && next === 'granted') {
       denyAnalytics()
-      setOpen(true)
+      setStorageError(true)
       return
     }
 
@@ -244,16 +298,22 @@ export default function AnalyticsConsent() {
 
     if (next === 'granted') {
       if (eligible) {
+        delete window[`ga-disable-${STUDIO_STREAM}`]
         grantAnalytics()
         loadTag(eligible)
       } else {
         denyAnalytics()
       }
-      setOpen(false)
+      close()
       return
     }
 
     denyAnalytics()
+    // Even a read-only storage context must be able to opt out immediately.
+    if (!saved) {
+      window[`ga-disable-${STUDIO_STREAM}`] = true
+      try { storage?.removeItem(CONSENT_KEY) } catch { /* storage is blocked */ }
+    }
     const loadedTag = document.querySelector(tagSelector())
     loadedTag?.remove()
     window.dataLayer = []
@@ -261,27 +321,29 @@ export default function AnalyticsConsent() {
       void writeStoredAdsConsent(storage, 'denied')
       document.querySelector(pixelSelector())?.remove()
     }
-    setOpen(false)
+    close()
 
     if (transition === 'disable' && MEASUREMENT_ID) {
       window[`ga-disable-${MEASUREMENT_ID}`] = true
     }
     // A known destination is required for an in-place disable. Preserve the exact URL on a clean runtime reload.
-    if (transition === 'reload' && loadedTag) window.location.reload()
+    if (transition === 'reload' && loadedTag && (saved || currentChoice().value !== 'granted')) window.location.reload()
   }
 
   return (
     <>
       {open && (
-        <section role="region" aria-label="Analytics preferences" className="fixed bottom-[calc(1rem+var(--dock-h))] right-4 z-[100] max-w-[calc(100vw-2rem)] flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[#e8dcc5] px-3 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.36)]">
+        <section role="region" id="analytics-options" aria-label="Analytics preferences" tabIndex={-1}
+          onKeyDown={event => { if (event.key === 'Escape' && returnTarget.current) close() }}
+          className="fixed bottom-[calc(1rem+var(--dock-h))] right-4 z-[100] max-w-[calc(100vw-2rem)] flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[#e8dcc5] px-3 py-1.5">
           <p id="analytics-consent-label" className="font-body text-[1rem] leading-5 text-[#342b24]">Allow analytics &amp; cookies?</p>
+          {storageError && <p role="status">This browser can’t save your choice. Analytics is off.</p>}
           <div className="flex gap-1" role="group" aria-labelledby="analytics-consent-label">
             <button type="button" onClick={() => choose('granted')} className="min-h-[44px] min-w-[44px] rounded-full bg-[#c99b58] px-3 font-body text-[1rem] font-medium text-[#0b0a08] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#a87638]">Yes</button>
             <button type="button" onClick={() => choose('denied')} className="min-h-[44px] min-w-[44px] rounded-full bg-[#dfd0b6] px-3 font-body text-[1rem] text-[#342b24] transition-colors duration-200 motion-reduce:transition-none hover:bg-[#c9b99d]">No</button>
           </div>
         </section>
       )}
-      {!open && <button type="button" onClick={() => setOpen(true)} className="consent-chip fixed bottom-[calc(1rem+var(--dock-h))] right-4 z-[99] min-h-[40px] rounded-full bg-[#e8dcc5] px-3 font-body text-[1rem] text-[#655442] shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-colors duration-200 motion-reduce:transition-none hover:text-[#342b24]">Analytics</button>}
     </>
   )
 }

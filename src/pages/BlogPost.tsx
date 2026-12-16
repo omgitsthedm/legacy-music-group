@@ -12,7 +12,7 @@ import {
   buildBreadcrumbSchema,
   buildFaqSchema,
 } from '../lib/schemas'
-import { describeImage, studioImages } from '../lib/studio-images'
+import { describeImage, photoSources, studioImages } from '../lib/studio-images'
 
 export default function BlogPost() {
   usePageColor(pageColors.linen)
@@ -70,18 +70,18 @@ export default function BlogPost() {
           <ScrollReveal>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 font-body text-[0.9rem] text-[#655442] hover:text-[#342b24] transition-colors duration-300 mb-6"
+              className="inline-flex min-h-11 items-center gap-2 font-body text-base text-[#655442] hover:text-[#342b24] transition-colors duration-300 mb-6"
             >
-              <ChevronLeft size={16} /> All Articles
+              <ChevronLeft size={16} /> All articles
             </Link>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#85452f] font-medium">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4">
+              <span className="font-body text-base font-medium text-[#85452f]">
                 {post.category}
               </span>
-              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#655442] flex items-center gap-1">
-                <Clock size={11} /> {post.readMins} min read
+              <span className="font-body text-base font-medium text-[#655442] flex items-center gap-1">
+                <Clock size={16} /> {post.readMins} min read
               </span>
-              <span className="font-body text-[0.7rem] uppercase tracking-[1.5px] text-[#655442]">
+              <span className="font-body text-base font-medium text-[#655442]">
                 {new Date(post.datePublished).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
@@ -111,6 +111,8 @@ export default function BlogPost() {
             <div className="frame frame-soft aspect-[4/3] bg-[#e8dcc5] sm:aspect-[16/9]">
               <img
                 src={lead.src}
+                srcSet={photoSources(lead)}
+                sizes="(min-width: 930px) 840px, 90vw"
                 alt={lead.alt}
                 width={lead.width}
                 height={lead.height}
@@ -178,7 +180,7 @@ export default function BlogPost() {
                   <li key={r.href}>
                     <Link
                       to={r.href}
-                      className="link-underline inline-flex items-center pb-1 font-body text-[1rem] text-[#342b24]"
+                      className="link-underline inline-flex min-h-11 items-center pb-1 font-body text-[1rem] text-[#342b24]"
                     >
                       {r.label}
                     </Link>

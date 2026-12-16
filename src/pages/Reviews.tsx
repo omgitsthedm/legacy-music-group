@@ -1,12 +1,20 @@
-import { Star } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import StudioReview from '../components/StudioReview'
+import Frame from '../components/Frame'
 import PageOpener from '../components/PageOpener'
 import CloseCall from '../components/CloseCall'
 import JsonLd from '../components/JsonLd'
 import { useSeo } from '../lib/seo'
 import { pageColors, usePageColor } from '../lib/page-theme'
-import { reviews } from '../lib/data'
 import { studioImages } from '../lib/studio-images'
 import { buildBreadcrumbSchema } from '../lib/schemas'
+
+const stories = [
+  ['booking', 'In session', 'isoBoothMic', '/book', 'Plan a session'],
+  ['music', 'At the desk', 'controlRoomConsole', '/music', 'Music sessions'],
+  ['lounge', 'Between takes', 'loungeDay', '/studio', 'Tour the studio'],
+  ['dallas', 'Deep Ellum', 'bRoomKeys', '/contact', 'Visit Legacy'],
+] as const
 
 export default function Reviews() {
   usePageColor(pageColors.sand)
@@ -15,7 +23,8 @@ export default function Reviews() {
     <div className="pt-20">
       <JsonLd id="reviews-breadcrumb" data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Selected Studio Feedback', path: '/reviews' }])} />
       <PageOpener
-        title="Client reviews"
+        title="Studio reviews"
+        body="Four visitors on the studio, the sessions and the lounge in Deep Ellum. Open any excerpt to read the original review on Google."
         image={studioImages.loungeMural}
         shape="arch"
         focus="object-[50%_40%]"
@@ -23,27 +32,18 @@ export default function Reviews() {
         secondary={{ to: '/studio', label: 'Explore the studio' }}
       />
 
-      <section className="px-[clamp(1.25rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
-        <div className="mx-auto max-w-[1400px]">
-          <ul className="border-t border-[rgba(52,43,36,0.14)]">
-            {reviews.map((review, i) => (
-              <li key={review.author} className="reveal grid grid-cols-1 gap-x-16 gap-y-5 border-b border-[rgba(52,43,36,0.14)] py-10 lg:grid-cols-[3fr_9fr]">
-                <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
-                  <span className="font-voice text-[1.1rem] text-[#85452f]">{String(i + 1).padStart(2, '0')}</span>
-                  <div className="flex gap-0.5" aria-label={`${review.rating} out of 5 stars`} role="img">
-                    {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={13} fill={star <= review.rating ? '#c99b58' : 'transparent'} className="text-[#85452f]" aria-hidden="true" />)}
-                  </div>
-                </div>
-                <blockquote>
-                  <p className="font-voice max-w-[30ch] text-[clamp(1.6rem,3vw,2.6rem)] leading-[1.15] text-[#342b24]">&ldquo;{review.body}&rdquo;</p>
-                  <footer className="mt-5 font-body text-[0.9rem] text-[#655442]"><span className="font-medium text-[#342b24]">{review.author}</span> · published on Legacy&apos;s site</footer>
-                </blockquote>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="studio-shell listening-notes" aria-label="Google reviews">
+        {stories.map(([key, label, photo, path, link]) => (
+          <article key={key}>
+            <Frame image={studioImages[photo]} className="notes-photo" sizes="(min-width: 860px) 37vw, 90vw"/>
+            <div>
+              <h2>{label}</h2>
+              <StudioReview review={key}/>
+              <Link to={path} className="journey-link">{link}</Link>
+            </div>
+          </article>
+        ))}
       </section>
-
       <CloseCall
         image={studioImages.loungeViolet}
         shape="pill"

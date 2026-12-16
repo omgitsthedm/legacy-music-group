@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect } from 'react'
 
+import { PUBLIC_PATHS } from './analytics-gate'
+
 const SITE = {
   name: 'Legacy Music Group',
   url: import.meta.env.VITE_SITE_ORIGIN,
@@ -83,6 +85,8 @@ export function applySeo({
   setOrCreateMeta('meta[property="og:type"]', 'property', 'og:type', ogType)
   setOrCreateMeta('meta[property="og:url"]', 'property', 'og:url', url)
   setOrCreateMeta('meta[property="og:image"]', 'property', 'og:image', fullOgImage)
+  setOrCreateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', fullTitle)
+  setOrCreateMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', fullTitle)
   setOrCreateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SITE.name)
   setOrCreateMeta('meta[property="og:locale"]', 'property', 'og:locale', SITE.locale)
 
@@ -110,15 +114,21 @@ export function applySeo({
 
 export function useSeo(options: SeoOptions) {
   const capture = useContext(SeoCaptureContext)
-  if (capture) capture.current = options
+  // Resolve once for both initial HTML and navigations. Never derive paths
+  // or alt text from untrusted visitor input.
+  const path = options.path
+  const card = path && PUBLIC_PATHS.has(path)
+    ? '/images/share/' + (path === '/' ? 'home' : path.slice(1).replaceAll('/', '-')) + '.jpg'
+    : options.ogImage
+  if (capture) capture.current = { ...options, ogImage: card }
   useEffect(() => {
-    applySeo(options)
+    applySeo({ ...options, ogImage: card })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     options.title,
     options.description,
     options.path,
-    options.ogImage,
+    card,
     options.ogType,
     options.noindex,
   ])

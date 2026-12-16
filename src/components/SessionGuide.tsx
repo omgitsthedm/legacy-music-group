@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AudioLines, BookOpen, Disc3, Guitar, Headphones, Mail, MicVocal, Podcast, SlidersVertical } from 'lucide-react'
+import { AudioLines, BookOpen, Disc3, Drum, Guitar, Headphones, Mail, MicVocal, Podcast, SlidersVertical } from 'lucide-react'
 import { alaCarteServices, pricingTiers } from '../lib/data'
 import { BOOKING_HANDOFF_URL } from '../lib/handoff'
 import '../styles/session-guide.css'
@@ -17,7 +17,7 @@ const paths = [
   { id:'podcast', icon:Podcast, label:'Make a podcast', title:'Start with the conversation.',
     start:'How many people will be talking? Give us a rough episode length and let us know if you want help editing afterward.',
     pro:'Include the number of local and remote voices, microphone needs and whether you want separate tracks or an edited episode. Confirm remote support first.',
-    ask:'Number of speakers and episode length', spec:'Local and remote guests, tracks and edit scope', link:'/services/podcasts', more:'Podcast sessions' },
+    ask:'Topic and episode length', spec:'Episode length, mic needs and delivery format', link:'/services/podcasts', more:'Podcast sessions' },
   { id:'voice', icon:AudioLines, label:'Record voiceover', title:'Bring the script.',
     start:'Send the word count and any time limit. Mark the names that are tricky to pronounce. If the read needs to fit a video, mention that too.',
     pro:'Include the running time, picture reference, direction requirements, delivery format and deadline. Confirm any remote connection before booking.',
@@ -26,6 +26,10 @@ const paths = [
     start:'Pick a page with a little dialogue. Tell us the book’s word count and who will read it. We can use that to plan the first session.',
     pro:'Send the manuscript length, narrator count, chapter breaks and distributor specs. Request separate estimates for editing and pickups.',
     ask:'Word count and narrator', spec:'Word count, chapters, narrators, delivery specs and pickups', link:'/services/audiobooks', more:'Audiobook sessions' },
+  { id:'production', icon:Drum, label:'Make a beat', title:'Start with the rhythm.',
+    start:'Bring a song you like and the moment that caught your ear. Tell us what you want to keep open for your voice.',
+    pro:'Send the tempo, key, arrangement notes and reference tracks. Ask about revisions, stems and usage rights before booking.',
+    ask:'A reference and what I like about it', spec:'Tempo, key, structure, stems and intended use', link:'/services/music-production', more:'Custom production' },
   { id:'mix', icon:SlidersVertical, label:'Mix or master', title:'What do you hear?',
     start:'If your voice gets lost under the music, ask about a mix. If the balance feels right and the song is nearly ready to release, ask about mastering.',
     pro:'Tell us the song count, track count, sample rate, bit depth and alternate versions. Ask how to send the files before exporting.',
@@ -43,43 +47,74 @@ const paths = [
 const price=(name:string)=>alaCarteServices.find(s=>s.name===name)?.price
 const rates:Record<string,string>={
   room:'Freelance engineers · Room A '+price('Freelance Rate, Room A')+' · Room B '+price('Freelance Rate, Room B'),
+  production:'One-on-one beat production · '+price('Custom Production'),
   mix:'Mixing '+price('Mixing')+' · Mastering '+price('Mastering'),
   release:'Music business consultation · '+price('Music Business Consultation'),
 }
 
+const subscribe = () => () => {}
+
 export default function SessionGuide() {
   const {search} = useLocation()
-  const initial=new URLSearchParams(search).get('session')
-  const [choice,setChoice]=useState(initial)
+  // All direct links initially hydrate the same static /book page.
+  const inBrowser = useSyncExternalStore(subscribe, () => true, () => false)
+  const initial=inBrowser ? new URLSearchParams(search).get('session') : null
+  const [choice,setChoice]=useState<string | null>(null)
   const [technical,setTechnical]=useState(false)
-  const selected=paths.find(p=>p.id===choice) ?? paths[0]
+  const [people,setPeople]=useState('')
+  const [delivery,setDelivery]=useState('')
+  const selected=paths.find(p=>p.id===(choice ?? initial)) ?? paths[0]
   const Icon=selected.icon
-  const message=['Hi Legacy,','',technical?'I’d like to check availability for a session.':'Could you help me plan a session?', '', 'Project: '+selected.label, (technical?selected.spec:selected.ask)+': ', 'Preferred dates and times: ', 'Deadline, if any: ', '', 'Could you confirm availability and the total cost?', 'Thanks!'].join('\r\n')
+  const message=['Hi Legacy,','',technical?'I’d like to check availability for a session.':'Could you help me plan a session?', '', 'Project: '+selected.label, (technical?selected.spec:selected.ask)+': ',
+    ...(selected.id==='podcast' && people ? ['Voices: '+people] : []),
+    ...(selected.id==='podcast' && delivery ? ['Delivery: '+delivery] : []),
+    'Preferred dates and times: ', 'Deadline, if any: ', '', 'Could you confirm availability and the total cost?', 'Thanks!'].join('\r\n')
   const href=BOOKING_HANDOFF_URL.split('?')[0]+'?subject='+encodeURIComponent(selected.label+' — Dallas studio inquiry')+'&body='+encodeURIComponent(message)
   return <section className="session-guide" aria-label="Plan a session">
     <div className="guide-selector">
       <h2>What are you working on?</h2>
       <div className="guide-keys" role="group" aria-label="Project type">
-        {paths.map(({id,label,icon:Symbol})=><button key={id} type="button" aria-pressed={selected.id===id} aria-controls="guide-answer" onClick={()=>setChoice(id)}>
+        {paths.map(({id,label,icon:Symbol})=><button key={id} type="button" data-session={id} data-mode={technical?'pro':'first'} aria-pressed={selected.id===id} aria-controls="guide-answer" onClick={()=>setChoice(id)}>
           <Symbol aria-hidden="true" strokeWidth={1.7}/><span>{label}</span>
         </button>)}
       </div>
     </div>
     <div className="guide-sheet">
       <div className="guide-mode" role="group" aria-label="Session guidance">
-        <button type="button" aria-pressed={!technical} onClick={()=>setTechnical(false)}>First time</button>
-        <button type="button" aria-pressed={technical} onClick={()=>setTechnical(true)}>Pro details</button>
+        <button type="button" data-mode="first" data-session={selected.id} aria-pressed={!technical} onClick={()=>setTechnical(false)}>First time</button>
+        <button type="button" data-mode="pro" data-session={selected.id} aria-pressed={technical} onClick={()=>setTechnical(true)}>Pro details</button>
       </div>
       <div id="guide-answer" aria-live="polite" aria-atomic="true">
         <div key={selected.id+String(technical)} className="guide-note">
           <span><Icon aria-hidden="true" size={21}/>{selected.label}</span>
           <h3>{technical?'What to send':selected.title}</h3>
           <p>{technical?selected.pro:selected.start}</p>
+          {selected.id==='podcast' && (
+            <fieldset className="episode-options">
+              <legend>Optional details for your email</legend>
+              <label>Who’s recording?
+                <select value={people} onChange={e=>setPeople(e.currentTarget.value)}>
+                  <option value="">Still deciding</option>
+                  <option>Solo host</option>
+                  <option>Two people in the studio</option>
+                  <option>Three or more, please confirm capacity</option>
+                  <option>Remote guest, please confirm the setup</option>
+                </select>
+              </label>
+              <label>What do you need back?
+                <select value={delivery} onChange={e=>setDelivery(e.currentTarget.value)}>
+                  <option value="">Still deciding</option>
+                  <option>Separate audio tracks</option>
+                  <option>A quote for an edited episode</option>
+                </select>
+              </label>
+            </fieldset>
+          )}
           <p className="guide-rate">{rates[selected.id] ?? (pricingTiers[0].name+' · '+pricingTiers[0].price+pricingTiers[0].unit)}</p>
           <div className="guide-links"><Link to={selected.link}>{selected.more}</Link><Link to="/pricing">Rates</Link></div>
         </div>
       </div>
-      <a className="guide-email" data-legacy-event="booking_start" href={href}><Mail aria-hidden="true" size={19}/>Email the studio</a>
+      <a className="guide-email" data-legacy-event="booking_start" data-session={selected.id} data-mode={technical?'pro':'first'} href={href}><Mail aria-hidden="true" size={19}/>Email the studio</a>
       <small>Opens a draft you can edit. The studio confirms your time by email.</small>
     </div>
   </section>

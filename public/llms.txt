@@ -9,7 +9,7 @@ Email: mz@legacymusicgroup.com
 Recording + Mixing: $100/hour, two-hour minimum ($200). Standalone mixing: from $150. Mastering: $30.
 Custom production: $500. Music business consultation: $99. Lessons: $100.
 Packages list studio time, mixes, masters, and artwork, with photos and video in larger options.
-Confirm scope, room, engineer, fees, payment terms, revisions, and delivery with the studio.
+A confirmed booking requires a 50% deposit. Email the studio for dates, scope and the final quote. Room-only rates are for freelance engineers.
 
 ## Useful pages
 
@@ -20,6 +20,9 @@ Confirm scope, room, engineer, fees, payment terms, revisions, and delivery with
 - Gear: __SITE_ORIGIN__/gear
 - Book: __SITE_ORIGIN__/book
 - FAQ: __SITE_ORIGIN__/faq
+- Reviews: __SITE_ORIGIN__/reviews
+- Booking policies: __SITE_ORIGIN__/policies
+- Studio terms: __SITE_ORIGIN__/terms
 - Session guides: __SITE_ORIGIN__/blog
 - Contact: __SITE_ORIGIN__/contact
 

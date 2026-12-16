@@ -346,23 +346,23 @@ export const services: Service[] = [
   },
   {
     "slug": "podcasts",
-    "name": "Podcast Recording in Dallas",
+    "name": "Podcast Recording Studio in Dallas",
     "shortName": "Podcasts",
     "category": "creative",
-    "oneLiner": "In-studio interviews and conversation.",
+    "oneLiner": "Record a solo show or bring a guest to Deep Ellum for an interview.",
     "hero": "/images/control-room-night.webp",
-    "intro": "We record interviews and podcasts in Deep Ellum. Tell us how many people need a mic and whether you want a raw recording or an edited episode.",
+    "intro": "For a two-person interview, send your topic, how long you want the finished episode to run and a couple of dates. Recording + Mixing starts at $200 for two hours. An edit is a separate request.",
     "body": [
-      "Send the team your show format, guest count, planned episode length, and a sample if you have one. Say whether you need audio only or want to discuss video as well.",
-      "Recording an episode and editing it are separate tasks. Ask what the quote covers: room time, engineer, edit, music, final files, and any clips you want to share.",
-      "For remote guests, name the connection tool and ask the studio to confirm a setup that fits. Arrange a check before the session; do not assume a specific remote platform is included."
+      "Allow time to set headphone levels, try the first question and listen back together. A 45-minute conversation can take longer to record once you include a second pass at the intro or a pause for your guest.",
+      "For a business series, send a sample episode and the release schedule. Tell us if you want separate tracks for your editor or a quote for a finished episode.",
+      "If someone is joining remotely, ask about the connection and a sound check before you invite them. Confirm any video needs separately."
     ],
     "whatsIncluded": [
-      "Show outline and guest count",
-      "Episode length and recording goals",
-      "Audio or video requirements",
-      "Remote guest details, if needed",
-      "Editing scope and final file requirements"
+      "Hosts and guests, in person or remote",
+      "Target episode length and number of episodes",
+      "Dates that work for everyone",
+      "Separate tracks or an edited episode",
+      "Any deadline for the first cut"
     ],
     "startingPrice": "$100/hr · Recording + Mixing",
     "targetQueries": [
@@ -373,16 +373,20 @@ export const services: Service[] = [
     ],
     "faqs": [
       {
-        "question": "Does Legacy record podcasts?",
-        "answer": "Yes. Podcast recording is listed in Legacy’s services. Share your format and guest count with the team before choosing a session."
+        "question": "How much does it cost to record a podcast in Dallas?",
+        "answer": "At Legacy, Recording + Mixing is $100 an hour with a two-hour minimum. That makes the minimum session $200. A $100 deposit goes toward that total. Ask for an editing quote if you need a finished episode."
       },
       {
-        "question": "Does the rate include editing or video?",
-        "answer": "The published recording rate does not define a podcast edit or video package. Ask for a quote that names the services and files you need."
+        "question": "Where should I send my guest?",
+        "answer": "Legacy Music Group is at 2815 Main St, Suite A, in Deep Ellum, Dallas. Share the directions and your confirmed start time with your guest."
       },
       {
-        "question": "Can I record a series?",
-        "answer": "Send your planned episode count, dates, and release schedule. The team can discuss the time and scope before you reserve sessions."
+        "question": "Can I bring a remote guest or film the interview?",
+        "answer": "Check with the studio first. Send the guest location, connection platform and any camera needs. The audio rate does not promise a remote connection or video."
+      },
+      {
+        "question": "Can I book several episodes?",
+        "answer": "Send the number of episodes and your release dates. Ask how much time to reserve for setup, recording and breaks between guests."
       }
     ],
     "image": "/images/control-room-night.webp",
@@ -509,7 +513,7 @@ export const pricingTiers: PricingTier[] = [
     "name": "Starter Package",
     "price": "$399",
     "unit": "2 hrs · 1 mix · 1 master · cover art",
-    "tagline": "Studio time and a finished-song package.",
+    "tagline": "For one single and its cover.",
     "features": [
       "2 hours of studio time",
       "1 song mixed",
@@ -522,7 +526,7 @@ export const pricingTiers: PricingTier[] = [
     "name": "Pro Package",
     "price": "$999",
     "unit": "5 hrs · 3 mixes · 3 masters · photoshoot",
-    "tagline": "Studio time, songs, and a photoshoot.",
+    "tagline": "For a three-song release with photos.",
     "features": [
       "5 hours of studio time",
       "3 mixes + 3 masters",
@@ -536,14 +540,14 @@ export const pricingTiers: PricingTier[] = [
     "name": "Album Package",
     "price": "$2,900",
     "unit": "10 hrs · 7 mixes · 7 masters · music video",
-    "tagline": "A wider music and visual project.",
+    "tagline": "For seven songs, cover art and a video.",
     "features": [
       "10 hours of studio time",
       "7 mixes and 7 masters",
       "Cover art, Instagram story and post",
       "Consultation",
       "1-hour photoshoot",
-      "Music video with published 1080p scope"
+      "1080p music video"
     ]
   }
 ]
@@ -564,7 +568,7 @@ export const alaCarteServices: AlaCarteService[] = [
   {
     "name": "Mastering",
     "price": "$30",
-    "description": "Final polish for singles or full projects."
+    "description": "Prepare the finished mix for release."
   },
   {
     "name": "Custom Production",
@@ -1195,6 +1199,8 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {"label":"Recording a podcast in Deep Ellum","href":"/services/podcasts"},
+      {"label": "Plan a first session", "href": "/blog/first-studio-session-dallas"},
       {
         "label": "Inside Legacy: gear, rooms, workflow",
         "href": "/blog/inside-legacy-studio"
@@ -1259,6 +1265,7 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {"label": "A demo with piano or guitar", "href": "/services/singer-songwriter"},
       {
         "label": "Booking policies",
         "href": "/policies"
@@ -1316,6 +1323,8 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {"label": "Arranging R&B harmonies", "href": "/services/r-and-b"},
+      {"label": "Build a custom beat", "href": "/services/music-production"},
       {
         "label": "Rap Recording service page",
         "href": "/services/rap-recording"
@@ -1373,6 +1382,7 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {"label": "Ask for a mixing or mastering quote", "href": "/services/mixing-mastering"},
       {
         "label": "Pricing page",
         "href": "/pricing"
@@ -1426,6 +1436,7 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {"label": "Budgeting for the final mix", "href": "/blog/mixing-mastering-pricing-dallas"},
       {
         "label": "Artist Development service",
         "href": "/services/artist-development"
@@ -1479,6 +1490,8 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {"label": "Recording a band", "href": "/services/band-recording"},
+      {"label": "A booth for audiobook narration", "href": "/services/audiobooks"},
       {
         "label": "See the full gear list",
         "href": "/gear"
@@ -1515,6 +1528,11 @@ export const faqs: FaqItem[] = [
   },
   {
     "category": "Sessions",
+    "question": "How long does the studio keep my files?",
+    "answer": "Unless you arrange otherwise, session files are deleted from the studio drives after 90 days. Bring a backup drive if you need your multitracks."
+  },
+  {
+    "category": "Sessions",
     "question": "What should I bring?",
     "answer": "Bring the current beat or session files, lyrics or script, and a reference for the sound you want. Keep a backup and ask which file format the engineer needs."
   },
@@ -1526,12 +1544,12 @@ export const faqs: FaqItem[] = [
   {
     "category": "Booking",
     "question": "What if I need to cancel or move my session?",
-    "answer": "Read the studio’s published terms and contact the team before changing a booking. Confirm the notice period, any fee, and how the terms apply to your payment."
+    "answer": "Email the studio as soon as possible. Give at least 24 hours’ notice. A $55 rescheduling fee applies to cancellations with less notice."
   },
   {
     "category": "Payment",
     "question": "Is a deposit or full payment required?",
-    "answer": "The studio will confirm the amount due and the payment and cancellation terms in your session arrangement. Email mz@legacymusicgroup.com before making a payment."
+    "answer": "A 50% deposit is required to confirm a booking. The remaining balance is due on the day of the session. Email mz@legacymusicgroup.com to confirm your date and total before paying."
   },
   {
     "category": "Location",

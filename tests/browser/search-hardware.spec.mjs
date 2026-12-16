@@ -25,6 +25,11 @@ test('photograph, flat diagram, caption and equipment link survive every crop',a
 test('content remains useful without JavaScript',async({browser,baseURL})=>{
  const context=await browser.newContext({javaScriptEnabled:false,baseURL});const page=await context.newPage();
  await page.goto('/music');await expect(page.getByRole('heading',{level:1})).toHaveText('Music recording');
- await expect(page.locator('main a[href^="mailto:"]').first()).toHaveAttribute('href','mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request');
+ const draft = new URL(await page.locator('main a[href^="mailto:"]').first().getAttribute('href'))
+   expect(draft.protocol).toBe('mailto:')
+   expect(draft.pathname).toBe('mz@legacymusicgroup.com')
+   expect(draft.searchParams.get('subject')).toBe('Music session in Dallas')
+   expect(draft.searchParams.get('body')).toContain('Preferred dates:')
+   expect([...draft.searchParams.keys()]).toEqual(['subject','body'])
  await context.close();
 });

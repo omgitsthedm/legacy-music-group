@@ -19,13 +19,11 @@ const reviews = {
 
 export default function StudioReview({ review }: { review: keyof typeof reviews }) {
   const { excerpt, url } = reviews[review]
-  const quoteId = `studio-review-${review}-quote`
-  const sourceId = `studio-review-${review}-source`
-
   return (
-    <a className="studio-review" href={url} target="_blank" rel="noopener noreferrer" aria-labelledby={`${quoteId} ${sourceId}`}>
-      <blockquote id={quoteId} cite={url}>“{excerpt}”</blockquote>
-      <span id={sourceId} className="studio-review-source">Read on Google<span className="sr-only"> Maps (opens in a new tab)</span></span>
+    <a className="studio-review" href={url} target="_blank" rel="noopener noreferrer"
+      aria-label={`“${excerpt}” Read on Google Maps (opens in a new tab)`}>
+      <blockquote cite={url}>“{excerpt}”</blockquote>{' '}
+      <span className="studio-review-source">Read on Google</span>
     </a>
   )
 }

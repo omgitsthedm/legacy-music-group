@@ -4,7 +4,7 @@ for(const width of [320,390,768,1440])test('session guide and editable inquiries
  await page.goto('/book?session=voice')
  await expect(page.locator('.guide-keys button[aria-pressed=true]')).toHaveText('Record voiceover')
  const keys=page.locator('.guide-keys button')
- await expect(keys).toHaveCount(8)
+ await expect(keys).toHaveCount(9)
  const messages=new Set()
  for(const k of await keys.all()){
   await k.click()
@@ -21,7 +21,7 @@ for(const width of [320,390,768,1440])test('session guide and editable inquiries
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
   }
  }
- expect(messages.size).toBe(16)
+ expect(messages.size).toBe(18)
  await page.goto('/book?session=unknown')
  await expect(page.locator('.guide-keys button[aria-pressed=true]')).toHaveText('Record a song')
  await page.locator('.guide-keys button').nth(1).press('Space')

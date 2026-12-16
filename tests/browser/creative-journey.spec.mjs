@@ -120,7 +120,7 @@ test('optional room photograph opens voice sessions and never gates booking',asy
   await expect(page).toHaveURL(/\/spoken-word$/);
   await expect(page.locator('main a[data-legacy-event="booking_start"]').first()).toHaveAttribute('href',/^mailto:mz@legacymusicgroup\.com/);
   const c=await browser.newContext({baseURL,javaScriptEnabled:false});try{
-    const tab=await c.newPage();await tab.goto('/');await expect(tab.locator('h1')).toHaveText('Record in Deep Ellum.');
+    const tab=await c.newPage();await tab.goto('/');await expect(tab.locator('h1')).toHaveText('Music and voice in Deep Ellum.');
     await expect(tab.locator('main a[href^="mailto:"]').first()).toBeVisible();
     await expect(tab.getByRole('link',{name:'Visit the vocal booth'})).toHaveAttribute('href','/spoken-word');
     await expect(tab.getByRole('group',{name:'Play the studio keys'})).toHaveCount(0);

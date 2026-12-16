@@ -72,7 +72,12 @@ for(const width of [390,1440])test(`homepage keeps native scrolling at ${width}p
  await page.getByRole('button',{name:'Music',exact:true}).click();
  await page.getByRole('link',{name:'Explore music recording',exact:true}).click();
  await expect(page.getByRole('heading',{level:1})).toHaveText('Music recording');
- await expect(page.locator('main a[data-legacy-event="booking_start"]').first()).toHaveAttribute('href','mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request');
+ const draft = new URL(await page.locator('main a[data-legacy-event="booking_start"]').first().getAttribute('href'))
+   expect(draft.protocol).toBe('mailto:')
+   expect(draft.pathname).toBe('mz@legacymusicgroup.com')
+   expect(draft.searchParams.get('subject')).toBe('Music session in Dallas')
+   expect(draft.searchParams.get('body')).toContain('Preferred dates:')
+   expect([...draft.searchParams.keys()]).toEqual(['subject','body'])
 });
 
 test('home wordmark returns to the top even when already on the homepage', async ({page}) => {

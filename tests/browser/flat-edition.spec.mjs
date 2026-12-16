@@ -65,7 +65,7 @@ test('the studio headlines stay upright and the original agency mark moves only 
  const dest='https://littlefightnyc.com/case-studies/legacy-music-group/'
  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/')
  const headline=page.getByRole('heading',{level:1})
- await expect(headline).toHaveText('Record in Deep Ellum.');await expect(headline).toHaveCSS('font-style','normal')
+ await expect(headline).toHaveText('Music and voice in Deep Ellum.');await expect(headline).toHaveCSS('font-style','normal')
  expect(Number(await headline.evaluate(h=>getComputedStyle(h).fontWeight))).toBeGreaterThanOrEqual(650)
  await expect(page.locator('main :is(h1,h2) em')).toHaveCount(0)
  const credit=page.locator('footer #site-credit a.lfc'),boat=credit.locator('.lfc-motion'),still=credit.locator('.lfc-still'),mark=credit.locator('.lfc-mark')

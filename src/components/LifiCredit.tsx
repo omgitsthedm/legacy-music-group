@@ -1,5 +1,5 @@
 // Shared Little Fight client signature. Legacy owns its analytics controls separately.
-const signature = `<a class="lfc" href="https://littlefightnyc.com/case-studies/legacy-music-group/" aria-label="Cared For By LittleFightNYC.com. View case study for Legacy Music Group"><span class="lfc-mark"><img class="lfc-motion" src="/lf-steam.gif" width="40" height="40" loading="lazy" alt=""><img class="lfc-still" src="/lf-steam.png" width="40" height="40" loading="lazy" alt=""></span><span class="lfc-lockup"><span class="lfc-caption" aria-hidden="true"><span class="lfc-by">Cared For By</span><span class="lfc-destination">View case study</span></span><strong class="lfc-wave" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">i</span><span style="--i:2">t</span><span style="--i:3">t</span><span style="--i:4">l</span><span style="--i:5">e</span><span style="--i:6">F</span><span style="--i:7">i</span><span style="--i:8">g</span><span style="--i:9">h</span><span style="--i:10">t</span><span style="--i:11">N</span><span style="--i:12">Y</span><span style="--i:13">C</span><span style="--i:14">.</span><span style="--i:15">c</span><span style="--i:16">o</span><span style="--i:17">m</span></strong></span></a>`
+const signature = `<a class="lfc" href="https://littlefightnyc.com/case-studies/legacy-music-group/"><span class="sr-only">Cared For By LittleFightNYC.com. View case study for Legacy Music Group</span><span class="lfc-mark"><img class="lfc-motion" src="/lf-steam.gif" width="40" height="40" loading="lazy" alt=""><img class="lfc-still" src="/lf-steam.png" width="40" height="40" loading="lazy" alt=""></span><span class="lfc-lockup"><span class="lfc-caption" aria-hidden="true"><span class="lfc-by">Cared For By</span><span class="lfc-destination">View case study</span></span><strong class="lfc-wave" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">i</span><span style="--i:2">t</span><span style="--i:3">t</span><span style="--i:4">l</span><span style="--i:5">e</span><span style="--i:6">F</span><span style="--i:7">i</span><span style="--i:8">g</span><span style="--i:9">h</span><span style="--i:10">t</span><span style="--i:11">N</span><span style="--i:12">Y</span><span style="--i:13">C</span><span style="--i:14">.</span><span style="--i:15">c</span><span style="--i:16">o</span><span style="--i:17">m</span></strong></span></a>`
 const styles = `
 @font-face {
   font-family: LFBarlow;
@@ -34,7 +34,7 @@ const styles = `
   31% { transform: translateY(-1px); }
 }
 .lfc { --quiet:currentColor; text-transform:none; letter-spacing:normal; }
-.lfc-caption { font-size:14px; }
+.lfc-caption { font-size:16px; }
 html[data-motion-paused] .lfc .lfc-wave span{animation:none!important}
 html[data-motion-paused] .lfc-motion {display:none}
 html[data-motion-paused] .lfc-still {display:block}

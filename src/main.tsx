@@ -20,3 +20,4 @@ import './styles/studio-story.css'
 import './styles/cable-edition.css'
 
 import './styles/print-tour.css'
+import './styles/studio-sessions.css'

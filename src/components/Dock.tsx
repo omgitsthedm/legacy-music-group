@@ -20,7 +20,7 @@ export default function Dock() {
     const update = () => setOn(pastTop && !footerIn)
     const onScroll = () => { pastTop = window.scrollY > window.innerHeight * 0.6; update() }
     const foot = new IntersectionObserver(([entry]) => { footerIn = entry.isIntersecting; update() }, { rootMargin: '0px 0px -10% 0px' })
-    const footer = document.querySelector('footer')
+    const footer = document.querySelector('footer.brand-footer')
     if (footer) foot.observe(footer)
     window.addEventListener('scroll', onScroll, { passive: true })
     onScroll()

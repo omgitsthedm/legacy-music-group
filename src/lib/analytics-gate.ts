@@ -7,7 +7,7 @@ export type StorageRead = { available: boolean; value: AnalyticsConsent }
 export type SessionQaRead = { available: boolean; active: boolean }
 
 const FUTURE_HOSTS = new Set(['legacymusicgroup.com', 'www.legacymusicgroup.com'])
-const PUBLIC_PATHS = new Set([
+export const PUBLIC_PATHS: ReadonlySet<string> = new Set([
   '/',
   '/blog',
   '/blog/artist-development-dallas-choosing-studio',
@@ -123,7 +123,8 @@ export function analyticsConfigPayload(href: string) {
 // Keep only a known discovery channel, never the source URL or its query.
 // A link label identifies the placement, not a verified visitor identity or conversion.
 const placements = new Set(['google-maps', 'apple-maps', 'bing-maps', 'instagram-bio', 'facebook-page',
-  'voiceover-guide', 'studio-record', 'sessions-sounds', 'dallas-film', 'texas-film'])
+  'instagram-story', 'facebook-post', 'voiceover-guide', 'studio-record', 'sessions-sounds',
+  'dallas-film', 'texas-film', 'get-in-the-booth', 'loudmusic'])
 export function discoverySource(referrer: string, search = '') {
   const tags = new URLSearchParams(search).getAll('via')
   if (tags.length === 1 && placements.has(tags[0])) return tags[0]
@@ -142,6 +143,29 @@ export function studioAction(href: string) {
   if (href.split('?')[0].toLowerCase() === 'mailto:mz@legacymusicgroup.com') return 'session_email_click'
   if (/^https:\/\/(www\.google\.com\/maps|maps\.apple\.com\/)\?/.test(href)) return 'directions_click'
   return null
+}
+
+// Only predefined values leave the browser. In particular, never infer context
+// from the contents of a mailto link, a page title, user input or arbitrary tags.
+const sessionKinds = new Set(['song', 'band', 'podcast', 'voice', 'book', 'mix', 'room', 'release', 'production'])
+const rateKinds = new Set(['hourly', 'starter', 'pro', 'album', 'mix', 'packages'])
+export function inquiryFields(path: string, item: {
+  session?: string; mode?: string; rate?: string; hours?: string
+}) {
+  const fields: Record<string, string> = {}
+  const route = path.replace(/\/$/, '')
+  if (PUBLIC_PATHS.has(route) && route.startsWith('/services/')) fields.service_type = route.slice(10)
+  if (route === '/music' || route === '/spoken-word') fields.service_type = route.slice(1)
+  if (item.session && sessionKinds.has(item.session)) fields.session_kind = item.session
+  if (item.mode === 'first' || item.mode === 'pro') fields.guide_mode = item.mode
+  if (item.rate && rateKinds.has(item.rate)) fields.rate_option = item.rate
+  if (item.hours && /^[2345]$/.test(item.hours)) fields.time_block = item.hours === '5' ? '5plus' : item.hours
+  return fields
+}
+
+export function campaignItem(search: string) {
+  const tags = new URLSearchParams(search).getAll('piece')
+  return tags.length === 1 && /^lmg-(0[1-9]|[12][0-9]|3[0-9])$/.test(tags[0]) ? tags[0] : null
 }
 
 function hasIndexableRobots(robots: string | null) {

@@ -31,7 +31,7 @@ for(const width of [390,1440]) test(`original routes render at ${width}px`,async
 });
 for(const width of [320,768,1024])test(`original homepage reflows at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});await page.goto('/');
- await expect(page.getByRole('heading',{name:/Record in Deep Ellum\./i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Music and voice in Deep Ellum\./i})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('mobile menu supports keyboard focus, Tab wrapping and Escape',async({page})=>{
@@ -46,7 +46,7 @@ test('mobile menu supports keyboard focus, Tab wrapping and Escape',async({page}
 test('mobile home link closes the open menu without changing its design',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/contact');await page.getByRole('button',{name:'Toggle menu'}).click();
  await page.getByRole('link',{name:'Legacy Music Group home'}).click();
- await expect(page.getByRole('heading',{name:/Record in Deep Ellum\./i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Music and voice in Deep Ellum\./i})).toBeVisible();
  await expect(page.getByRole('button',{name:'Toggle menu'})).toHaveAttribute('aria-expanded','false');
 });
 // Public booking is email-only by owner request; backend reservation tests remain intact.
@@ -111,7 +111,12 @@ for (const preference of ['reduce', 'no-preference']) {
    await expect(service).toHaveAttribute('href',route);
    await service.click();
    await expect(page.getByRole('heading',{level:1})).toHaveText(title);
-   await expect(page.locator('main a[data-legacy-event="booking_start"]').first()).toHaveAttribute('href','mailto:mz@legacymusicgroup.com?subject=Studio%20session%20request');
+   const draft = new URL(await page.locator('main a[data-legacy-event="booking_start"]').first().getAttribute('href'))
+   expect(draft.protocol).toBe('mailto:')
+   expect(draft.pathname).toBe('mz@legacymusicgroup.com')
+   expect(draft.searchParams.get('subject')).toBe(route === '/music' ? 'Music session in Dallas' : 'Spoken-word session in Dallas')
+   expect(draft.searchParams.get('body')).toContain('Preferred dates:')
+   expect([...draft.searchParams.keys()]).toEqual(['subject','body'])
    await page.goBack();
    await expect(page).toHaveURL(/#at-the-mic$/);
   }

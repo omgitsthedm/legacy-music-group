@@ -1,4 +1,4 @@
-import type { StudioImage } from '../lib/studio-images'
+import { photoSources, type StudioImage } from '../lib/studio-images'
 
 type Shape = 'arch' | 'pill' | 'round' | 'soft'
 
@@ -27,6 +27,7 @@ export default function Frame({
     <div className={`frame frame-${shape} ${ring ? 'frame-ring' : ''} ${className}`}>
       <img
         src={image.src}
+        srcSet={photoSources(image)}
         alt={image.alt}
         width={image.width}
         height={image.height}
