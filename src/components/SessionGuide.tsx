@@ -73,16 +73,16 @@ export default function SessionGuide() {
   return <section className="session-guide" aria-label="Plan a session">
     <div className="guide-selector">
       <h2>What are you working on?</h2>
-      <div className="guide-keys" role="group" aria-label="Project type">
-        {paths.map(({id,label,icon:Symbol})=><button key={id} type="button" data-session={id} data-mode={technical?'pro':'first'} aria-pressed={selected.id===id} aria-controls="guide-answer" onClick={()=>setChoice(id)}>
+      <div className="guide-keys" role="group" aria-label="Project type" aria-busy={!inBrowser}>
+        {paths.map(({id,label,icon:Symbol})=><button key={id} disabled={!inBrowser} type="button" data-session={id} data-mode={technical?'pro':'first'} aria-pressed={selected.id===id} aria-controls="guide-answer" onClick={()=>setChoice(id)}>
           <Symbol aria-hidden="true" strokeWidth={1.7}/><span>{label}</span>
         </button>)}
       </div>
     </div>
     <div className="guide-sheet">
       <div className="guide-mode" role="group" aria-label="Session guidance">
-        <button type="button" data-mode="first" data-session={selected.id} aria-pressed={!technical} onClick={()=>setTechnical(false)}>First time</button>
-        <button type="button" data-mode="pro" data-session={selected.id} aria-pressed={technical} onClick={()=>setTechnical(true)}>Pro details</button>
+        <button type="button" disabled={!inBrowser} data-mode="first" data-session={selected.id} aria-pressed={!technical} onClick={()=>setTechnical(false)}>First time</button>
+        <button type="button" disabled={!inBrowser} data-mode="pro" data-session={selected.id} aria-pressed={technical} onClick={()=>setTechnical(true)}>Pro details</button>
       </div>
       <div id="guide-answer" aria-live="polite" aria-atomic="true">
         <div key={selected.id+String(technical)} className="guide-note">

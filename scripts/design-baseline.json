@@ -6,7 +6,7 @@
     "public/lf-steam.gif": "045e077a0ea3f080c50cad7f405a47c57b7f478e334b064768d3d6733e2d155e",
     "public/fonts/lf-barlow.woff2": "2d797dd8b35dcb3413e1af9d7052b3f4f8c341a147cdcb01f4f06af80db53289",
     "src/components/GuideLink.tsx": "863c5cfcda76cb969f2f67bd1330cf29e97352d22ef85b5c82817f8f9b719aaa",
-    "src/components/SessionGuide.tsx": "6f8f5d903ab8c25ebfab6d8e1361f080e3a618b2e825e63024df3f300df9415f",
+    "src/components/SessionGuide.tsx": "afa0e5364edf6fa7a5cba873492d5e2ba54c01ecc1bbf60c4bfc9b00f2f3155a",
     "src/styles/session-guide.css": "fe5804aa8b4176470530e03110c8c84f10bd7eac85d20c5e9308f7063a4f19c8",
     "index.html": "56496c26d2b0d6aa822f8e651d4fb9906128c43e58409ee87a6414e8c03dd350",
     "public/_headers": "de30b14e8a881ff61c6d2c9f580588cbd1e3ada2254c3c376bf23e55efc4861b",
@@ -213,7 +213,7 @@
     "tailwind.config.js": "149b62bbe6c8c83d2f3dfb3196bbdb309156a63a7a289acc12f6c9066c763752",
     "src/components/StudioReview.tsx": "7a67ed4a64048f3d39a82f8ae7ddf1bbd13287a9292bbebc3f4da36e40b0e2c1",
     "src/components/CopyAddress.tsx": "4447d4ee3a9bee84e49435f52d3b6cea3c1f8bf425c49651f2ffbb31c6fa8778",
-    "src/components/SessionBudget.tsx": "4fed7062033a368e88b1700a562015c2887b926ee88e6af1c7fafdfe8de368fa",
+    "src/components/SessionBudget.tsx": "6628d3d4d072760806a71fedb0b68fb8fdf377964732fe919779820174b8f87a",
     "src/styles/studio-sessions.css": "d930949a9b5354d3b2a71851b2ecdc2ed5662b2e497881b868f13164515b4dca",
     "src/components/MotionToggle.tsx": "7ceedff4011caaa04927e143d1947a02718d7af69bd603e6be42edd0a4ac4d00",
     "src/lib/analytics-gate.ts": "b87612263b301a8b43b61ea57c66d4d3e97ebf48a9c54a3cc4ac863cdc4740f8",
@@ -1311,5 +1311,12 @@
       "public/images/share/studio.jpg",
       "public/images/share/terms.jpg"
     ]
+  },
+  "studioFirstTap20261216": {
+    "reason": "Delay enabling rate and project controls until the route is interactive. Email links and static rates remain available throughout.",
+    "previousHashes": {
+      "src/components/SessionBudget.tsx": "4fed7062033a368e88b1700a562015c2887b926ee88e6af1c7fafdfe8de368fa",
+      "src/components/SessionGuide.tsx": "6f8f5d903ab8c25ebfab6d8e1361f080e3a618b2e825e63024df3f300df9415f"
+    }
   }
 }

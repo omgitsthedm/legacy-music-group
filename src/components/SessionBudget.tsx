@@ -1,13 +1,16 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { studioDraft } from '../lib/handoff'
 import { pricingTiers } from '../lib/data'
 
 const durations = [2, 3, 4, 5]
+const subscribe = () => () => {}
 const hourly = Number(pricingTiers[0].price.slice(1))
 
 /** Quote only the published, undiscounted window. No payment or booking is made. */
 export default function SessionBudget() {
+  // A cold navigation can paint the quote before the route's JS is ready.
+  const interactive = useSyncExternalStore(subscribe, () => true, () => false)
   const [hours, setHours] = useState(2)
   const block = hours >= 5
   const estimate = hourly * hours
@@ -22,9 +25,9 @@ export default function SessionBudget() {
       <div>
         <h2 id="budget-heading">How much studio time?</h2>
         <p>Recording + Mixing is ${hourly} an hour. The minimum is two hours.</p>
-        <div className="budget-hours" role="group" aria-label="Recording time">
+        <div className="budget-hours" role="group" aria-label="Recording time" aria-busy={!interactive}>
           {durations.map(h => (
-            <button key={h} type="button" data-rate="hourly" data-hours={h} aria-pressed={h === hours} aria-controls="budget-total" onClick={() => setHours(h)}>
+            <button key={h} disabled={!interactive} type="button" data-rate="hourly" data-hours={h} aria-pressed={h === hours} aria-controls="budget-total" onClick={() => setHours(h)}>
               {h}{h === 5 ? '+' : ''} hrs
             </button>
           ))}

@@ -4,6 +4,33 @@ import { readFile } from 'node:fs/promises'
 const recipient = 'mz@legacymusicgroup.com'
 const production = 'https://legacymusicgroup.com'
 
+test('session controls become available only when the first interaction can update the email',async({page})=>{
+  for(const [route, chunk, selector, link, expected] of [
+    ['/pricing','Pricing','.budget-hours [data-hours="3"]','.session-budget a[href^="mailto:"]','3 hours'],
+    ['/book','Booking','.guide-keys [data-session="voice"]','.guide-email','Record voiceover'],
+  ]){
+    const filter = '**/assets/'+chunk+'-*.js'
+    let resume
+    const hold = new Promise(resolve=>{resume=resolve})
+    await page.route(filter, async request=>{await hold;await request.continue()})
+    const control = page.locator(selector)
+    try {
+      await page.goto(route,{waitUntil:'commit'})
+      await expect(control).toBeVisible()
+      await expect(control).toBeDisabled({timeout:1500})
+      await expect(page.locator(link)).toHaveAttribute('href',/^mailto:mz@legacymusicgroup\.com\?/)
+    } finally {
+      resume()
+    }
+    await control.click()
+    await expect(control).toHaveAttribute('aria-pressed','true')
+    const email=new URL(await page.locator(link).getAttribute('href'))
+    expect(email.searchParams.get('subject')).toContain(expected)
+    if(route==='/pricing')await expect(page.locator('#budget-total strong')).toHaveText('$300')
+    await page.unroute(filter)
+  }
+})
+
 test('staff and confirmation links load directly without joining the public sitemap', async ({page,request}) => {
   const map = await (await request.get('/sitemap.xml')).text()
   const tracked = []
